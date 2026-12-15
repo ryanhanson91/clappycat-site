@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://clappycat.com"
 STUDIO = "Minimal Style Publishing"
 YEAR = 2026
-CSS_VERSION = "5"
+CSS_VERSION = "6"
 
 # ---------------------------------------------------------------------------
 # CONFIG: launch switch. While APP_STORE_URL is empty the site shows
@@ -29,7 +29,7 @@ APP_STORE_ID = ""
 # Launch-signup destination (used only while not live). It is a mailto: handled by the
 # visitor's own email app: no third-party form service, no backend. The address is
 # never shown as text on the page. Replace with a form endpoint later if wanted.
-SIGNUP_EMAIL = "livingstyleminimum@gmail.com"
+SIGNUP_EMAIL = "support@clappycat.com"
 SIGNUP_SUBJECT = "Notify me when Clappy Cat launches"
 
 LIVE = bool(APP_STORE_URL)
@@ -104,7 +104,7 @@ SHOTS = {
  "clappy-cat-15-walking-beach.jpg": "The cat walking the beach with two bugs on the way in",
  "clappy-cat-16-walking-balloon-festival.jpg": "The cat walking under hot-air balloons at the Balloon Festival",
  "clappy-cat-17-walking-city-night.jpg": "The cat walking a city street at night, with a traffic cone to hop",
- "clappy-cat-18-walking-gingerbread-house.jpg": "The cat walking up to the gingerbread house at night",
+ "clappy-cat-18-walking-gingerbread-house.jpg": "The cat walking past the gingerbread house at night",
  "clappy-cat-19-walking-christmas.jpg": "Santa Claws walking through the snow as a dragonfly comes in",
  "clappy-cat-storybook.jpg": "The cat in the Storybook area",
 }

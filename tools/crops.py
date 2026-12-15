@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Cuts close-ups out of the real full-size game screenshots (1290 x 2796) for the site.
+"""NOTE: the cat portraits (assets/crops/cat-*.webp) and bug tiles (assets/bugs/) are now captured from the playable game build, so the cat-* entries below were removed. 
+Cuts close-ups out of the real full-size game screenshots (1290 x 2796) for the site.
 Usage: python3 tools/crops.py /path/to/original/screenshots
 Writes WebP files to assets/crops/. Only crops whose source screenshot exists are made."""
 import os, sys
@@ -13,12 +14,6 @@ CROPS = {  # name: (source file, box, max width)
  "step-clap":  ("clappy-cat-01-garden.jpg", (40, 880, 1040, 1560), 900),
  "step-survive": ("clappy-cat-01-garden.jpg", (260, 100, 1030, 560), 700),
  "cat-clap":   ("clappy-cat-01-garden.jpg", (20, 900, 640, 1600), 620),
- "cat-tabby":  ("clappy-cat-10-cats.jpg", T(0,0), 300), "cat-tuxedo": ("clappy-cat-10-cats.jpg", T(1,0), 300),
- "cat-siamese":("clappy-cat-10-cats.jpg", T(2,0), 300), "cat-bombay": ("clappy-cat-10-cats.jpg", T(0,1), 300),
- "cat-calico": ("clappy-cat-10-cats.jpg", T(1,1), 300), "cat-persian":("clappy-cat-10-cats.jpg", T(2,1), 300),
- "cat-maine-coon":("clappy-cat-10-cats.jpg", T(0,2), 300), "cat-bengal":("clappy-cat-10-cats.jpg", T(1,2), 300),
- "cat-sphynx": ("clappy-cat-10-cats.jpg", T(2,2), 300), "cat-ragdoll":("clappy-cat-10-cats.jpg", T(0,3), 300),
- "cat-russian-blue":("clappy-cat-10-cats.jpg", T(1,3), 300), "cat-scottish-fold":("clappy-cat-10-cats.jpg", T(2,3), 300),
 }
 for name, (src, box, mw) in CROPS.items():
     p = os.path.join(SRC, src)
