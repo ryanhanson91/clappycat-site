@@ -129,10 +129,9 @@ def shot(fn, caption=None, eager=False, cls=""):
         attrs += ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
         inner = '<div class="frame"><img %s></div>' % attrs
     else:
-        # PLACEHOLDER: replace by adding assets/<filename>. No other change needed.
-        attrs = 'src="/assets/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"' % (fn, E(alt), IMG_W, IMG_H)
-        inner = ('<div class="frame phf"><div class="ph" aria-hidden="true"><b>%s</b><span>%s</span><em>Screenshot placeholder</em></div>'
-                 '<img %s onerror="this.remove()"></div>' % (fn, E(alt), attrs))
+        # Missing file: render nothing (no empty placeholder box). Adding assets/<filename>
+        # and rerunning this script makes it appear automatically.
+        return ''
     return '<figure class="shot %s">%s%s</figure>' % (cls, inner, cap)
 
 def cta(where, cls=""):
@@ -249,7 +248,7 @@ def home():
      ("clappy-cat-05-glowcap-grove.jpg","Fungus Among Us","Glowcap Grove."),
      ("clappy-cat-04-moon-astro-cat.jpg","Out of This World","The Moon."),
     ]
-    rows = "".join('<li>%s</li>' % shot(f, "%s: %s" % (a, c)) for f,a,c in world_cards)
+    rows = "".join('<li>%s</li>' % shot(f, "%s: %s" % (a, c)) for f,a,c in world_cards if os.path.exists(os.path.join(ROOT,"assets",f)))
     table = "".join('<tr><td>%d</td><th scope="row">%s</th><td>%d</td><td>%s</td></tr>' % (i+1, E(n), l, E(s)) for i,(n,l,s) in enumerate(AREAS))
     b.append('''  <section class="sec" id="worlds"><div class="wrap">
     <h2>%d levels. %d areas. One very tired cat.</h2>
@@ -289,7 +288,7 @@ def home():
       <p>So the cat stands up on his hind legs and vows to clap every bug, and he does not sleep again until it is done. The trail leads out of the garden and through storybooks, tall tales, the deep sea and outer space. Each area's comic shows a little more of what is really behind the bugs.</p>
       <p class="quote">"Two hours of sleep. That is ALL I ask."</p>
     </div>
-    <div class="shots">%s%s</div>
+    <div class="shots story-shots">%s%s</div>
   </div></section>
 ''' % (shot("clappy-cat-12-comic-two-hours-of-sleep.jpg"), shot("clappy-cat-13-comic-no-nap-no-mercy.jpg")))
     # holidays
@@ -395,7 +394,15 @@ def press():
 </html>
 '''
 
-for path, content in (("index.html", home()), ("press/index.html", press())):
+import re
+def tidy(t):
+    t = re.sub(r'\s*<div class="shots[^"]*">\s*</div>', '', t)
+    t = re.sub(r'\s*<ul class="row"[^>]*>\s*</ul>', '', t)
+    t = t.replace('href="/style.css"', 'href="/style.css?v=%s"' % CSS_VERSION)
+    return t
+CSS_VERSION = "3"
+
+for path, content in (("index.html", tidy(home())), ("press/index.html", tidy(press()))):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)

@@ -18,7 +18,7 @@ Until launch the gold buttons (hero, sticky mobile bar, closing section) are a m
 To switch to the App Store: in tools/build.py set CTA_LABEL = "Download on the App Store" and CTA_HREF to the App Store URL, update CTA_NOTE, rerun the script. Then add Apple's official black badge once in the hero and the Smart App Banner meta tag `<meta name="apple-itunes-app" content="app-id=APP_STORE_ID">` (marked in the script).
 
 ## Screenshots (assets/)
-Portrait JPGs, about 720 px wide, named exactly as below. If a file exists in assets/ the page shows it. If not, the page shows a labelled placeholder box with the filename. Dropping a file in with the right name replaces its placeholder (rerun the script so the image gets its real width and height).
+Portrait JPGs, about 720 px wide, named exactly as below. If a file exists in assets/ the page shows it. If not, nothing is rendered for it: no placeholder box appears on the public page, and grids and rows collapse to the screenshots that exist. Add the file with the right name, rerun python3 tools/build.py, and commit; it then appears in its slot.
 
 Expected files (the first column is the brief's slot):
 - assets/clappy-cat-01-garden.jpg (Hero)
