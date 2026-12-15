@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0e1a">
+  <meta name="theme-color" content="#101220">
   <meta name="color-scheme" content="dark light">
   <title>Clappy Cat: the one-tap bug-clapping game for iPhone</title>
   <meta name="description" content="Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with 154 levels, 26 cats and an endless Classic mode.">
@@ -21,8 +21,9 @@
   <meta name="twitter:image" content="https://clappycat.com/assets/og-image.jpg">
   <meta name="twitter:title" content="Clappy Cat: the one-tap bug-clapping game for iPhone">
   <meta name="twitter:description" content="Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with 154 levels, 26 cats and an endless Classic mode.">
-  <link rel="stylesheet" href="/style.css?v=6">
-  <meta name="keywords" content="Clappy Cat, cat arcade game, funny cat game, one tap mobile game, casual arcade game, free cat game, iPhone game">
+  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=7">
+  <meta name="keywords" content="Clappy Cat, one tap mobile game, casual arcade game, free cat game, bug clapping game, iPhone game">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Clappy Cat", "applicationCategory": "GameApplication", "operatingSystem": "iPhone", "description": "Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with 154 levels, 26 cats and an endless Classic mode.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Minimal Style Publishing"}, "url": "https://clappycat.com/"}</script>
 </head>
 <body class="home">
@@ -37,127 +38,111 @@
   <div class="hero-copy">
     <p class="kicker">Clappy Cat for iPhone</p>
     <h1>No nap.<br>No mercy.</h1>
-    <p class="hero-lead">Two hours of sleep. That's all this cat asks.</p>
-    <p>Unfortunately, the bugs have other plans.</p>
-    <p>One tap to jump. One perfectly timed clap. And absolutely no time for a nap.</p>
-    <div class="ctas"><a class="btn" href="/#notify">Get launch notification</a><a class="btn btn-ghost" href="#game">See how it works</a></div>
-    <p class="tagline">Easy to learn. Rude to master.</p>
+    <p class="hero-lead">Tap to jump. Clap the bug. A one-tap timing game with 154 levels, 26 cats and one cat who just wants two hours of sleep.</p>
+    <div class="ctas"><a class="btn" href="/#notify">Get notified at launch</a><a class="btn btn-ghost" href="#game">See how it plays</a></div>
     <p class="avail">Free to play. Coming soon to the App Store.</p>
   </div>
-  <div class="hero-media"><div class="reel n4"><img src="/assets/clappy-cat-01-garden.jpg" alt="The cat clapping a bug above the garden as a fly comes in" width="720" height="1561" class="f1" fetchpriority="high"><img src="/assets/clappy-cat-14-walking-garden.jpg" alt="The cat walking past the garden fence as a fly comes in" width="720" height="1561" class="f2" loading="lazy" decoding="async"><img src="/assets/clappy-cat-16-walking-balloon-festival.jpg" alt="The cat walking under hot-air balloons at the Balloon Festival" width="720" height="1561" class="f3" loading="lazy" decoding="async"><img src="/assets/clappy-cat-06-enchanted-woods.jpg" alt="The cat among glowing trees in the Enchanted Woods" width="720" height="1561" class="f4" loading="lazy" decoding="async"></div></div>
+  <div class="hero-media" data-par="0.06"><div class="reel n4"><img src="/assets/clappy-cat-01-garden.webp" alt="The cat clapping a bug above the garden as a fly comes in" width="720" height="1561" class="f1" fetchpriority="high"><img src="/assets/clappy-cat-14-walking-garden.webp" alt="The cat walking past the garden fence as a fly comes in" width="720" height="1561" class="f2" loading="lazy" decoding="async"><img src="/assets/clappy-cat-16-walking-balloon-festival.webp" alt="The cat walking under hot-air balloons at the Balloon Festival" width="720" height="1561" class="f3" loading="lazy" decoding="async"><img src="/assets/clappy-cat-06-enchanted-woods.webp" alt="The cat among glowing trees in the Enchanted Woods" width="720" height="1561" class="f4" loading="lazy" decoding="async"></div></div>
 </div></section>
 <section class="sec light" id="game"><div class="wrap">
-  <h2>One tap. A whole lot of trouble.</h2>
-  <ol class="steps"><li class="step s1"><div class="step-art"><img src="/assets/crops/step-jump.webp" alt="The cat walking along the garden fence as a fly heads his way" width="900" height="670" loading="lazy" decoding="async"></div><div class="step-txt"><span class="num">01</span><h3>Jump</h3><p>Bugs are coming. Tap to make your cat jump.</p></div></li><li class="step s2"><div class="step-art"><img src="/assets/crops/step-clap.webp" alt="The cat mid-jump, clapping in a burst of light as a fly comes in" width="900" height="612" loading="lazy" decoding="async"></div><div class="step-txt"><span class="num">02</span><h3>Clap</h3><p>Timing is everything. Hit the bug at just the right moment.</p></div></li><li class="step s3"><div class="step-art"><img src="/assets/crops/step-survive.webp" alt="The score and three hearts at the top of the screen" width="700" height="418" loading="lazy" decoding="async"></div><div class="step-txt"><span class="num">03</span><h3>Survive</h3><p>Miss three bugs and your run is over. No pressure.</p></div></li></ol>
+  <h2>One tap. That's the whole game.</h2>
+  <ol class="steps"><li class="step s1"><div class="step-art"><img src="/assets/crops/step-jump.webp" alt="The cat walking along the garden fence as a fly heads his way" width="900" height="670" loading="lazy" decoding="async"></div><div class="step-txt"><span class="num">01</span><h3>Tap to jump.</h3><p>Bugs fly in from the right. Clap each one before it gets past.</p></div></li><li class="step s2"><div class="step-art"><img src="/assets/crops/step-clap.webp" alt="The cat mid-jump, clapping in a burst of light as a fly comes in" width="900" height="612" loading="lazy" decoding="async"></div><div class="step-txt"><span class="num">02</span><h3>Time the clap.</h3><p>Tap as a low bug arrives. Tap earlier for a high one.</p></div></li><li class="step s3"><div class="step-art"><img src="/assets/crops/step-survive.webp" alt="The score and three hearts at the top of the screen" width="700" height="418" loading="lazy" decoding="async"></div><div class="step-txt"><span class="num">03</span><h3>Don&#x27;t let one get past.</h3><p>Every bug that gets past costs one of three lives.</p></div></li></ol>
 </div></section>
-<section class="sec dark" id="challenge"><div class="wrap split">
+<section class="sec dark" id="skill"><div class="wrap split">
   <div>
-    <h2>It starts cute. It doesn't stay easy.</h2>
-    <p class="big">Mashing the screen won't save you.</p>
-    <p>Some bugs hover. Some dive. Some disappear. Others have absolutely no business being anywhere near your cat.</p>
-    <p>Learn their patterns, master your timing, and see how far you can get.</p>
+    <h2>Easy to learn. Rude to master.</h2>
+    <p class="big">Mashing gets you nowhere.</p>
+    <p>A jump that claps nothing ends in a stumble. Miss on the way up and you get one more chance on the way down.</p>
     <ul class="ticks">
-      <li><b>163</b> different bugs.</li>
-      <li><b>Five</b> difficulty settings.</li>
-      <li>Obstacles that demand more than just good timing.</li>
-      <li>Stars to earn and levels to unlock.</li>
-      <li>An <b>IMPOSSIBLE</b> mode for people who apparently hate themselves.</li>
+      <li>Clap <b>50</b> bugs in one run to earn a star and open the next level. <b>100</b> earns two stars and <b>150</b> earns three.</li>
+      <li><b>Five</b> difficulty settings, from Easy to <b>IMPOSSIBLE</b>: the fastest bugs, a tiny clap and one life.</li>
+      <li>From level 4, hop over rakes, logs and curbs.</li>
+      <li>Every clap lands with a clap sound and a haptic tap on the phone.</li>
     </ul>
   </div>
-  <div class="bug-side">
-    <img src="/assets/clappy-cat-11-bug-card.jpg" alt="A new bug card introducing the Firefly" width="720" height="1561" class="phone" loading="lazy" decoding="async">
+  <div class="bug-side"><img src="/assets/clappy-cat-17-walking-city-night.webp" alt="The cat walking a city street at night, with a traffic cone to hop" width="720" height="1561" class="phone" loading="lazy" decoding="async"></div>
+</div></section>
+<section class="sec night" id="worlds"><div class="wrap">
+  <h2>154 levels. 17 areas. One very tired cat.</h2>
+  <div class="lede">
+    <p class="big">Start in the garden. End up in space.</p>
+    <p>A garden, a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. More worlds are on the way.</p>
   </div>
+</div>
+<ul class="gallery" aria-label="Featured areas. Swipe sideways for more."><li class="world"><img src="/assets/clappy-cat-02-city-night.webp" alt="A city street at night, with lit windows and a street lamp" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Home Turf</h3><p>10 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-16-walking-balloon-festival.webp" alt="The cat walking under hot-air balloons at the Balloon Festival" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Great Outdoors</h3><p>7 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-storybook.webp" alt="The cat walking through Sherwood Forest in the Storybook area" width="720" height="1560" loading="lazy" decoding="async"><div class="world-cap"><h3>Storybook</h3><p>9 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-18-walking-gingerbread-house.webp" alt="The cat walking past the gingerbread house at night" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Grim Tales</h3><p>13 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-03-pirate-ship.webp" alt="On the deck of the pirate ship, under the sails" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>High Seas</h3><p>10 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-05-glowcap-grove.webp" alt="Giant glowing mushrooms in Glowcap Grove" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Fungus Among Us</h3><p>8 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-06-enchanted-woods.webp" alt="The cat among glowing trees in the Enchanted Woods" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Enchanted Woods</h3><p>9 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-04-moon-astro-cat.webp" alt="Astro Cat on the Moon, with Earth and a UFO overhead" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Out of This World</h3><p>8 levels</p></div></li></ul>
+<div class="wrap center"><a class="btn btn-ghost" href="/worlds/">Explore all 17 areas</a></div>
+</section>
+<section class="sec dark" id="bugs"><div class="wrap split">
+  <div>
+    <h2>Every level, a new troublemaker.</h2>
+    <p class="big">177 kinds of bug, and the new one on each level has a habit to learn.</p>
+    <p>Bees hover. Fireflies go dark between blinks. The grasshopper waits, then leaps. Learn the habit and the clap gets easier.</p>
+  </div>
+  <div class="bug-side"><img src="/assets/clappy-cat-11-bug-card.webp" alt="A new bug card introducing the Firefly" width="720" height="1561" class="phone" loading="lazy" decoding="async"></div>
 </div>
 <div class="wrap">
   <h3 class="mini">From the bug files</h3>
-  <ul class="bugs"><li class="bug"><img src="/assets/bugs/bee.webp" alt="Bee" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Bee</h3><p>Stops to hover, then goes again.</p></li><li class="bug"><img src="/assets/bugs/firefly.webp" alt="Firefly" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Firefly</h3><p>Slow, but it goes dark between blinks.</p></li><li class="bug"><img src="/assets/bugs/grasshopper.webp" alt="Grasshopper" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Grasshopper</h3><p>Sits at the far edge, then leaps low and fast with a chirp.</p></li><li class="bug"><img src="/assets/bugs/horsefly.webp" alt="Horsefly" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Horsefly</h3><p>Passes high overhead, loops around and comes back from behind.</p></li></ul>
+  <ul class="bugs six"><li class="bug"><img src="/assets/bugs/bee.webp" alt="Bee" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Bee</h3><p>Stops to hover, then goes again.</p></li><li class="bug"><img src="/assets/bugs/firefly.webp" alt="Firefly" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Firefly</h3><p>Slow, but it goes dark between blinks.</p></li><li class="bug"><img src="/assets/bugs/grasshopper.webp" alt="Grasshopper" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Grasshopper</h3><p>Sits at the far edge, then leaps low and fast with a chirp.</p></li><li class="bug"><img src="/assets/bugs/spider.webp" alt="Spider" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Spider</h3><p>Lowers itself to just above the cat&#x27;s head, rears back, then bites. Clap it first.</p></li><li class="bug"><img src="/assets/bugs/jellyfish.webp" alt="Jellyfish" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Jellyfish</h3><p>Do not clap this one. It stings and costs a life.</p></li><li class="bug"><img src="/assets/bugs/cheshire-moth.webp" alt="Cheshire moth" width="360" height="360" class="bug-art" loading="lazy" decoding="async"><h3>Cheshire moth</h3><p>Vanishes slowly as it comes, till nothing is left but the grin. Clap the grin.</p></li></ul>
   <p class="more"><a class="btn btn-ghost" href="/worlds/#bugs">Read all the bug files</a></p>
 </div></section>
-<section class="sec night" id="worlds"><div class="wrap">
-  <h2>154 levels. 17 worlds. Zero peace and quiet.</h2>
-  <div class="lede">
-    <p class="big">The adventure starts in the garden.</p>
-    <p>Then things get a little out of hand.</p>
-    <p>From storybooks and enchanted forests to pirate ships, deep oceans, haunted places, and outer space, there's always somewhere new to get into trouble.</p>
-  </div>
-</div>
-<ul class="gallery" aria-label="Featured worlds. Swipe sideways for more."><li class="world"><img src="/assets/clappy-cat-02-city-night.jpg" alt="A city street at night, with lit windows and a street lamp" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Home Turf</h3><p>10 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-16-walking-balloon-festival.jpg" alt="The cat walking under hot-air balloons at the Balloon Festival" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Great Outdoors</h3><p>7 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-06-enchanted-woods.jpg" alt="The cat among glowing trees in the Enchanted Woods" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Enchanted Woods</h3><p>9 levels</p></div></li><li class="world"><img src="/assets/clappy-cat-04-moon-astro-cat.jpg" alt="Astro Cat on the Moon, with Earth and a UFO overhead" width="720" height="1561" loading="lazy" decoding="async"><div class="world-cap"><h3>Out of This World</h3><p>8 levels</p></div></li></ul>
-<div class="wrap center"><a class="btn btn-ghost" href="/worlds/">Explore all 17 areas</a></div>
-</section>
 <section class="sec light" id="cats"><div class="wrap">
-  <h2>One cat wasn't enough.</h2>
+  <h2>26 cats. Each one bends the rules a little.</h2>
   <div class="lede">
-    <p class="big">Meet 26 playable cats. Each one brings a different advantage to the fight.</p>
-    <p>Some clap wider. Some jump faster. Some have extra lives.</p>
-    <p>And one is apparently a dog.</p>
+    <p class="big">Tuxedo has a wider clap. Calico has 4 lives. Lucky Cat has 9.</p>
+    <p>The hero is a tabby who walks on his hind legs. 25 more cats each change how the game plays.</p>
   </div>
-</div>
-<ul class="catrow" aria-label="Featured cats. Swipe sideways for more."><li class="catcard"><img src="/assets/crops/cat-tabby.webp" alt="Tabby, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Tabby</h3><p>The balanced original.</p></li><li class="catcard"><img src="/assets/crops/cat-tuxedo.webp" alt="Tuxedo, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Tuxedo</h3><p>Wider claps.</p></li><li class="catcard"><img src="/assets/crops/cat-siamese.webp" alt="Siamese, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Siamese</h3><p>Quicker hops.</p></li><li class="catcard"><img src="/assets/crops/cat-calico.webp" alt="Calico, from the game&#x27;s cat selection screen" width="300" height="290" class="portrait" loading="lazy" decoding="async"><h3>Calico</h3><p>Four lives.</p></li><li class="catcard"><img src="/assets/crops/cat-lucky-cat.webp" alt="Lucky Cat, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Lucky Cat</h3><p>Nine lives.</p><span class="tag">St. Pat&#x27;s</span></li><li class="catcard"><img src="/assets/crops/cat-astro-cat.webp" alt="Astro Cat, from the game&#x27;s cat selection screen" width="300" height="290" class="portrait" loading="lazy" decoding="async"><h3>Astro Cat</h3><p>Quick jumps, even in space.</p></li></ul>
-<div class="wrap center"><a class="btn btn-dark" href="/cats/">Meet all 26 cats</a></div>
-</section>
+  <ul class="catgrid eight"><li class="catcard"><img src="/assets/crops/cat-tabby.webp" alt="Tabby, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Tabby</h3><p>Balanced. The standard cat.</p></li><li class="catcard"><img src="/assets/crops/cat-tuxedo.webp" alt="Tuxedo, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Tuxedo</h3><p>Wider clap</p></li><li class="catcard"><img src="/assets/crops/cat-calico.webp" alt="Calico, from the game&#x27;s cat selection screen" width="300" height="290" class="portrait" loading="lazy" decoding="async"><h3>Calico</h3><p>4 lives</p></li><li class="catcard"><img src="/assets/crops/cat-persian.webp" alt="Persian, from the game&#x27;s cat selection screen" width="300" height="290" class="portrait" loading="lazy" decoding="async"><h3>Persian</h3><p>No stumble</p></li><li class="catcard"><img src="/assets/crops/cat-dog-cat.webp" alt="Dog Cat, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Dog Cat</h3><p>Starts every run with a shield</p></li><li class="catcard"><img src="/assets/crops/cat-astro-cat.webp" alt="Astro Cat, from the game&#x27;s cat selection screen" width="300" height="290" class="portrait" loading="lazy" decoding="async"><h3>Astro Cat</h3><p>Quick jumps, even in space</p></li><li class="catcard"><img src="/assets/crops/cat-lucky-cat.webp" alt="Lucky Cat, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Lucky Cat</h3><p>9 lives</p><span class="tag">St. Pat&#x27;s</span></li><li class="catcard"><img src="/assets/crops/cat-santa-claws.webp" alt="Santa Claws, from the game&#x27;s cat selection screen" width="300" height="287" class="portrait" loading="lazy" decoding="async"><h3>Santa Claws</h3><p>Gift bags</p><span class="tag">Christmas</span></li></ul>
+  <p class="center more"><a class="btn btn-dark" href="/cats/">Meet all 26 cats</a></p>
+</div></section>
 <section class="sec dark" id="story"><div class="wrap split">
   <div class="story-copy">
-    <h2>He just wanted a nap.</h2>
-    <p>It was supposed to be a quiet afternoon.</p>
-    <p>Two hours of uninterrupted sleep.</p>
-    <p class="big">Then came the flies.</p>
-    <p>Now our reluctant hero is on a journey through gardens, storybooks, deep oceans, strange worlds, and places that probably shouldn't exist.</p>
-    <p>All in pursuit of one simple dream:</p>
-    <p class="dream">A little peace and quiet.</p>
+    <h2>Noon. Nap o'clock.</h2>
+    <p class="big">He asked for two hours of sleep. The flies said no.</p>
+    <p>So he stands up on his hind legs and vows to clap every bug. The trail leads out of the garden and through storybooks, tall tales, the deep sea and outer space. The story is told in short comics, and something bigger is behind the bugs.</p>
+    <p class="dream">Two hours of sleep. That is ALL I ask.</p>
   </div>
-  <div class="story-art"><img src="/assets/clappy-cat-12-comic-two-hours-of-sleep.jpg" alt="Comic frame: Two hours of sleep. That is ALL I ask." width="720" height="1557" class="phone" loading="lazy" decoding="async"><img src="/assets/clappy-cat-13-comic-no-nap-no-mercy.jpg" alt="Chapter one title card: Home Turf, No nap. No mercy." width="720" height="1323" class="phone" loading="lazy" decoding="async"></div>
-</div></section>
-<section class="sec light" id="modes"><div class="wrap">
-  <h2>Play your way.</h2>
-  <div class="modes">
-    <article class="mode">
-      <p class="mode-k">Story mode</p>
-      <p>A journey through 154 levels, 17 areas, and an increasingly ridiculous collection of bugs.</p>
-      <p class="note">No video ads interrupt your Story run.</p>
-    </article>
-    <article class="mode alt">
-      <p class="mode-k">Classic mode</p>
-      <p>One endless run. No stars. No stopping.</p>
-      <p class="note">Just your best score versus your next attempt.</p>
-    </article>
-  </div>
-</div></section>
-<section class="sec night" id="help"><div class="wrap split">
-  <div>
-    <h2>Need a little help?</h2>
-    <p class="big">Sometimes the bugs win.</p>
-    <p>That's okay. We've got options.</p>
-    <p>Watch a video if you want a little boost. It's your call: these are optional rewarded videos, and nothing plays unless you choose it.</p>
-  </div>
-  <ul class="boosts">
-    <li>A protective shield.</li><li>A revive.</li><li>Slower bugs.</li><li>A bigger clap.</li><li>A mystery cat on loan.</li>
-  </ul>
+  <div class="story-art"><img src="/assets/clappy-cat-12-comic-two-hours-of-sleep.webp" alt="Comic frame: Two hours of sleep. That is ALL I ask." width="720" height="1557" class="phone" loading="lazy" decoding="async"><img src="/assets/clappy-cat-13-comic-no-nap-no-mercy.webp" alt="Chapter one title card: Home Turf, No nap. No mercy." width="720" height="1323" class="phone" loading="lazy" decoding="async"></div>
 </div></section>
 <section class="sec holiday" id="holidays"><div class="wrap">
-  <h2>The cat doesn't get holidays.</h2>
-  <p class="big">Special events bring new cats, seasonal levels, and holiday trouble.</p>
-  <p>From Valentine's Day to Halloween and Christmas, the bugs never seem to take a day off.</p>
-  <div class="holshots"><img src="/assets/clappy-cat-07-christmas-santa-claws.jpg" alt="Santa Claws in the snow, with a gift bag floating by" width="720" height="1561" class="phone" loading="lazy" decoding="async"><img src="/assets/clappy-cat-19-walking-christmas.jpg" alt="Santa Claws walking through the snow as a dragonfly comes in" width="720" height="1561" class="phone" loading="lazy" decoding="async"></div>
+  <h2>Here for the holidays. Gone after.</h2>
+  <p class="big">Holiday levels and cats turn up in season and leave when it ends.</p>
+  <p>25 holiday levels and 7 holiday cats arrive across 9 holidays, from Valentine's Day to Christmas. Christmas alone has eight levels. Holiday cats are free to play during their holiday.</p>
+  <div class="holshots"><img src="/assets/clappy-cat-07-christmas-santa-claws.webp" alt="Santa Claws in the snow, with a gift bag floating by" width="720" height="1561" class="phone" loading="lazy" decoding="async"><img src="/assets/clappy-cat-20-christmas-market.webp" alt="Santa Claws clapping above the stalls of The Christmas Market" width="720" height="1560" class="phone" loading="lazy" decoding="async"><img src="/assets/clappy-cat-21-nutcracker-ballroom.webp" alt="Santa Claws in The Nutcracker&#x27;s Ballroom, among toy blocks and a drum" width="720" height="1560" class="phone" loading="lazy" decoding="async"><img src="/assets/clappy-cat-19-walking-christmas.webp" alt="Santa Claws walking through the snow as a dragonfly comes in" width="720" height="1561" class="phone" loading="lazy" decoding="async"></div>
   <ul class="holstrip" aria-label="Holiday cats"><li><img src="/assets/crops/cat-cupid-cat.webp" alt="Cupid Cat, from the game&#x27;s cat selection screen" width="300" height="287" class="mini" loading="lazy" decoding="async"><b>Cupid Cat</b><span>Valentine&#x27;s</span></li><li><img src="/assets/crops/cat-lucky-cat.webp" alt="Lucky Cat, from the game&#x27;s cat selection screen" width="300" height="287" class="mini" loading="lazy" decoding="async"><b>Lucky Cat</b><span>St. Pat&#x27;s</span></li><li><img src="/assets/crops/cat-bunny-cat.webp" alt="Bunny Cat, from the game&#x27;s cat selection screen" width="300" height="290" class="mini" loading="lazy" decoding="async"><b>Bunny Cat</b><span>Easter</span></li><li><img src="/assets/crops/cat-firecracker.webp" alt="Firecracker, from the game&#x27;s cat selection screen" width="300" height="290" class="mini" loading="lazy" decoding="async"><b>Firecracker</b><span>July 4th</span></li><li><img src="/assets/crops/cat-skeleton-cat.webp" alt="Skeleton Cat, from the game&#x27;s cat selection screen" width="300" height="290" class="mini" loading="lazy" decoding="async"><b>Skeleton Cat</b><span>Halloween</span></li><li><img src="/assets/crops/cat-pilgrim-cat.webp" alt="Pilgrim Cat, from the game&#x27;s cat selection screen" width="300" height="287" class="mini" loading="lazy" decoding="async"><b>Pilgrim Cat</b><span>Thanksgiving</span></li><li><img src="/assets/crops/cat-santa-claws.webp" alt="Santa Claws, from the game&#x27;s cat selection screen" width="300" height="287" class="mini" loading="lazy" decoding="async"><b>Santa Claws</b><span>Christmas</span></li></ul>
   <p><a class="textlink" href="/worlds/#holidays">See every holiday level</a></p>
 </div></section>
+<section class="sec night" id="help"><div class="wrap split">
+  <div>
+    <h2>Free to play. Video ads are your call.</h2>
+    <p class="big">No ad ever interrupts a Story run.</p>
+    <p>Watch one only if you want a shield or an extra life. One purchase removes every ad.</p>
+    <p>Banner ads show on menus and in Classic runs, never in a Story run or a comic. There are no subscriptions, and nothing random is sold.</p>
+  </div>
+  <ul class="boosts" aria-label="What a video ad can get you">
+    <li>A shield.</li><li>A revive.</li><li>Slower bugs.</li><li>A bigger clap.</li><li>A mystery cat on loan for three runs.</li>
+  </ul>
+</div></section>
+<section class="sec light" id="creators"><div class="wrap">
+  <h2>Made for one more try.</h2>
+  <p class="big">A score to beat and a difficulty called IMPOSSIBLE.</p>
+  <p>Filming a run? The facts, screenshots and colours are in the press and creator kit. Questions go to <a href="mailto:support@clappycat.com?subject=Clappy%20Cat%20press">support@clappycat.com</a>.</p>
+  <p class="more"><a class="btn btn-dark" href="/press/">Press and creator kit</a></p>
+</div></section>
 <section class="sec dark" id="faq"><div class="wrap narrow">
-  <h2>FAQ</h2>
-  <div class="faq"><details><summary>Is Clappy Cat free?</summary><p>Yes. Clappy Cat is free to play, with optional one-time purchases.</p></details><details><summary>Are there advertisements?</summary><p>Video advertisements are optional. They only play when you choose to watch one for an in-game reward. Story Mode is never interrupted.</p></details><details><summary>How do I unlock new levels?</summary><p>Earn 50 claps in one run to earn a star and unlock the next level.</p></details><details><summary>What is Classic Mode?</summary><p>An endless run where your only objective is to beat your best score.</p></details><details><summary>Are there different cats?</summary><p>Yes. There are 26 playable cats, each with different abilities.</p></details><details><summary>Are there seasonal events?</summary><p>Yes. Special holiday levels and characters appear throughout the year.</p></details></div>
+  <h2>Questions</h2>
+  <div class="faq"><details><summary>Is Clappy Cat free?</summary><p>Yes. It is free to play, with optional one-time purchases.</p></details><details><summary>Are there ads?</summary><p>Banners show on menus and in Classic. Video ads play only when you tap for a boost. One purchase removes them all.</p></details><details><summary>How do new levels open?</summary><p>Clap 50 bugs in one run to earn a star, and the next level opens.</p></details><details><summary>When do holiday levels appear?</summary><p>In season. Haunted runs all October, and Christmas runs from December 1 to January 1.</p></details><details><summary>What is Classic?</summary><p>One endless run with no stars, only your best score.</p></details></div>
   <p class="small">More help on the <a href="/support/">support page</a>.</p>
 </div></section>
 <section class="final" id="notify"><div class="wrap final-grid">
-  <div class="final-cat"><img src="/assets/crops/cat-clap.webp" alt="The cat mid-clap in a burst of light" width="620" height="700" class="final-img" loading="lazy" decoding="async"></div>
+  <div class="final-cat" data-par="0.05"><img src="/assets/crops/cat-clap.webp" alt="The cat mid-clap in a burst of light" width="620" height="700" class="final-img" loading="lazy" decoding="async"></div>
   <div class="final-copy">
     <h2>The bugs won't clap themselves.</h2>
-    <p>Your cat has places to go, bugs to clap, and a nap to get back to.</p>
-    <p class="big">What are you waiting for?</p>
     <form class="notify" id="notify-form" action="mailto:support@clappycat.com" method="get">
       <input type="hidden" name="subject" value="Notify me when Clappy Cat launches">
       <label class="sr" for="notify-email">Your email address</label>
       <div class="field">
         <input id="notify-email" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" pattern="[^@\s]+@[^@\s]+\.[^@\s]+">
-        <button type="submit">Get launch notification</button>
+        <button type="submit">Get notified at launch</button>
       </div>
       <p class="consent">We'll only use your email to tell you when Clappy Cat launches. Sending opens your email app with a ready-made note to us. <a href="/privacy/">Privacy Policy</a></p>
       <p class="ok" role="status" hidden><strong>Nearly done.</strong> Your email app should now show a note to us. Tap Send and you're on the list. We'll tell you the day the cat goes live.</p>
@@ -169,9 +154,11 @@
   </div>
 </div></section>
 </main>
+<div class="sticky-cta" role="region" aria-label="Get notified"><a class="btn" href="/#notify">Get notified at launch</a></div>
 <footer class="foot"><div class="wrap">
     <p class="foot-links"><a href="/worlds/">Worlds</a><a href="/cats/">Cats</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
     <p>Clappy Cat for iPhone. &copy; 2026 Minimal Style Publishing</p>
   </div></footer>
+  <script src="/assets/site.js?v=7" defer></script>
 </body>
 </html>

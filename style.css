@@ -3,9 +3,9 @@
    separately (never the "background" shorthand with a colour plus gradients). */
 :root{
   color-scheme: dark;
-  --night:#0c0e1a; --night2:#131938; --card:#1a1e34; --card2:#232a4d; --line:#343b63;
+  --night:#101220; --night2:#131938; --card:#1a1e34; --card2:#232a4d; --line:#343b63;
   --white:#fff; --soft:#e2e5f3; --cream:#fff3b0; --gold:#ffd84a; --orange:#ff9f1c; --pink:#ff5a79;
-  --ink:#1b1830; --ink2:#38334d; --paper:#fff6e0; --brown:#2b1800;
+  --ink:#1b1830; --ink2:#38334d; --paper:#fff6e0; --brown:#3d2200;
   --max:1120px; --r:26px;
   --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -89,7 +89,7 @@ p{margin:0 0 .7em}
 
 /* ---------- hero ---------- */
 .hero{padding:30px 0 60px;background-color:var(--night);
-  background-image:radial-gradient(ellipse 70% 55% at 78% 38%,rgba(111,195,244,.32),rgba(111,195,244,0) 70%),linear-gradient(180deg,#141b40 0%,#0c0e1a 100%)}
+  background-image:radial-gradient(ellipse 70% 55% at 78% 38%,rgba(111,195,244,.32),rgba(111,195,244,0) 70%),linear-gradient(180deg,#141b40 0%,#101220 100%)}
 .hero-grid{display:grid;gap:36px;align-items:center}
 @media(min-width:900px){.hero{padding:64px 0 96px}.hero-grid{grid-template-columns:1.1fr .9fr;gap:56px}}
 .hero h1{font-size:clamp(3.3rem,16vw,6.8rem);line-height:.9;text-transform:uppercase;letter-spacing:-.03em;margin:4px 0 22px;color:var(--white)}
@@ -308,3 +308,35 @@ code{color:var(--cream)}
   .holstrip b{font-size:.92rem;line-height:1.2}
   .holstrip span{font-size:.8rem;line-height:1.2}
 }
+
+/* ---------- v1.01 additions ---------- */
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(/assets/fonts/nunito-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.btn{position:relative;border-radius:22px}
+.burst{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #fff;pointer-events:none;animation:burst .6s ease-out forwards}
+@keyframes burst{0%{transform:scale(.4);opacity:1}100%{transform:scale(7);opacity:0}}
+.hero-media,.final-cat{will-change:transform}
+.bugs.six{grid-template-columns:repeat(2,1fr)}
+@media(min-width:1000px){.bugs.six{grid-template-columns:repeat(3,1fr)}}
+.catgrid.eight{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.catgrid.eight{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.holshots{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.holshots .phone{flex:0 0 min(46vw,230px);width:auto;margin:0;scroll-snap-align:start}
+.story-art .phone{flex:1 1 0;min-width:0;width:auto;max-width:260px}
+.foot{background-color:#101220}
+.sticky-cta{display:none}
+@media(max-width:899px){
+  body.home{padding-bottom:84px}
+  body.home .bar .btn-sm{display:none}
+  body.home .menu{margin-left:auto}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background-color:rgba(16,18,32,.96);border-top:1px solid #2b3160;transition:transform .25s ease}
+  @supports (backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px)){.sticky-cta{background-color:rgba(18,20,34,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+  .sticky-cta .btn{display:block;width:100%}
+  .sticky-cta.off{transform:translateY(110%)}
+}
+@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}.burst{display:none}}
+.split>*{min-width:0}
+.story-art .phone{width:100%}
+.holshots .phone{min-width:0;max-width:none}
+.story-art .phone{min-width:0}

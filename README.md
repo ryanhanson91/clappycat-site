@@ -1,13 +1,13 @@
 # clappycat.com
 
-Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojekyll). Plain HTML and CSS, about 20 lines of inline JS for the signup form. No frameworks, webfonts, trackers or analytics.
+Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojekyll). Plain HTML and CSS, about 20 lines of inline JS for the signup form. No frameworks, trackers or analytics. Nunito is self-hosted (assets/fonts). assets/site.js adds the button burst, light parallax and the phone sticky bar, and respects reduced motion.
 
 ## Pages
 - / : home (generated)
 - /worlds/ : all 17 areas, holiday levels, bug files (generated)
 - /cats/ : all 26 cats (generated)
 - /press/ : press and creator kit (generated)
-- /privacy/ and /support/ (plus privacy.html, support.html): hand-written text. The build only swaps in the shared header and footer.
+- /privacy/ and /support/ (plus privacy.html, support.html): text lives in privacy() and support() in tools/build.py. Keep it in step with the app's real data practices.
 - style.css : shared styles. It is linked as style.css?v=N. Bump CSS_VERSION in tools/build.py when the CSS changes.
 
 ## Build
@@ -23,7 +23,7 @@ Set APP_STORE_URL and APP_STORE_ID at the top of tools/build.py and rerun. Every
 The signup form has no backend. It opens the visitor's own email app with a ready-made note to SIGNUP_EMAIL. The address is in the form's mailto: action but is never shown as text. To use a real list service later, replace signup() in tools/build.py.
 
 ## Images (assets/)
-Screenshots are portrait JPGs about 720 px wide, named as in the website brief (clappy-cat-01-garden.jpg ... clappy-cat-19-walking-christmas.jpg). The site shows a screenshot only if its file exists. Nothing empty is ever shown. To add one, drop the file in assets/ (and the full-size original in /workspace/clappycat-assets/), rerun the build and commit.
+Screenshots are portrait JPGs about 720 px wide, named as in website brief v1.01 (clappy-cat-01-garden.jpg ... clappy-cat-21-nutcracker-ballroom.jpg). Each also has a .webp copy, which the pages use; the JPGs are kept for press downloads. Regenerate the WebP when a JPG changes. The site shows a screenshot only if its file exists. Nothing empty is ever shown. To add one, drop the file in assets/ (and the full-size original in /workspace/clappycat-assets/), rerun the build and commit.
 
 Optional slots that switch on automatically when the file is added:
 - assets/hero.mp4 : hero gameplay loop (portrait, muted, 10 to 20 s, under 3 MB). It replaces the screenshot reel.
@@ -33,7 +33,7 @@ Optional slots that switch on automatically when the file is added:
 - assets/clappy-cat-storybook.jpg : a Storybook screenshot for the featured worlds gallery.
 
 ## app-ads.txt
-Not published yet. Add app-ads.txt at the root with the real AdMob line: google.com, pub-<16 digits>, DIRECT, f08c47fec0942fa0
+Live at the root and not generated: google.com, pub-6975433244908534, DIRECT, f08c47fec0942fa0. Do not change it.
 
 ## Content rules
-Never mention or allude to any other game or app. No in-app purchase prices. No invented reviews, ratings or stats. The privacy policy matches the App Store privacy answers.
+Facts come from website brief v1.01 (game build of 15 December 2026); counts live in the lists at the top of tools/build.py. Never mention or allude to any other game or app. No in-app purchase prices. No invented reviews, ratings or stats. The privacy policy matches the App Store privacy answers.

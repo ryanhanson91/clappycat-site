@@ -14,7 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://clappycat.com"
 STUDIO = "Minimal Style Publishing"
 YEAR = 2026
-CSS_VERSION = "6"
+BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
+CSS_VERSION = "7"
 
 # ---------------------------------------------------------------------------
 # CONFIG: launch switch. While APP_STORE_URL is empty the site shows
@@ -33,11 +34,11 @@ SIGNUP_EMAIL = "support@clappycat.com"
 SIGNUP_SUBJECT = "Notify me when Clappy Cat launches"
 
 LIVE = bool(APP_STORE_URL)
-CTA_LABEL = "Play Clappy Cat" if LIVE else "Get launch notification"
+CTA_LABEL = "Play Clappy Cat" if LIVE else "Get notified at launch"
 CTA_HREF = APP_STORE_URL if LIVE else "/#notify"
 NAV_LABEL = "Play now" if LIVE else "Get notified"
 
-# CONFIG: game data from the updated website brief (14 December 2026 build: 154 levels, 163 bugs). Counts are computed from these lists.
+# CONFIG: game data from website brief v1.01 (game build of 15 December 2026: 154 levels, 177 bugs, 26 cats, 25 holiday levels). Counts are computed from these lists.
 AREAS = [  # (name, levels, stops)
  ("Home Turf",10,"Garden, Meadow, Barnyard, Bayou, City, Beach"),
  ("Great Outdoors",7,"Cloud Walk, Balloon Festival, Treetop Village, Desert, Jungle"),
@@ -57,7 +58,9 @@ AREAS = [  # (name, levels, stops)
  ("The Invasion",10,"Crop Circles, Las Vegas, Area 51, New York, Space Station"),
  ("Off World",12,"The Mothership, The Asteroid Rig, The Crystal Moon, The Ice World"),
 ]
-HOLIDAY_LEVELS = ["Valentine's","St. Pat's","Easter","Memorial Day","July 4th","Labor Day","Haunted","Thanksgiving","Christmas","Santa's Workshop","Tropical Christmas"]
+HOLIDAYS = [  # (holiday, number of levels)
+ ("Valentine's",5),("St. Pat's",5),("Easter",2),("Memorial Day",1),("July 4th",1),("Labor Day",1),("Halloween",1),("Thanksgiving",1),("Christmas",8),
+]
 CATS = [  # (name, power, season or None)
  ("Tabby","Balanced. The standard cat.",None),("Tuxedo","Wider clap",None),("Siamese","Quicker hop",None),
  ("Bombay","Shows when to tap",None),("Calico","4 lives",None),("Persian","No stumble",None),
@@ -80,10 +83,10 @@ BUGS = [  # the game's own descriptions
  ("Cheshire moth","Vanishes slowly as it comes, till nothing is left but the grin. Clap the grin."),
  ("Jigsaw bug","Comes in two halves, high and low, that snap together just before they reach you."),
 ]
-N_LEVELS = sum(a[1] for a in AREAS); N_AREAS = len(AREAS); N_HOLIDAY = len(HOLIDAY_LEVELS)
+N_LEVELS = sum(a[1] for a in AREAS); N_AREAS = len(AREAS); N_HOLIDAY = sum(h[1] for h in HOLIDAYS); N_HOLIDAYS = len(HOLIDAYS)
 N_CATS = len(CATS); N_CATS_HOL = sum(1 for c in CATS if c[2]); N_CATS_STD = N_CATS - N_CATS_HOL
-N_BUGS = 163; N_TUNES = "130"; N_DIFF = 5
-assert (N_LEVELS, N_AREAS, N_HOLIDAY, N_CATS, N_CATS_STD, N_CATS_HOL) == (154, 17, 11, 26, 19, 7)
+N_BUGS = 177; N_TUNES = "130"; N_DIFF = 5
+assert (N_LEVELS, N_AREAS, N_HOLIDAY, N_HOLIDAYS, N_CATS, N_CATS_STD, N_CATS_HOL) == (154, 17, 25, 9, 26, 19, 7)
 
 # Screenshot files (from the website brief) and their alt text.
 SHOTS = {
@@ -106,7 +109,9 @@ SHOTS = {
  "clappy-cat-17-walking-city-night.jpg": "The cat walking a city street at night, with a traffic cone to hop",
  "clappy-cat-18-walking-gingerbread-house.jpg": "The cat walking past the gingerbread house at night",
  "clappy-cat-19-walking-christmas.jpg": "Santa Claws walking through the snow as a dragonfly comes in",
- "clappy-cat-storybook.jpg": "The cat in the Storybook area",
+ "clappy-cat-20-christmas-market.jpg": "Santa Claws clapping above the stalls of The Christmas Market",
+ "clappy-cat-21-nutcracker-ballroom.jpg": "Santa Claws in The Nutcracker's Ballroom, among toy blocks and a drum",
+ "clappy-cat-storybook.jpg": "The cat walking through Sherwood Forest in the Storybook area",
 }
 # Optional media slots: they appear automatically once the file is in assets/.
 HERO_VIDEO = "hero.mp4"          # 10-20 s portrait gameplay loop, muted, under 3 MB
@@ -116,6 +121,9 @@ FEATURED_AREAS = [  # (area, candidate screenshots in order of preference)
  ("Home Turf", ["clappy-cat-02-city-night.jpg", "clappy-cat-15-walking-beach.jpg", "clappy-cat-09-level-map.jpg"]),
  ("Great Outdoors", ["clappy-cat-16-walking-balloon-festival.jpg"]),
  ("Storybook", ["clappy-cat-storybook.jpg"]),
+ ("Grim Tales", ["clappy-cat-18-walking-gingerbread-house.jpg"]),
+ ("High Seas", ["clappy-cat-03-pirate-ship.jpg"]),
+ ("Fungus Among Us", ["clappy-cat-05-glowcap-grove.jpg"]),
  ("Enchanted Woods", ["clappy-cat-06-enchanted-woods.jpg"]),
  ("Out of This World", ["clappy-cat-04-moon-astro-cat.jpg"]),
 ]
@@ -123,10 +131,7 @@ AREA_OF = {"clappy-cat-02-city-night.jpg":"Home Turf","clappy-cat-15-walking-bea
  "clappy-cat-14-walking-garden.jpg":"Home Turf","clappy-cat-17-walking-city-night.jpg":"Home Turf","clappy-cat-16-walking-balloon-festival.jpg":"Great Outdoors",
  "clappy-cat-storybook.jpg":"Storybook","clappy-cat-18-walking-gingerbread-house.jpg":"Grim Tales","clappy-cat-03-pirate-ship.jpg":"High Seas",
  "clappy-cat-06-enchanted-woods.jpg":"Enchanted Woods","clappy-cat-05-glowcap-grove.jpg":"Fungus Among Us","clappy-cat-04-moon-astro-cat.jpg":"Out of This World"}
-HIGHLIGHT_CATS = [  # (name, line from the brief, big stat used when no portrait exists)
- ("Tabby","The balanced original.","Balanced"),("Tuxedo","Wider claps.","Wide clap"),("Siamese","Quicker hops.","Quick hop"),
- ("Calico","Four lives.","4 lives"),("Lucky Cat","Nine lives.","9 lives"),("Astro Cat","Quick jumps, even in space.","Space-ready"),
-]
+HIGHLIGHT_CATS = ["Tabby","Tuxedo","Calico","Persian","Dog Cat","Astro Cat","Lucky Cat","Santa Claws"]  # shown on the home page; powers come from CATS
 
 E = lambda s: html.escape(s, quote=True)
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -143,6 +148,7 @@ def size(path):
 def img(f, alt, cls="", eager=False, sizes=None):
     """<img> for assets/f, or '' when the file is missing."""
     if not has(f): return ""
+    if f.endswith(".jpg") and has(f[:-4] + ".webp"): f = f[:-4] + ".webp"   # WebP copy for the page; the JPG stays for press downloads
     w, h = size(A(f))
     load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
     c = ' class="%s"' % cls if cls else ""
@@ -174,7 +180,7 @@ def head(title, desc, path, extra=""):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0e1a">
+  <meta name="theme-color" content="#101220">
   <meta name="color-scheme" content="dark light">
   <title>%(t)s</title>
   <meta name="description" content="%(d)s">
@@ -187,7 +193,8 @@ def head(title, desc, path, extra=""):
 %(og)s
   <meta name="twitter:title" content="%(t)s">
   <meta name="twitter:description" content="%(d)s">
-%(b)s  <link rel="stylesheet" href="/style.css?v=%(v)s">
+%(b)s  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=%(v)s">
 %(x)s</head>
 ''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra)
 
@@ -208,15 +215,16 @@ def footer():
     <p class="foot-links"><a href="/worlds/">Worlds</a><a href="/cats/">Cats</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
     <p>Clappy Cat for iPhone. &copy; %d %s</p>
   </div></footer>
-''' % (YEAR, E(STUDIO))
+  <script src="/assets/site.js?v=%s" defer></script>
+''' % (YEAR, E(STUDIO), CSS_VERSION)
 
 def hero_media():
     if has(HERO_VIDEO):
-        return '<div class="hero-media"><video class="hero-video" src="/assets/%s" poster="/assets/%s" autoplay muted loop playsinline preload="metadata" aria-label="Clappy Cat gameplay"></video></div>' % (HERO_VIDEO, HERO_REEL[0])
+        return '<div class="hero-media" data-par="0.06"><video class="hero-video" src="/assets/%s" poster="/assets/%s" autoplay muted loop playsinline preload="metadata" aria-label="Clappy Cat gameplay"></video></div>' % (HERO_VIDEO, HERO_REEL[0])
     frames = [f for f in HERO_REEL if has(f)]
     if not frames: return ""
     imgs = "".join(img(f, SHOTS[f], "f%d" % (i + 1), eager=(i == 0)) for i, f in enumerate(frames))
-    return '<div class="hero-media"><div class="reel n%d">%s</div></div>' % (len(frames), imgs)
+    return '<div class="hero-media" data-par="0.06"><div class="reel n%d">%s</div></div>' % (len(frames), imgs)
 
 def signup():
     if LIVE: return ""
@@ -225,7 +233,7 @@ def signup():
       <label class="sr" for="notify-email">Your email address</label>
       <div class="field">
         <input id="notify-email" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" pattern="[^@\\s]+@[^@\\s]+\\.[^@\\s]+">
-        <button type="submit">Get launch notification</button>
+        <button type="submit">Get notified at launch</button>
       </div>
       <p class="consent">We'll only use your email to tell you when Clappy Cat launches. Sending opens your email app with a ready-made note to us. <a href="/privacy/">Privacy Policy</a></p>
       <p class="ok" role="status" hidden><strong>Nearly done.</strong> Your email app should now show a note to us. Tap Send and you're on the list. We'll tell you the day the cat goes live.</p>
@@ -238,185 +246,173 @@ def home():
     ld = json.dumps({"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clappy Cat",
         "applicationCategory":"GameApplication","operatingSystem":"iPhone","description":DESC,
         "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":STUDIO},"url":SITE+"/"})
-    keywords = '  <meta name="keywords" content="Clappy Cat, cat arcade game, funny cat game, one tap mobile game, casual arcade game, free cat game, iPhone game">\n'
+    keywords = '  <meta name="keywords" content="Clappy Cat, one tap mobile game, casual arcade game, free cat game, bug clapping game, iPhone game">\n'
     out = [head(TITLE, DESC, "/", keywords + '  <script type="application/ld+json">%s</script>\n' % ld), '<body class="home">\n', header(), '<main>\n']
+    areas_lv = dict((a[0], a[1]) for a in AREAS)
     # 1 HERO
-    out.append('''<section class="hero" id="top"><div class="wrap hero-grid">
+    out.append(f'''<section class="hero" id="top"><div class="wrap hero-grid">
   <div class="hero-copy">
     <p class="kicker">Clappy Cat for iPhone</p>
     <h1>No nap.<br>No mercy.</h1>
-    <p class="hero-lead">Two hours of sleep. That's all this cat asks.</p>
-    <p>Unfortunately, the bugs have other plans.</p>
-    <p>One tap to jump. One perfectly timed clap. And absolutely no time for a nap.</p>
-    <div class="ctas">%s%s</div>
-    <p class="tagline">Easy to learn. Rude to master.</p>
-    %s
+    <p class="hero-lead">Tap to jump. Clap the bug. A one-tap timing game with {N_LEVELS} levels, {N_CATS} cats and one cat who just wants two hours of sleep.</p>
+    <div class="ctas">{btn()}{btn("See how it plays", "#game", "btn btn-ghost")}</div>
+    {"" if LIVE else '<p class="avail">Free to play. Coming soon to the App Store.</p>'}
   </div>
-  %s
+  {hero_media()}
 </div></section>
-''' % (btn(), btn("See how it works", "#game", "btn btn-ghost"),
-       "" if LIVE else '<p class="avail">Free to play. Coming soon to the App Store.</p>', hero_media()))
-    # 2 HOOK
-    steps = [("01","Jump","Bugs are coming. Tap to make your cat jump.","crops/step-jump.webp","The cat walking along the garden fence as a fly heads his way"),
-             ("02","Clap","Timing is everything. Hit the bug at just the right moment.","crops/step-clap.webp","The cat mid-jump, clapping in a burst of light as a fly comes in"),
-             ("03","Survive","Miss three bugs and your run is over. No pressure.","crops/step-survive.webp","The score and three hearts at the top of the screen")]
-    st = "".join('<li class="step s%d"><div class="step-art">%s</div><div class="step-txt"><span class="num">%s</span><h3>%s</h3><p>%s</p></div></li>' % (i+1, img(f, a), n, t, E(d)) for i,(n,t,d,f,a) in enumerate(steps))
+''')
+    # 2 HOW TO PLAY
+    steps = [("01","Tap to jump.","Bugs fly in from the right. Clap each one before it gets past.","crops/step-jump.webp","The cat walking along the garden fence as a fly heads his way"),
+             ("02","Time the clap.","Tap as a low bug arrives. Tap earlier for a high one.","crops/step-clap.webp","The cat mid-jump, clapping in a burst of light as a fly comes in"),
+             ("03","Don't let one get past.","Every bug that gets past costs one of three lives.","crops/step-survive.webp","The score and three hearts at the top of the screen")]
+    st = "".join('<li class="step s%d"><div class="step-art">%s</div><div class="step-txt"><span class="num">%s</span><h3>%s</h3><p>%s</p></div></li>' % (i+1, img(f, a), n, E(t), E(d)) for i,(n,t,d,f,a) in enumerate(steps))
     clip = '<div class="clip"><video src="/assets/%s" autoplay muted loop playsinline preload="metadata" aria-label="Short gameplay clip"></video></div>' % GAMEPLAY_VIDEO if has(GAMEPLAY_VIDEO) else ""
-    out.append('''<section class="sec light" id="game"><div class="wrap">
-  <h2>One tap. A whole lot of trouble.</h2>
-  <ol class="steps">%s</ol>%s
+    out.append(f'''<section class="sec light" id="game"><div class="wrap">
+  <h2>One tap. That's the whole game.</h2>
+  <ol class="steps">{st}</ol>{clip}
 </div></section>
-''' % (st, clip))
-    # 3 CHALLENGE
-    bug_cards = "".join('<li class="bug">%s<h3>%s</h3><p>%s</p></li>' % (img("bugs/%s.webp" % slug(n), n, "bug-art"), E(n), E(d)) for n, d in BUGS[:4])
-    out.append('''<section class="sec dark" id="challenge"><div class="wrap split">
+''')
+    # 3 THE SKILL
+    out.append(f'''<section class="sec dark" id="skill"><div class="wrap split">
   <div>
-    <h2>It starts cute. It doesn't stay easy.</h2>
-    <p class="big">Mashing the screen won't save you.</p>
-    <p>Some bugs hover. Some dive. Some disappear. Others have absolutely no business being anywhere near your cat.</p>
-    <p>Learn their patterns, master your timing, and see how far you can get.</p>
+    <h2>Easy to learn. Rude to master.</h2>
+    <p class="big">Mashing gets you nowhere.</p>
+    <p>A jump that claps nothing ends in a stumble. Miss on the way up and you get one more chance on the way down.</p>
     <ul class="ticks">
-      <li><b>%d</b> different bugs.</li>
-      <li><b>Five</b> difficulty settings.</li>
-      <li>Obstacles that demand more than just good timing.</li>
-      <li>Stars to earn and levels to unlock.</li>
-      <li>An <b>IMPOSSIBLE</b> mode for people who apparently hate themselves.</li>
+      <li>Clap <b>50</b> bugs in one run to earn a star and open the next level. <b>100</b> earns two stars and <b>150</b> earns three.</li>
+      <li><b>Five</b> difficulty settings, from Easy to <b>IMPOSSIBLE</b>: the fastest bugs, a tiny clap and one life.</li>
+      <li>From level 4, hop over rakes, logs and curbs.</li>
+      <li>Every clap lands with a clap sound and a haptic tap on the phone.</li>
     </ul>
   </div>
-  <div class="bug-side">
-    %s
-  </div>
-</div>
-<div class="wrap">
-  <h3 class="mini">From the bug files</h3>
-  <ul class="bugs">%s</ul>
-  <p class="more"><a class="btn btn-ghost" href="/worlds/#bugs">Read all the bug files</a></p>
+  <div class="bug-side">{shot("clappy-cat-17-walking-city-night.jpg", "phone")}</div>
 </div></section>
-''' % (N_BUGS, shot("clappy-cat-11-bug-card.jpg", "phone"), bug_cards))
+''')
     # 4 WORLDS
     cards = []
     for area, cands in FEATURED_AREAS:
         f = next((c for c in cands if has(c)), None)
         if not f: continue
-        lv = dict((a[0], a[1]) for a in AREAS)[area]
-        cards.append('<li class="world">%s<div class="world-cap"><h3>%s</h3><p>%d levels</p></div></li>' % (shot(f), E(area), lv))
-    out.append('''<section class="sec night" id="worlds"><div class="wrap">
-  <h2>%d levels. %d worlds. Zero peace and quiet.</h2>
+        cards.append('<li class="world">%s<div class="world-cap"><h3>%s</h3><p>%d levels</p></div></li>' % (shot(f), E(area), areas_lv[area]))
+    out.append(f'''<section class="sec night" id="worlds"><div class="wrap">
+  <h2>{N_LEVELS} levels. {N_AREAS} areas. One very tired cat.</h2>
   <div class="lede">
-    <p class="big">The adventure starts in the garden.</p>
-    <p>Then things get a little out of hand.</p>
-    <p>From storybooks and enchanted forests to pirate ships, deep oceans, haunted places, and outer space, there's always somewhere new to get into trouble.</p>
+    <p class="big">Start in the garden. End up in space.</p>
+    <p>A garden, a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. More worlds are on the way.</p>
   </div>
 </div>
-<ul class="gallery" aria-label="Featured worlds. Swipe sideways for more.">%s</ul>
-<div class="wrap center"><a class="btn btn-ghost" href="/worlds/">Explore all %d areas</a></div>
+<ul class="gallery" aria-label="Featured areas. Swipe sideways for more.">{"".join(cards)}</ul>
+<div class="wrap center"><a class="btn btn-ghost" href="/worlds/">Explore all {N_AREAS} areas</a></div>
 </section>
-''' % (N_LEVELS, N_AREAS, "".join(cards), N_AREAS))
-    # 5 CATS
+''')
+    # 5 BUGS
+    show_bugs = ["Bee", "Firefly", "Grasshopper", "Spider", "Jellyfish", "Cheshire moth"]
+    bug_cards = "".join('<li class="bug">%s<h3>%s</h3><p>%s</p></li>' % (img("bugs/%s.webp" % slug(n), n, "bug-art"), E(n), E(d)) for n, d in BUGS if n in show_bugs)
+    out.append(f'''<section class="sec dark" id="bugs"><div class="wrap split">
+  <div>
+    <h2>Every level, a new troublemaker.</h2>
+    <p class="big">{N_BUGS} kinds of bug, and the new one on each level has a habit to learn.</p>
+    <p>Bees hover. Fireflies go dark between blinks. The grasshopper waits, then leaps. Learn the habit and the clap gets easier.</p>
+  </div>
+  <div class="bug-side">{shot("clappy-cat-11-bug-card.jpg", "phone")}</div>
+</div>
+<div class="wrap">
+  <h3 class="mini">From the bug files</h3>
+  <ul class="bugs six">{bug_cards}</ul>
+  <p class="more"><a class="btn btn-ghost" href="/worlds/#bugs">Read all the bug files</a></p>
+</div></section>
+''')
+    # 6 CATS
     cc = []
-    for n, line, stat in HIGHLIGHT_CATS:
-        season = dict((c[0], c[2]) for c in CATS)[n]
+    for n in HIGHLIGHT_CATS:
+        _, power, season = next(c for c in CATS if c[0] == n)
         pic = cat_img(n)
-        art = pic if pic else '<div class="stat"><span>%s</span></div>' % E(stat)
+        art = pic if pic else '<div class="stat"><span>%s</span></div>' % E(power)
         tag = '<span class="tag">%s</span>' % E(season) if season else ""
-        cc.append('<li class="catcard">%s<h3>%s</h3><p>%s</p>%s</li>' % (art, E(n), E(line), tag))
-    out.append('''<section class="sec light" id="cats"><div class="wrap">
-  <h2>One cat wasn't enough.</h2>
+        cc.append('<li class="catcard">%s<h3>%s</h3><p>%s</p>%s</li>' % (art, E(n), E(power), tag))
+    out.append(f'''<section class="sec light" id="cats"><div class="wrap">
+  <h2>{N_CATS} cats. Each one bends the rules a little.</h2>
   <div class="lede">
-    <p class="big">Meet %d playable cats. Each one brings a different advantage to the fight.</p>
-    <p>Some clap wider. Some jump faster. Some have extra lives.</p>
-    <p>And one is apparently a dog.</p>
+    <p class="big">Tuxedo has a wider clap. Calico has 4 lives. Lucky Cat has 9.</p>
+    <p>The hero is a tabby who walks on his hind legs. {N_CATS - 1} more cats each change how the game plays.</p>
   </div>
-</div>
-<ul class="catrow" aria-label="Featured cats. Swipe sideways for more.">%s</ul>
-<div class="wrap center"><a class="btn btn-dark" href="/cats/">Meet all %d cats</a></div>
-</section>
-''' % (N_CATS, "".join(cc), N_CATS))
-    # 6 STORY
+  <ul class="catgrid eight">{"".join(cc)}</ul>
+  <p class="center more"><a class="btn btn-dark" href="/cats/">Meet all {N_CATS} cats</a></p>
+</div></section>
+''')
+    # 7 STORY
     story_imgs = "".join(x for x in (shot("clappy-cat-12-comic-two-hours-of-sleep.jpg", "phone"), shot("clappy-cat-13-comic-no-nap-no-mercy.jpg", "phone")) if x)
-    out.append('''<section class="sec dark" id="story"><div class="wrap split">
+    out.append(f'''<section class="sec dark" id="story"><div class="wrap split">
   <div class="story-copy">
-    <h2>He just wanted a nap.</h2>
-    <p>It was supposed to be a quiet afternoon.</p>
-    <p>Two hours of uninterrupted sleep.</p>
-    <p class="big">Then came the flies.</p>
-    <p>Now our reluctant hero is on a journey through gardens, storybooks, deep oceans, strange worlds, and places that probably shouldn't exist.</p>
-    <p>All in pursuit of one simple dream:</p>
-    <p class="dream">A little peace and quiet.</p>
+    <h2>Noon. Nap o'clock.</h2>
+    <p class="big">He asked for two hours of sleep. The flies said no.</p>
+    <p>So he stands up on his hind legs and vows to clap every bug. The trail leads out of the garden and through storybooks, tall tales, the deep sea and outer space. The story is told in short comics, and something bigger is behind the bugs.</p>
+    <p class="dream">Two hours of sleep. That is ALL I ask.</p>
   </div>
-  <div class="story-art">%s</div>
+  <div class="story-art">{story_imgs}</div>
 </div></section>
-''' % story_imgs)
-    # 7 MODES
-    out.append('''<section class="sec light" id="modes"><div class="wrap">
-  <h2>Play your way.</h2>
-  <div class="modes">
-    <article class="mode">
-      <p class="mode-k">Story mode</p>
-      <p>A journey through %d levels, %d areas, and an increasingly ridiculous collection of bugs.</p>
-      <p class="note">No video ads interrupt your Story run.</p>
-    </article>
-    <article class="mode alt">
-      <p class="mode-k">Classic mode</p>
-      <p>One endless run. No stars. No stopping.</p>
-      <p class="note">Just your best score versus your next attempt.</p>
-    </article>
-  </div>
+''')
+    # 8 HOLIDAYS
+    hol_cats = "".join('<li>%s<b>%s</b><span>%s</span></li>' % (cat_img(n, "mini") , E(n), E(s)) for n, p, s in CATS if s)
+    hol_shots = "".join(x for x in (shot("clappy-cat-07-christmas-santa-claws.jpg", "phone"), shot("clappy-cat-20-christmas-market.jpg", "phone"), shot("clappy-cat-21-nutcracker-ballroom.jpg", "phone"), shot("clappy-cat-19-walking-christmas.jpg", "phone")) if x)
+    out.append(f'''<section class="sec holiday" id="holidays"><div class="wrap">
+  <h2>Here for the holidays. Gone after.</h2>
+  <p class="big">Holiday levels and cats turn up in season and leave when it ends.</p>
+  <p>{N_HOLIDAY} holiday levels and {N_CATS_HOL} holiday cats arrive across {N_HOLIDAYS} holidays, from Valentine's Day to Christmas. Christmas alone has eight levels. Holiday cats are free to play during their holiday.</p>
+  {'<div class="holshots">%s</div>' % hol_shots if hol_shots else ""}
+  <ul class="holstrip" aria-label="Holiday cats">{hol_cats}</ul>
+  <p><a class="textlink" href="/worlds/#holidays">See every holiday level</a></p>
 </div></section>
-''' % (N_LEVELS, N_AREAS))
-    # 8 REWARDS
+''')
+    # 9 FAIR PLAY
     out.append('''<section class="sec night" id="help"><div class="wrap split">
   <div>
-    <h2>Need a little help?</h2>
-    <p class="big">Sometimes the bugs win.</p>
-    <p>That's okay. We've got options.</p>
-    <p>Watch a video if you want a little boost. It's your call: these are optional rewarded videos, and nothing plays unless you choose it.</p>
+    <h2>Free to play. Video ads are your call.</h2>
+    <p class="big">No ad ever interrupts a Story run.</p>
+    <p>Watch one only if you want a shield or an extra life. One purchase removes every ad.</p>
+    <p>Banner ads show on menus and in Classic runs, never in a Story run or a comic. There are no subscriptions, and nothing random is sold.</p>
   </div>
-  <ul class="boosts">
-    <li>A protective shield.</li><li>A revive.</li><li>Slower bugs.</li><li>A bigger clap.</li><li>A mystery cat on loan.</li>
+  <ul class="boosts" aria-label="What a video ad can get you">
+    <li>A shield.</li><li>A revive.</li><li>Slower bugs.</li><li>A bigger clap.</li><li>A mystery cat on loan for three runs.</li>
   </ul>
 </div></section>
 ''')
-    # 9 SEASONAL
-    hol_cats = "".join('<li>%s<b>%s</b><span>%s</span></li>' % (cat_img(n, "mini") , E(n), E(s)) for n, p, s in CATS if s)
-    hol_shots = "".join(x for x in (shot("clappy-cat-07-christmas-santa-claws.jpg", "phone"), shot("clappy-cat-19-walking-christmas.jpg", "phone")) if x)
-    out.append('''<section class="sec holiday" id="holidays"><div class="wrap">
-  <h2>The cat doesn't get holidays.</h2>
-  <p class="big">Special events bring new cats, seasonal levels, and holiday trouble.</p>
-  <p>From Valentine's Day to Halloween and Christmas, the bugs never seem to take a day off.</p>
-  %s
-  <ul class="holstrip" aria-label="Holiday cats">%s</ul>
-  <p><a class="textlink" href="/worlds/#holidays">See every holiday level</a></p>
+    # 10 CREATORS
+    out.append(f'''<section class="sec light" id="creators"><div class="wrap">
+  <h2>Made for one more try.</h2>
+  <p class="big">A score to beat and a difficulty called IMPOSSIBLE.</p>
+  <p>Filming a run? The facts, screenshots and colours are in the press and creator kit. Questions go to <a href="mailto:{E(SIGNUP_EMAIL)}?subject=Clappy%20Cat%20press">{E(SIGNUP_EMAIL)}</a>.</p>
+  <p class="more"><a class="btn btn-dark" href="/press/">Press and creator kit</a></p>
 </div></section>
-''' % ('<div class="holshots">%s</div>' % hol_shots if hol_shots else "", hol_cats))
-    # FAQ
-    faq = [("Is Clappy Cat free?","Yes. Clappy Cat is free to play, with optional one-time purchases."),
-           ("Are there advertisements?","Video advertisements are optional. They only play when you choose to watch one for an in-game reward. Story Mode is never interrupted."),
-           ("How do I unlock new levels?","Earn 50 claps in one run to earn a star and unlock the next level."),
-           ("What is Classic Mode?","An endless run where your only objective is to beat your best score."),
-           ("Are there different cats?","Yes. There are %d playable cats, each with different abilities." % N_CATS),
-           ("Are there seasonal events?","Yes. Special holiday levels and characters appear throughout the year.")]
+''')
+    # 11 FAQ
+    faq = [("Is Clappy Cat free?","Yes. It is free to play, with optional one-time purchases."),
+           ("Are there ads?","Banners show on menus and in Classic. Video ads play only when you tap for a boost. One purchase removes them all."),
+           ("How do new levels open?","Clap 50 bugs in one run to earn a star, and the next level opens."),
+           ("When do holiday levels appear?","In season. Haunted runs all October, and Christmas runs from December 1 to January 1."),
+           ("What is Classic?","One endless run with no stars, only your best score.")]
     out.append('''<section class="sec dark" id="faq"><div class="wrap narrow">
-  <h2>FAQ</h2>
+  <h2>Questions</h2>
   <div class="faq">%s</div>
   <p class="small">More help on the <a href="/support/">support page</a>.</p>
 </div></section>
 ''' % "".join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in faq))
-    # 10 FINAL CTA
+    # 12 CLOSING CALL
     out.append('''<section class="final" id="notify"><div class="wrap final-grid">
-  <div class="final-cat">%s</div>
+  <div class="final-cat" data-par="0.05">%s</div>
   <div class="final-copy">
     <h2>The bugs won't clap themselves.</h2>
-    <p>Your cat has places to go, bugs to clap, and a nap to get back to.</p>
-    <p class="big">What are you waiting for?</p>
     %s
     <p class="support-line">Free to play. Optional one-time purchases. No subscriptions.</p>
   </div>
 </div></section>
 ''' % (img("crops/cat-clap.webp", "The cat mid-clap in a burst of light", "final-img"),
        btn("Play Clappy Cat", APP_STORE_URL, "btn btn-dark") if LIVE else signup()))
-    out.append('</main>\n' + footer() + '</body>\n</html>\n')
+    out.append('</main>\n' + sticky() + footer() + '</body>\n</html>\n')
     return "".join(out)
+
+def sticky():
+    return '<div class="sticky-cta" role="region" aria-label="Get notified">%s</div>\n' % btn()
 
 def cta_band():
     return '''<section class="band"><div class="wrap center">
@@ -429,7 +425,7 @@ def cta_band():
 def worlds():
     gal = "".join('<li class="world">%s<div class="world-cap"><h3>%s</h3></div></li>' % (shot(f), E(AREA_OF.get(f, ""))) for f in SHOTS if f in AREA_OF and has(f))
     areas = "".join('<li class="area"><span class="area-n">%02d</span><h3>%s</h3><p class="lv">%d levels</p><p>%s</p></li>' % (i+1, E(n), l, E(s)) for i,(n,l,s) in enumerate(AREAS))
-    hol = "".join('<li>%s</li>' % E(h) for h in HOLIDAY_LEVELS)
+    hol = "".join('<li>%s: %d level%s</li>' % (E(h), n, "" if n == 1 else "s") for h, n in HOLIDAYS)
     hol_cats = "".join('<li>%s<b>%s</b><span>%s · %s</span></li>' % (cat_img(n, "mini"), E(n), E(s), E(p)) for n, p, s in CATS if s)
     bugs = "".join('<li class="bug">%s<h3>%s</h3><p>%s</p></li>' % (img("bugs/%s.webp" % slug(n), n, "bug-art"), E(n), E(d)) for n, d in BUGS)
     return head("Worlds, levels and bugs: Clappy Cat", "All %d areas and %d levels of Clappy Cat, the holiday levels, and the bugs you'll be clapping." % (N_AREAS, N_LEVELS), "/worlds/") + '<body>\n' + header() + '''<main>
@@ -442,15 +438,15 @@ def worlds():
 </section>
 <section class="sec dark" id="areas"><div class="wrap">
   <h2>All %d areas</h2>
-  <p>Each area has its own look, creatures and music. Storybook, Tall Tales, Grim Tales and Wonderland draw on classic books and folklore. More areas are on the way.</p>
+  <p>Each area has its own look, creatures and music. Storybook, Tall Tales, Grim Tales and Wonderland draw on classic books and folklore. More areas and more holiday levels are planned.</p>
   <ol class="areas">%s</ol>
 </div></section>
 <section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Holiday levels</h2>
-  <p class="big">%d holiday levels turn up in season and leave when it ends.</p>
-  <p>Haunted runs all October, and Christmas runs from December 1 to January 1.</p>
+  <p class="big">%d holiday levels across %d holidays turn up in season and leave when it ends.</p>
+  <p>Haunted runs all October, and Christmas runs from December 1 to January 1. Inside a holiday, a star on one level opens the next.</p>
   <ul class="chips">%s</ul>
-  <h3 class="mini">Holiday cats</h3>
+  <h3 class="mini">Holiday cats: free to play during their holiday</h3>
   <ul class="holstrip">%s</ul>
 </div></section>
 <section class="sec dark" id="bugs"><div class="wrap">
@@ -458,7 +454,7 @@ def worlds():
   <p class="big">%d kinds of bug, and every level brings a new one with a habit to learn.</p>
   <ul class="bugs all">%s</ul>
 </div></section>
-''' % (N_LEVELS, N_AREAS, gal, N_AREAS, areas, N_HOLIDAY, hol, hol_cats, N_BUGS, bugs) + cta_band() + '</main>\n' + footer() + '</body>\n</html>\n'
+''' % (N_LEVELS, N_AREAS, gal, N_AREAS, areas, N_HOLIDAY, N_HOLIDAYS, hol, hol_cats, N_BUGS, bugs) + cta_band() + '</main>\n' + footer() + '</body>\n</html>\n'
 
 def cats():
     def grid(items):
@@ -487,7 +483,7 @@ def press():
     present = [f for f in SHOTS if has(f)]
     shots_list = "".join('<li><a href="/assets/%s">%s</a>: %s</li>' % (f, f, E(SHOTS[f])) for f in present)
     if has("og-image.jpg"): shots_list += '<li><a href="/assets/og-image.jpg">og-image.jpg</a>: 1200 x 630 share image</li>'
-    pal = [("Night","#0c0e1a"),("Gold","#ffd84a"),("Orange","#ff9f1c"),("Cream","#fff3b0"),("Heart pink","#ff5a79"),("Garden sky","#6fc3f4"),("Tabby orange","#e59a4b")]
+    pal = [("Night","#101220"),("Gold","#ffd84a"),("Orange","#ff9f1c"),("Cream","#fff3b0"),("Heart pink","#ff5a79"),("Garden sky","#6fc3f4"),("Tabby orange","#e59a4b")]
     sw = "".join('<li><span class="sw" style="background-color:%s"></span>%s <code>%s</code></li>' % (c,n,c) for n,c in pal)
     facts = [("Name","Clappy Cat"),("Genre","Casual arcade, one-tap timing"),("Platform","iPhone"),
       ("Price","Free to play, with optional one-time purchases"),
@@ -497,12 +493,12 @@ def press():
       ("Creatures","%d kinds of bug, with a new one on every level" % N_BUGS),
       ("Music","More than %s original tunes, with a jukebox" % N_TUNES),
       ("Difficulty","Five settings, from Easy to IMPOSSIBLE"),
-      ("Publisher",STUDIO),("Status","Coming soon to the App Store")]
+      ("Publisher",STUDIO),("Status","In development. Coming soon to the App Store"),("Contact",SIGNUP_EMAIL)]
     ft = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, E(v)) for k,v in facts)
     return head("Press and creator kit: Clappy Cat", "Facts, descriptions and screenshots for writers and creators covering Clappy Cat, a free one-tap cat arcade game for iPhone.", "/press/") + '<body>\n' + header() + '''<main class="doc"><div class="wrap narrow">
   <article class="content">
     <h1>Press and creator kit</h1>
-    <p>Everything here is from the current build, dated December 14, 2026. Counts will grow. For anything else, <a href="mailto:%(e)s?subject=Clappy%%20Cat%%20press">email the developer</a>.</p>
+    <p>Everything here is from the game build of %(bd)s. Counts will grow. For anything else, <a href="mailto:%(e)s?subject=Clappy%%20Cat%%20press">email the developer</a>.</p>
     <h2>Fact sheet</h2>
     <div class="tablewrap"><table><tbody>%(ft)s</tbody></table></div>
     <h2>Tagline</h2>
@@ -521,6 +517,8 @@ def press():
       <li>Five difficulties, up to IMPOSSIBLE: the fastest bugs, a tiny clap and one life.</li>
       <li>Video ads are optional rewards. No ad ever interrupts a Story run.</li>
     </ul>
+    <h2>Cats and powers</h2>
+    <div class="tablewrap"><table><tbody>%(ct)s</tbody></table></div>
     <h2>Colors</h2>
     <ul class="swatches">%(sw)s</ul>
     <h2>Screenshots</h2>
@@ -529,19 +527,58 @@ def press():
     <p class="meta">App icon, logo and gameplay video will be added here when ready.</p>
   </article>
 </div></main>
-''' % dict(e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list) + footer() + '</body>\n</html>\n'
+''' % dict(ct="".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list) + footer() + '</body>\n</html>\n'
 
-for path, fn in (("index.html", home), ("worlds/index.html", worlds), ("cats/index.html", cats), ("press/index.html", press)):
+def doc_page(title, desc, path, body):
+    return head(title, desc, path) + '<body class="docpage">\n' + header() + '<main class="doc"><div class="wrap narrow">\n<article class="content">\n' + body + '</article>\n</div></main>\n' + footer() + '</body>\n</html>\n'
+
+def privacy():
+    return doc_page("Privacy Policy - Clappy Cat", "Privacy Policy for Clappy Cat by %s: what the game collects, how ads and purchases work, and how to contact us." % STUDIO, "/privacy/", '''<h1>Clappy Cat Privacy Policy</h1>
+<p class="meta">Last updated: %(d)s</p>
+<p>Clappy Cat is published by %(s)s ("we"). This policy explains what happens to your information when you play Clappy Cat for iPhone or visit this website.</p>
+<h2>What we collect</h2>
+<p>Clappy Cat has no accounts or sign-up. Your progress, unlocks and personal bests are saved only on your device, and we never receive them. The game doesn't ask for your name, email or any other contact details, and we don't use any analytics service. If you email us yourself, for example to ask for help or to be notified when Clappy Cat launches, we use your email address only to reply to you or to tell you about the launch.</p>
+<h2>Third-party services</h2>
+<p>The game uses two services that may collect limited data from your device:</p>
+<ul>
+  <li><strong>Google AdMob, through the Google Mobile Ads SDK,</strong> shows the ads in the game: optional rewarded video ads, which play only when you tap for a boost, and banner ads, which appear on menus and during Classic runs but never during a Story run or a comic. Ads are non-personalized. The game does not show an App Tracking Transparency prompt and does not track you across other companies' apps and websites. To deliver and measure ads and to prevent fraud, Google may collect information such as your IP address and the approximate location it gives, device and app information, ad interaction data, and crash and performance data. You can read more in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and in <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
+  <li><strong>RevenueCat</strong> confirms your in-app purchases so the game can unlock what you bought. It receives your purchase history along with an anonymous ID. Apple processes all payments, and neither we nor RevenueCat see your payment details. You can read more in <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a>.</li>
+</ul>
+<h2>This website</h2>
+<p>clappycat.com is a static website. It has no analytics, no advertising and no tracking cookies. If you use the "Get notified at launch" form, it opens your own email app with a note addressed to %(e)s. Nothing is sent until you send it.</p>
+<h2>Children</h2>
+<p>Clappy Cat isn't directed at children under 13, and we don't knowingly collect personal information from them.</p>
+<h2>Deleting your data</h2>
+<p>Deleting the app removes all saved progress from your device. You can restore one-time purchases at any time through the game's Restore Purchases option. To have an email you sent us deleted, write to %(e)s.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we'll update it on this page and change the date at the top.</p>
+<h2>Contact</h2>
+<p>Questions? Email <a href="mailto:%(e)s">%(e)s</a>.</p>
+''' % dict(d=BRIEF_DATE, s=E(STUDIO), e=E(SIGNUP_EMAIL)))
+
+def support():
+    qa = [
+     ("How do I play?","Tap to jump. If a bug is in reach on the way up or at the top of the jump, your cat claps it. Missed on the way up? Tap again on the way down and the cat claps at once. Every bug that gets past costs one of your three lives, and the run ends when they are gone."),
+     ("How do I open new levels?","Clap 50 bugs in one run to earn a star, and the next level opens. 100 claps earns two stars and 150 earns three. An Area pass opens the first level of one area straight away."),
+     ("Why did I lose a life when I clapped a jellyfish?","Jellyfish are the one creature you must never clap. Let them float by."),
+     ("What can I buy?","Clappy Cat is free to play, and every purchase is optional and one-time. You can open areas, get cats, remove all ads, or keep a holiday's levels and cat all year with a Holiday pass. There are no subscriptions, and nothing random is sold. The prices are shown in the game and in the App Store."),
+     ("How do I get my purchases back on a new phone or after reinstalling?","Open the game's Restore Purchases option while signed in to the same Apple Account you bought with. Everything you've bought will unlock again."),
+     ("Where did the holiday levels go?","Holiday levels and cats appear only in season and leave when it ends. Haunted runs all October, and Christmas runs from December 1 to January 1. A Holiday pass, sold only during that holiday, keeps its levels and cat all year."),
+     ("Do I have to watch ads?","No. Video ads play only when you tap for one, to get a shield, a revive, slower bugs, a bigger clap or a mystery cat on loan for three runs. Banner ads show on menus and during Classic runs, never during a Story run or a comic. The No ads purchase removes every ad and makes every boost and revive free."),
+     ("Will deleting the game erase my progress?","Yes. Your progress, unlocks and personal bests are saved only on your phone, so deleting the app deletes them. Restore Purchases still brings back everything you paid for."),
+     ("Does Clappy Cat work offline?","Yes, you can play anywhere without a connection."),
+     ("Can I play on iPad?","Clappy Cat is designed for iPhone right now."),
+     ("How do I get a refund?","Apple handles all App Store payments, so refund requests go through Apple at <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>."),
+    ]
+    items = "".join("<h2>%s</h2>\n<p>%s</p>\n" % (E(q), a if "<a " in a else E(a)) for q, a in qa)
+    return doc_page("Support - Clappy Cat", "Support and answers to common questions for Clappy Cat by %s: how to play, purchases, Restore Purchases and ads." % STUDIO, "/support/", '''<h1>Clappy Cat Support</h1>
+<p>Need a hand? Email <a href="mailto:%(e)s">%(e)s</a>. Include your iPhone model, your iPhone software version and a short description of what happened, and we'll get back to you.</p>
+%(items)s<h2>Privacy</h2>
+<p>Read our <a href="https://clappycat.com/privacy/">privacy policy</a>.</p>
+<p>Clappy Cat is published by %(s)s.</p>
+''' % dict(e=E(SIGNUP_EMAIL), items=items, s=E(STUDIO)))
+
+for path, fn in (("index.html", home), ("worlds/index.html", worlds), ("cats/index.html", cats), ("press/index.html", press),
+                 ("privacy/index.html", privacy), ("privacy.html", privacy), ("support/index.html", support), ("support.html", support)):
     full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     c = fn(); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))
-
-# Shared header/footer and CSS version for the hand-written privacy and support pages.
-for path in ("privacy/index.html", "privacy.html", "support/index.html", "support.html"):
-    full = os.path.join(ROOT, path)
-    if not os.path.exists(full): continue
-    t = open(full, encoding="utf-8").read()
-    t = re.sub(r'<header class="(site-header|top)">.*?</header>', header().strip(), t, flags=re.S)
-    t = re.sub(r'<footer class="(site-footer|foot)">.*?</footer>', footer().strip(), t, flags=re.S)
-    t = re.sub(r'href="/style\.css(\?v=[^"]*)?"', 'href="/style.css?v=%s"' % CSS_VERSION, t)
-    t = t.replace('<body>', '<body class="docpage">', 1)
-    open(full, "w", encoding="utf-8").write(t); print("updated", path)
