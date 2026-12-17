@@ -25,8 +25,8 @@ CSS_VERSION = "7"
 # App Store, the signup form is removed, and the Smart App Banner tag is added.
 # Never put a made-up URL here.
 # ---------------------------------------------------------------------------
-APP_STORE_URL = ""
-APP_STORE_ID = ""
+APP_STORE_URL = "https://apps.apple.com/us/app/clappy-cat/id6788900569"
+APP_STORE_ID = "6788900569"
 # Launch-signup destination (used only while not live). It is a mailto: handled by the
 # visitor's own email app: no third-party form service, no backend. The address is
 # never shown as text on the page. Replace with a form endpoint later if wanted.
@@ -259,8 +259,7 @@ def home():
     <h1>No nap.<br>No mercy.</h1>
     <p class="hero-lead">Tap to jump. Clap the bug. A one-tap timing game with {N_LEVELS} levels, {N_CATS} cats and one cat who just wants two hours of sleep.</p>
     <div class="ctas">{btn()}{btn("See how it plays", "#game", "btn btn-ghost")}</div>
-    {"" if LIVE else '<p class="avail">Free to play. Coming soon to the App Store.</p>'}
-  </div>
+{"" if LIVE else '    <p class="avail">Free to play. Coming soon to the App Store.</p>\n'}  </div>
   {hero_media()}
 </div></section>
 ''')
@@ -415,7 +414,7 @@ def home():
     return "".join(out)
 
 def sticky():
-    return '<div class="sticky-cta" role="region" aria-label="Get notified">%s</div>\n' % btn()
+    return '<div class="sticky-cta" role="region" aria-label="%s">%s</div>\n' % ("Download Clappy Cat" if LIVE else "Get notified", btn())
 
 def cta_band():
     return '''<section class="band"><div class="wrap center">
@@ -496,7 +495,7 @@ def press():
       ("Creatures","%d kinds of bug, with a new one on every level" % N_BUGS),
       ("Music","More than %s original tunes, with a jukebox" % N_TUNES),
       ("Difficulty","Five settings, from Easy to IMPOSSIBLE"),
-      ("Publisher",STUDIO),("Status","In development. Coming soon to the App Store"),("Contact",SIGNUP_EMAIL)]
+      ("Publisher",STUDIO),("Status","Available now on the App Store" if LIVE else "In development. Coming soon to the App Store"),("Contact",SIGNUP_EMAIL)]
     ft = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, E(v)) for k,v in facts)
     return head("Press and creator kit: Clappy Cat", "Facts, descriptions and screenshots for writers and creators covering Clappy Cat, a free one-tap cat arcade game for iPhone.", "/press/") + '<body>\n' + header() + '''<main class="doc"><div class="wrap narrow">
   <article class="content">
@@ -548,7 +547,7 @@ def privacy():
   <li><strong>RevenueCat</strong> confirms your in-app purchases so the game can unlock what you bought. It receives your purchase history along with an anonymous ID. Apple processes all payments, and neither we nor RevenueCat see your payment details. You can read more in <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a>.</li>
 </ul>
 <h2>This website</h2>
-<p>clappycat.com is a static website. It has no analytics, no advertising and no tracking cookies. If you use the "Get notified at launch" form, it opens your own email app with a note addressed to %(e)s. Nothing is sent until you send it.</p>
+<p>clappycat.com is a static website. It has no analytics, no advertising and no tracking cookies.%(form)s</p>
 <h2>Children</h2>
 <p>Clappy Cat isn't directed at children under 13, and we don't knowingly collect personal information from them.</p>
 <h2>Deleting your data</h2>
@@ -557,7 +556,7 @@ def privacy():
 <p>If this policy changes, we'll update it on this page and change the date at the top.</p>
 <h2>Contact</h2>
 <p>Questions? Email <a href="mailto:%(e)s">%(e)s</a>.</p>
-''' % dict(d=BRIEF_DATE, s=E(STUDIO), e=E(SIGNUP_EMAIL)))
+''' % dict(d=BRIEF_DATE, s=E(STUDIO), e=E(SIGNUP_EMAIL), form=("" if LIVE else ' If you use the "Get notified at launch" form, it opens your own email app with a note addressed to %s. Nothing is sent until you send it.' % E(SIGNUP_EMAIL))))
 
 def support():
     qa = [
