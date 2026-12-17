@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#101220">
+  <meta name="color-scheme" content="dark light">
+  <title>Page not found - Clappy Cat</title>
+  <meta name="description" content="This page doesn't exist.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://clappycat.com/404.html">
+  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=7">
+  <style>
+    .promo-hero{display:flex;gap:18px;align-items:center;margin:0 0 18px}
+    .promo-hero img{width:120px;flex:0 0 120px;border-radius:18px;border:2px solid var(--line)}
+    .codebox{margin:18px 0;padding:18px;border-radius:18px;background-color:#0b0d1a;border:2px solid var(--gold);text-align:center}
+    .codebox .lbl{color:var(--soft);font-weight:800;margin:0 0 6px}
+    .codebox .code{font-size:2.6rem;font-weight:900;letter-spacing:.18em;color:var(--gold);margin:0}
+    .codebox button{margin-top:12px;font:inherit;font-weight:900;border:0;border-radius:12px;padding:10px 18px;background-color:var(--gold);color:#2a1e00;cursor:pointer}
+    .steps{counter-reset:s;list-style:none;padding:0}
+    .steps li{counter-increment:s;position:relative;padding:0 0 10px 44px}
+    .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background-color:var(--gold);color:#2a1e00;font-weight:900;text-align:center;line-height:30px}
+    @media(max-width:420px){.promo-hero img{width:92px;flex-basis:92px}}
+  </style>
+</head>
+<body class="docpage">
+<header class="top"><div class="bar">
+    <a class="logo" href="/" aria-label="Clappy Cat home"><img src="/assets/crops/cat-tabby.webp" alt="" width="300" height="287" class="logo-cat" loading="lazy" decoding="async"><span>Clappy Cat</span></a>
+    <nav class="links" aria-label="Main"><a href="/#game">The Game</a><a href="/#worlds">Worlds</a><a href="/#cats">Cats</a><a href="/#faq">FAQ</a></nav>
+    <details class="menu"><summary aria-label="Open menu"><span></span><span></span><span></span></summary><nav aria-label="Main (mobile)"><a href="/#game">The Game</a><a href="/#worlds">Worlds</a><a href="/#cats">Cats</a><a href="/#faq">FAQ</a></nav></details>
+  </div></header>
+<main class="doc"><div class="wrap narrow">
+<article class="content">
+<h1>Page not found</h1>
+<p>That page doesn't exist. <a href="/">Go to the Clappy Cat home page</a>.</p>
+</article>
+</div></main>
+<script>
+(function(){
+  var m = /^\/r\/([A-Za-z0-9]{6})\/?$/.exec(location.pathname);
+  if (m) location.replace('/r/?c=' + m[1].toUpperCase());
+})();
+</script>
+<footer class="foot"><div class="wrap">
+    <p class="foot-links"><a href="/worlds/">Worlds</a><a href="/cats/">Cats</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/promo-terms/">Promo terms</a></p>
+    <p>Clappy Cat for iPhone. &copy; 2026 Minimal Style Publishing</p>
+  </div></footer>
+</body>
+</html>
