@@ -369,7 +369,8 @@ code{color:var(--cream)}
 .filter-btns button{font:inherit;font-weight:900;padding:9px 14px;border-radius:99px;border:2px solid var(--ink);background-color:var(--white);color:var(--ink);cursor:pointer}
 .filter-btns button[aria-pressed="true"]{background-color:var(--ink);color:var(--gold)}
 .filter-count{margin:0;font-weight:800;color:var(--ink2)}
-.cat-profile h1{margin-bottom:10px}
+.cat-profile .split{align-items:start}
+.cat-profile h1{margin:8px 0 10px}
 .cat-portrait{display:grid;gap:16px;justify-items:center}
 .cat-portrait .portrait,.cat-portrait .stat{width:min(72vw,280px);border-radius:28px;box-shadow:0 18px 40px rgba(60,40,0,.18)}
 .cat-shot{margin:0;display:grid;gap:8px;justify-items:center}

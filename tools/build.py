@@ -481,7 +481,6 @@ def worlds():
     return head(title, desc, "/worlds/", ld_script(graph)) + '<body class="showcase">\n' + header() + '''<main>
 <section class="sec night page-hero"><div class="wrap">
   %(crumbs)s
-  <p class="kicker"><a href="/">Clappy Cat</a> / Worlds</p>
   <h1>%(lv)d levels. %(ar)d areas.</h1>
   <p class="big">It starts in the garden. Then things get a little out of hand.</p>
   <p>%(lv)d Story levels sit across %(ar)d areas. %(hol)d holiday levels turn up in season. There are %(bugs)d kinds of bug, and every level brings a new one with a habit to learn.</p>
@@ -576,7 +575,6 @@ def cats():
     return head(title, desc, "/cats/", ld_script(graph)) + '<body class="showcase">\n' + header() + '''<main>
 <section class="sec light page-hero"><div class="wrap">
   %(crumbs)s
-  <p class="kicker"><a href="/">Clappy Cat</a> / Cats</p>
   <h1>%(n)d cats. One nap.</h1>
   <p class="big">Each one bends the rules a little. Some clap wider. Some jump faster. Some have extra lives. And one is apparently a dog.</p>
   <p>This Cat-Dex lists every collectible cat in Clappy Cat, with the power shown in the game. Open a cat for its page.</p>
@@ -622,7 +620,6 @@ def cat_page(name, power, season):
 <section class="sec light page-hero cat-profile"><div class="wrap split">
   <div>
     %(crumbs)s
-    <p class="kicker"><a href="/cats/">Cat-Dex</a> / %(kind)s</p>
     <h1>%(name)s</h1>
     %(tag)s
     <p class="big">%(power)s</p>
