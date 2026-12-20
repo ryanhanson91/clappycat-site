@@ -5,7 +5,8 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
 ## Pages
 - / : home (generated)
 - /worlds/ : all 17 areas, holiday levels, bug files (generated)
-- /cats/ : all 26 cats (generated)
+- /cats/ : Cat-Dex hub for all 26 cats, with filters (generated)
+- /cats/<slug>/ : one page per cat (generated)
 - /press/ : press and creator kit (generated)
 - /privacy/ and /support/ (plus privacy.html, support.html): text lives in privacy() and support() in tools/build.py. Keep it in step with the app's real data practices.
 - style.css : shared styles. It is linked as style.css?v=N. Bump CSS_VERSION in tools/build.py when the CSS changes.
@@ -15,7 +16,7 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
     python3 tools/og.py                                   # 1200x630 share image from real screenshots
     python3 tools/build.py                                # writes the pages
 
-tools/build.py holds everything in one place: the launch switch, the area, cat, bug and holiday lists, the counts (computed from the lists), and all copy.
+tools/build.py holds everything in one place: the launch switch, the area, cat, bug and holiday lists, the counts (computed from the lists), and all copy. Cat-Dex and worlds pages read those lists only; do not add stats that are not already in the lists or the support copy.
 
 ## Launch switch
 Set APP_STORE_URL and APP_STORE_ID at the top of tools/build.py and rerun. Every primary button then reads "Play Clappy Cat" or "Play now" and links to the App Store, the signup form is removed, and the Smart App Banner tag is added. Until then, buttons read "Get launch notification" and jump to the signup form (#notify).
