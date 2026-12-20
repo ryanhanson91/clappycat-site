@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generates the clappycat.com pages: index.html, worlds/index.html, cats/index.html, press/index.html.
+"""Generates the clappycat.com pages: index.html, worlds/index.html, cats/index.html, press/index.html,
+plus the blog, sitemap, robots.txt and llms.txt via tools/blog.py.
 
 Run from the repo root:  python3 tools/build.py
 (Optional, when new full-size screenshots arrive: python3 tools/crops.py /path/to/originals
@@ -7,6 +8,8 @@ Run from the repo root:  python3 tools/build.py
 
 Everything that changes at launch lives in CONFIG below. Images are shown only when their
 file exists in assets/, so nothing empty ever appears on the public site.
+Blog posts live in content/blog/*.md. Adding a post and rerunning this script rebuilds
+/blog/, /blog/rss.xml, sitemap.xml and llms.txt.
 """
 import html, json, os, re
 
@@ -15,7 +18,8 @@ SITE = "https://clappycat.com"
 STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
-CSS_VERSION = "7"
+PRIVACY_DATE = "December 17, 2026"  # Clappy Cat 1.2.0 privacy policy
+CSS_VERSION = "8"
 
 # ---------------------------------------------------------------------------
 # CONFIG: launch switch. While APP_STORE_URL is empty the site shows
@@ -166,14 +170,27 @@ def btn(label=None, href=None, cls="btn"):
 TITLE = "Clappy Cat: the one-tap bug-clapping game for iPhone"
 DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with %d levels, %d cats and an endless Classic mode." % (N_LEVELS, N_CATS)
 
-def head(title, desc, path, extra=""):
+def head(title, desc, path, extra="", og_type="website", image=None, image_alt=None):
     url = SITE + path
-    og = '''  <meta property="og:image" content="%s/assets/og-image.jpg">
+    img_file = image or "og-image.jpg"
+    if img_file.endswith(".jpg") and has(img_file[:-4] + ".webp") and image:
+        img_file = img_file[:-4] + ".webp"
+    img_url = SITE + "/assets/" + img_file
+    alt = image_alt or "Clappy Cat: No nap. No mercy. Gameplay screenshots of the cat clapping bugs in the garden."
+    if image and has(img_file):
+        og = '''  <meta property="og:image" content="%s">
+  <meta property="og:image:alt" content="%s">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="%s">''' % (img_url, E(alt), img_url)
+    elif has("og-image.jpg"):
+        og = '''  <meta property="og:image" content="%s/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Clappy Cat: No nap. No mercy. Gameplay screenshots of the cat clapping bugs in the garden.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="%s/assets/og-image.jpg">''' % (SITE, SITE) if has("og-image.jpg") else '  <meta name="twitter:card" content="summary">'
+  <meta name="twitter:image" content="%s/assets/og-image.jpg">''' % (SITE, SITE)
+    else:
+        og = '  <meta name="twitter:card" content="summary">'
     banner = '  <meta name="apple-itunes-app" content="app-id=%s">\n' % E(APP_STORE_ID) if (LIVE and APP_STORE_ID) else ""
     return '''<!DOCTYPE html>
 <html lang="en">
@@ -188,7 +205,8 @@ def head(title, desc, path, extra=""):
   <title>%(t)s</title>
   <meta name="description" content="%(d)s">
   <link rel="canonical" href="%(u)s">
-  <meta property="og:type" content="website">
+  <link rel="alternate" type="application/rss+xml" title="Clappy Cat Blog" href="/blog/rss.xml">
+  <meta property="og:type" content="%(ogt)s">
   <meta property="og:site_name" content="Clappy Cat">
   <meta property="og:title" content="%(t)s">
   <meta property="og:description" content="%(d)s">
@@ -199,9 +217,44 @@ def head(title, desc, path, extra=""):
 %(b)s  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css?v=%(v)s">
 %(x)s</head>
-''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra)
+''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra, ogt=E(og_type))
 
-NAV = [("The Game","/#game"),("Worlds","/#worlds"),("Cats","/#cats"),("FAQ","/#faq")]
+
+def game_schema_node():
+    return {
+        "@type": ["VideoGame", "MobileApplication"],
+        "@id": SITE + "/#game",
+        "name": "Clappy Cat",
+        "url": SITE + "/",
+        "description": DESC,
+        "image": SITE + "/assets/og-image.jpg",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "iOS 16.4 or later",
+        "gamePlatform": "iPhone",
+        "genre": ["Casual", "Arcade"],
+        "playMode": "SinglePlayer",
+        "applicationSuite": "Clappy Cat",
+        "downloadUrl": APP_STORE_URL,
+        "installUrl": APP_STORE_URL,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
+        "publisher": {"@type": "Organization", "name": STUDIO, "url": "https://minimalstylepublishing.com"},
+        "author": {"@type": "Organization", "name": STUDIO},
+    }
+
+
+def hub_schema(path, page_type="WebPage", name=None, desc=None):
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Clappy Cat", "item": SITE + "/"}]
+    if path != "/":
+        crumbs.append({"@type": "ListItem", "position": 2, "name": name or path.strip("/").title(), "item": SITE + path})
+    graph = [
+        game_schema_node(),
+        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
+        {"@type": page_type, "name": name or TITLE, "url": SITE + path, "description": desc or DESC, "isPartOf": {"@id": SITE + "/#website"}},
+        {"@type": "BreadcrumbList", "itemListElement": crumbs},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=True)
+
+NAV = [("The Game","/#game"),("Worlds","/#worlds"),("Cats","/#cats"),("Blog","/blog/"),("FAQ","/#faq")]
 def header():
     links = "".join('<a href="%s">%s</a>' % (h, E(t)) for t, h in NAV)
     logo = img("crops/cat-tabby.webp", "", "logo-cat")
@@ -215,7 +268,7 @@ def header():
 
 def footer():
     return '''<footer class="foot"><div class="wrap">
-    <p class="foot-links"><a href="/worlds/">Worlds</a><a href="/cats/">Cats</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
+    <p class="foot-links"><a href="/worlds/">Worlds</a><a href="/cats/">Cats</a><a href="/blog/">Blog</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
     <p>Clappy Cat for iPhone. &copy; %d %s</p>
   </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
@@ -246,10 +299,8 @@ def signup():
     </script>''' % dict(e=E(SIGNUP_EMAIL), s=E(SIGNUP_SUBJECT))
 
 def home():
-    ld = json.dumps({"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clappy Cat",
-        "applicationCategory":"GameApplication","operatingSystem":"iPhone","description":DESC,
-        "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":STUDIO},"url":SITE+"/"})
-    keywords = '  <meta name="keywords" content="Clappy Cat, one tap mobile game, casual arcade game, free cat game, bug clapping game, iPhone game">\n'
+    ld = hub_schema("/", "WebPage", TITLE, DESC)
+    keywords = '  <meta name="keywords" content="Clappy Cat, one tap mobile game, casual arcade game, free cat game, bug clapping game, iPhone game, offline cat game">\n'
     out = [head(TITLE, DESC, "/", keywords + '  <script type="application/ld+json">%s</script>\n' % ld), '<body class="home">\n', header(), '<main>\n']
     areas_lv = dict((a[0], a[1]) for a in AREAS)
     # 1 HERO
@@ -370,9 +421,9 @@ def home():
     out.append('''<section class="sec night" id="help"><div class="wrap split">
   <div>
     <h2>Free to play. Video ads are your call.</h2>
-    <p class="big">No ad ever interrupts a Story run.</p>
+    <p class="big">No forced pop-up ads. Video ads play only when you tap.</p>
     <p>Watch one only if you want a shield or an extra life. One purchase removes every ad.</p>
-    <p>Banner ads show on menus and in Classic runs, never in a Story run or a comic. There are no subscriptions, and nothing random is sold.</p>
+    <p>A small banner can show on menus and during Classic and Story runs, never during a comic. There are no subscriptions, and nothing random is sold.</p>
   </div>
   <ul class="boosts" aria-label="What a video ad can get you">
     <li>A shield.</li><li>A revive.</li><li>Slower bugs.</li><li>A bigger clap.</li><li>A mystery cat on loan for three runs.</li>
@@ -389,7 +440,8 @@ def home():
 ''')
     # 11 FAQ
     faq = [("Is Clappy Cat free?","Yes. It is free to play, with optional one-time purchases."),
-           ("Are there ads?","Banners show on menus and in Classic. Video ads play only when you tap for a boost. One purchase removes them all."),
+           ("Are there ads?","A small banner can show on menus and during runs, never during a comic. Video ads play only when you tap for a boost. One purchase removes them all."),
+           ("Does Clappy Cat work offline?","Yes. You can play anywhere without a connection."),
            ("How do new levels open?","Clap 50 bugs in one run to earn a star, and the next level opens."),
            ("When do holiday levels appear?","In season. Haunted runs all October, and Christmas runs from December 1 to January 1."),
            ("What is Classic?","One endless run with no stars, only your best score.")]
@@ -430,7 +482,8 @@ def worlds():
     hol = "".join('<li>%s: %d level%s</li>' % (E(h), n, "" if n == 1 else "s") for h, n in HOLIDAYS)
     hol_cats = "".join('<li>%s<b>%s</b><span>%s · %s</span></li>' % (cat_img(n, "mini"), E(n), E(s), E(p)) for n, p, s in CATS if s)
     bugs = "".join('<li class="bug">%s<h3>%s</h3><p>%s</p></li>' % (img("bugs/%s.webp" % slug(n), n, "bug-art"), E(n), E(d)) for n, d in BUGS)
-    return head("Worlds, levels and bugs: Clappy Cat", "All %d areas and %d levels of Clappy Cat, the holiday levels, and the bugs you'll be clapping." % (N_AREAS, N_LEVELS), "/worlds/") + '<body>\n' + header() + '''<main>
+    wdesc = "All %d areas and %d levels of Clappy Cat, the holiday levels, and the bugs you'll be clapping." % (N_AREAS, N_LEVELS)
+    return head("Worlds, levels and bugs: Clappy Cat", wdesc, "/worlds/", '  <script type="application/ld+json">%s</script>\n' % hub_schema("/worlds/", "CollectionPage", "Worlds, levels and bugs: Clappy Cat", wdesc)) + '<body>\n' + header() + '''<main>
 <section class="sec night page-hero"><div class="wrap">
   <p class="kicker"><a href="/">Clappy Cat</a> / Worlds</p>
   <h1>%d levels. %d worlds.</h1>
@@ -468,7 +521,8 @@ def cats():
             out.append('<li class="catcard">%s<h3>%s</h3>%s%s</li>' % (art, E(n), desc, '<span class="tag">%s</span>' % E(s) if s else ""))
         return "".join(out)
     std = [c for c in CATS if not c[2]]; hol = [c for c in CATS if c[2]]
-    return head("All %d cats: Clappy Cat" % N_CATS, "Meet all %d playable cats in Clappy Cat, each with its own power: %d standard cats and %d holiday cats." % (N_CATS, N_CATS_STD, N_CATS_HOL), "/cats/") + '<body>\n' + header() + '''<main>
+    cdesc = "Meet all %d playable cats in Clappy Cat, each with its own power: %d standard cats and %d holiday cats." % (N_CATS, N_CATS_STD, N_CATS_HOL)
+    return head("All %d cats: Clappy Cat" % N_CATS, cdesc, "/cats/", '  <script type="application/ld+json">%s</script>\n' % hub_schema("/cats/", "CollectionPage", "All %d cats: Clappy Cat" % N_CATS, cdesc)) + '<body>\n' + header() + '''<main>
 <section class="sec light page-hero"><div class="wrap">
   <p class="kicker"><a href="/">Clappy Cat</a> / Cats</p>
   <h1>%d cats. One nap.</h1>
@@ -497,7 +551,8 @@ def press():
       ("Difficulty","Five settings, from Easy to IMPOSSIBLE"),
       ("Publisher",STUDIO),("Status","Available now on the App Store" if LIVE else "In development. Coming soon to the App Store"),("Contact",SIGNUP_EMAIL)]
     ft = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, E(v)) for k,v in facts)
-    return head("Press and creator kit: Clappy Cat", "Facts, descriptions and screenshots for writers and creators covering Clappy Cat, a free one-tap cat arcade game for iPhone.", "/press/") + '<body>\n' + header() + '''<main class="doc"><div class="wrap narrow">
+    pdesc = "Facts, descriptions and screenshots for writers and creators covering Clappy Cat, a free one-tap cat arcade game for iPhone."
+    return head("Press and creator kit: Clappy Cat", pdesc, "/press/", '  <script type="application/ld+json">%s</script>\n' % hub_schema("/press/", "WebPage", "Press and creator kit: Clappy Cat", pdesc)) + '<body>\n' + header() + '''<main class="doc"><div class="wrap narrow">
   <article class="content">
     <h1>Press and creator kit</h1>
     <p>Everything here is from the game build of %(bd)s. Counts will grow. For anything else, <a href="mailto:%(e)s?subject=Clappy%%20Cat%%20press">email the developer</a>.</p>
@@ -517,7 +572,7 @@ def press():
       <li>Story mode on a scrolling map, and Classic, one endless run for your best score.</li>
       <li>More than %(t)s original tunes, with a jukebox.</li>
       <li>Five difficulties, up to IMPOSSIBLE: the fastest bugs, a tiny clap and one life.</li>
-      <li>Video ads are optional rewards. No ad ever interrupts a Story run.</li>
+      <li>Video ads are optional rewards. No forced pop-up ads. A small banner can show on menus and during runs, never during a comic.</li>
     </ul>
     <h2>Cats and powers</h2>
     <div class="tablewrap"><table><tbody>%(ct)s</tbody></table></div>
@@ -532,7 +587,8 @@ def press():
 ''' % dict(ct="".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list) + footer() + '</body>\n</html>\n'
 
 def doc_page(title, desc, path, body):
-    return head(title, desc, path) + '<body class="docpage">\n' + header() + '<main class="doc"><div class="wrap narrow">\n<article class="content">\n' + body + '</article>\n</div></main>\n' + footer() + '</body>\n</html>\n'
+    extra = '  <script type="application/ld+json">%s</script>\n' % hub_schema(path, "WebPage", title, desc)
+    return head(title, desc, path, extra) + '<body class="docpage">\n' + header() + '<main class="doc"><div class="wrap narrow">\n<article class="content">\n' + body + '</article>\n</div></main>\n' + footer() + '</body>\n</html>\n'
 
 def privacy():
     return doc_page("Privacy Policy - Clappy Cat", "Privacy Policy for Clappy Cat by %s: what the game collects, how ads and purchases work, and how to contact us." % STUDIO, "/privacy/", '''<h1>Clappy Cat Privacy Policy</h1>
@@ -543,9 +599,12 @@ def privacy():
 <h2>Third-party services</h2>
 <p>The game uses two services that may collect limited data from your device:</p>
 <ul>
-  <li><strong>Google AdMob, through the Google Mobile Ads SDK,</strong> shows the ads in the game: optional rewarded video ads, which play only when you tap for a boost, and banner ads, which appear on menus and during Classic runs but never during a Story run or a comic. Ads are non-personalized. The game does not show an App Tracking Transparency prompt and does not track you across other companies' apps and websites. To deliver and measure ads and to prevent fraud, Google may collect information such as your IP address and the approximate location it gives, device and app information, ad interaction data, and crash and performance data. You can read more in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and in <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
+  <li><strong>Google AdMob, through the Google Mobile Ads SDK,</strong> shows the ads in the game: optional rewarded video ads, which play only when you tap for a boost, and banner ads, which appear across the top of the screen on menus and during Classic and Story runs, but never during a comic. Ads are non-personalized. The game does not show an App Tracking Transparency prompt and does not track you across other companies' apps and websites. To deliver and measure ads and to prevent fraud, Google may collect information such as your IP address and the approximate location it gives, device and app information, ad interaction data, and crash and performance data. You can read more in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and in <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
   <li><strong>RevenueCat</strong> confirms your in-app purchases so the game can unlock what you bought. It receives your purchase history along with an anonymous ID. Apple processes all payments, and neither we nor RevenueCat see your payment details. You can read more in <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a>.</li>
+  <li><strong>Apple Game Center</strong> puts your Game Center friends on the map, where they've got to, in their cat and outfit. If you are signed in to Game Center, the game sends Apple how far along the trail you are, with the cat and outfit you are using, and reads the same for your friends. The game asks your permission before it looks at your friends list. <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> covers Game Center.</li>
+  <li><strong>Supabase</strong> hosts the server behind invite codes and the early-player bonus. For invite codes, it keeps a random ID for your installation, your invite code, your Game Center player ID if you use a friend's code, and how many friends have joined with your code. For the early-player bonus, it keeps a random ID for your device and when it first opened the game, to count early players. None of this includes your name, contacts or messages, and it is used only for invite codes and the early-player bonus.</li>
 </ul>
+<p>Sharing a screenshot or an invite always goes through your iPhone's own share sheet: you choose where it goes, and the game does not read your contacts or post anything for you.</p>
 <h2>This website</h2>
 <p>clappycat.com is a static website. It has no analytics, no advertising and no tracking cookies.%(form)s</p>
 <h2>Children</h2>
@@ -556,7 +615,7 @@ def privacy():
 <p>If this policy changes, we'll update it on this page and change the date at the top.</p>
 <h2>Contact</h2>
 <p>Questions? Email <a href="mailto:%(e)s">%(e)s</a>.</p>
-''' % dict(d=BRIEF_DATE, s=E(STUDIO), e=E(SIGNUP_EMAIL), form=("" if LIVE else ' If you use the "Get notified at launch" form, it opens your own email app with a note addressed to %s. Nothing is sent until you send it.' % E(SIGNUP_EMAIL))))
+''' % dict(d=PRIVACY_DATE, s=E(STUDIO), e=E(SIGNUP_EMAIL), form=("" if LIVE else ' If you use the "Get notified at launch" form, it opens your own email app with a note addressed to %s. Nothing is sent until you send it.' % E(SIGNUP_EMAIL))))
 
 def support():
     qa = [
@@ -566,7 +625,7 @@ def support():
      ("What can I buy?","Clappy Cat is free to play, and every purchase is optional and one-time. You can open areas, get cats, remove all ads, or keep a holiday's levels and cat all year with a Holiday pass. There are no subscriptions, and nothing random is sold. The prices are shown in the game and in the App Store."),
      ("How do I get my purchases back on a new phone or after reinstalling?","Open the game's Restore Purchases option while signed in to the same Apple Account you bought with. Everything you've bought will unlock again."),
      ("Where did the holiday levels go?","Holiday levels and cats appear only in season and leave when it ends. Haunted runs all October, and Christmas runs from December 1 to January 1. A Holiday pass, sold only during that holiday, keeps its levels and cat all year."),
-     ("Do I have to watch ads?","No. Video ads play only when you tap for one, to get a shield, a revive, slower bugs, a bigger clap or a mystery cat on loan for three runs. Banner ads show on menus and during Classic runs, never during a Story run or a comic. The No ads purchase removes every ad and makes every boost and revive free."),
+     ("Do I have to watch ads?","No. Video ads play only when you tap for one, to get a shield, a revive, slower bugs, a bigger clap or a mystery cat on loan for three runs. A small banner can show on menus and during Classic and Story runs, never during a comic. The No ads purchase removes every ad and makes every boost and revive free."),
      ("Will deleting the game erase my progress?","Yes. Your progress, unlocks and personal bests are saved only on your phone, so deleting the app deletes them. Restore Purchases still brings back everything you paid for."),
      ("Does Clappy Cat work offline?","Yes, you can play anywhere without a connection."),
      ("Can I play on iPad?","Clappy Cat is designed for iPhone right now."),
@@ -580,7 +639,18 @@ def support():
 <p>Clappy Cat is published by %(s)s.</p>
 ''' % dict(e=E(SIGNUP_EMAIL), items=items, s=E(STUDIO)))
 
-for path, fn in (("index.html", home), ("worlds/index.html", worlds), ("cats/index.html", cats), ("press/index.html", press),
-                 ("privacy/index.html", privacy), ("privacy.html", privacy), ("support/index.html", support), ("support.html", support)):
-    full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
-    c = fn(); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))
+def write_pages():
+    for path, fn in (("index.html", home), ("worlds/index.html", worlds), ("cats/index.html", cats), ("press/index.html", press),
+                     ("privacy/index.html", privacy), ("privacy.html", privacy), ("support/index.html", support), ("support.html", support)):
+        full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+        c = fn(); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))
+
+
+def main():
+    write_pages()
+    import blog
+    blog.main()
+
+
+if __name__ == "__main__":
+    main()

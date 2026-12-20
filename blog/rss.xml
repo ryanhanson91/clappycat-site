@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Clappy Cat Blog</title>
+    <link>https://clappycat.com/blog/</link>
+    <description>Guides and studio notes about Clappy Cat, the one-tap offline arcade game for iPhone.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <atom:link href="https://clappycat.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Why We Built a One-Tap Offline Arcade Game Without Forced Pop-Up Ads</title>
+      <link>https://clappycat.com/blog/why-we-built-a-one-tap-offline-arcade-game/</link>
+      <guid isPermaLink="true">https://clappycat.com/blog/why-we-built-a-one-tap-offline-arcade-game/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Why Minimal Style Publishing made Clappy Cat a one-tap offline arcade game, with optional video ads and no forced pop-ups that stop a run.</description>
+      <author>support@clappycat.com (Minimal Style Publishing)</author>
+    </item>
+    <item>
+      <title>How to Master Clappy Cat: One-Tap Timing Tips, Bug Patterns, and Unlocking All 26 Cats</title>
+      <link>https://clappycat.com/blog/how-to-master-clappy-cat/</link>
+      <guid isPermaLink="true">https://clappycat.com/blog/how-to-master-clappy-cat/</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.</description>
+      <author>support@clappycat.com (Minimal Style Publishing)</author>
+    </item>
+    <item>
+      <title>Best Offline Cat Games for iPhone in 2026 (No Wi-Fi, No Forced Ads)</title>
+      <link>https://clappycat.com/blog/best-offline-cat-games-iphone-2026/</link>
+      <guid isPermaLink="true">https://clappycat.com/blog/best-offline-cat-games-iphone-2026/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
+      <description>What to look for in an offline cat game on iPhone, and how Clappy Cat fits: one-tap play, 154 levels, 26 cats, and no Wi-Fi required.</description>
+      <author>support@clappycat.com (Minimal Style Publishing)</author>
+    </item>
+  </channel>
+</rss>

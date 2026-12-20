@@ -7,15 +7,21 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
 - /worlds/ : all 17 areas, holiday levels, bug files (generated)
 - /cats/ : all 26 cats (generated)
 - /press/ : press and creator kit (generated)
+- /blog/ : article index (generated from content/blog)
+- /blog/<slug>/ : one page per Markdown post
+- /blog/rss.xml, /sitemap.xml, /robots.txt, /llms.txt : generated with the blog
 - /privacy/ and /support/ (plus privacy.html, support.html): text lives in privacy() and support() in tools/build.py. Keep it in step with the app's real data practices.
 - style.css : shared styles. It is linked as style.css?v=N. Bump CSS_VERSION in tools/build.py when the CSS changes.
 
 ## Build
     python3 tools/crops.py /workspace/clappycat-assets   # close-ups (cats, steps) cut from the full-size 1290x2796 screenshots
     python3 tools/og.py                                   # 1200x630 share image from real screenshots
-    python3 tools/build.py                                # writes the pages
+    python3 tools/build.py                                # writes the pages, blog, sitemap, robots.txt and llms.txt
 
-tools/build.py holds everything in one place: the launch switch, the area, cat, bug and holiday lists, the counts (computed from the lists), and all copy.
+tools/build.py holds everything in one place: the launch switch, the area, cat, bug and holiday lists, the counts (computed from the lists), and all copy. tools/blog.py reads content/blog/*.md.
+
+## Publishing a blog post
+Add a Markdown file in content/blog/ with the front matter shown in content/blog/README.md, then run `python3 tools/build.py`. The script regenerates the blog index, the article page, RSS, the sitemap and llms.txt. Commit the Markdown source and the generated files.
 
 ## Launch switch
 Set APP_STORE_URL and APP_STORE_ID at the top of tools/build.py and rerun. Every primary button then reads "Play Clappy Cat" or "Play now" and links to the App Store, the signup form is removed, and the Smart App Banner tag is added. Until then, buttons read "Get launch notification" and jump to the signup form (#notify).

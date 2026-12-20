@@ -1,0 +1,71 @@
+# Clappy Cat
+
+> Clappy Cat is a free one-tap timing arcade game for iPhone, published by Minimal Style Publishing. Tap to jump. Clap the bug. The official site is https://clappycat.com/.
+
+Clappy Cat is available on the App Store: https://apps.apple.com/us/app/clappy-cat/id6788900569
+Press kit: https://clappycat.com/press/
+Support: https://clappycat.com/support/
+Privacy: https://clappycat.com/privacy/
+Studio: https://minimalstylepublishing.com
+Contact: support@clappycat.com
+
+## Facts (current build)
+
+- Name: Clappy Cat
+- Tagline: No nap. No mercy. Also: Easy to learn. Rude to master.
+- Publisher: Minimal Style Publishing
+- Platform: iPhone (designed for iPhone; iOS 16.4 or later)
+- Price: Free to play, with optional one-time purchases. No subscriptions. Nothing random is sold.
+- Genre: Casual arcade, one-tap timing
+- Story mode: 154 levels across 17 areas
+- Holiday levels: 25 across 9 holidays, in season only
+- Cats: 26 (19 standard, 7 holiday), each with a power
+- Bugs: 177 kinds, with a new one on every level
+- Music: more than 130 original tunes, with a jukebox
+- Difficulty: five settings, from Easy to IMPOSSIBLE
+- Modes: Story on a scrolling map; Classic, one endless run
+- Offline: yes, you can play anywhere without a connection
+- Stars: 50 claps in one run opens the next level; 100 is two stars; 150 is three
+- Lives: three, unless a cat power changes that
+- Ads: video ads play only when you tap for a boost. A small banner can show on menus and during Classic and Story runs, never during a comic. One purchase removes every ad.
+- Do not invent ratings, review counts, or prices. Counts can grow; prefer the press kit for the latest sheet.
+
+## Areas
+
+Home Turf (10), Great Outdoors (7), Storybook (9), Tall Tales (8), Grim Tales (13), City Life (8), All Aboard (8), High Seas (10), Deep Water (9), Enchanted Woods (9), Fungus Among Us (8), Down in the Dark (8), Wonderland (9), Out of This World (8), Between Worlds (8), The Invasion (10), Off World (12)
+
+## Holiday levels
+
+Valentine's (5), St. Pat's (5), Easter (2), Memorial Day (1), July 4th (1), Labor Day (1), Halloween (1), Thanksgiving (1), Christmas (8)
+
+Haunted runs all October. Christmas runs from December 1 to January 1. Holiday cats are free to play during their holiday.
+
+## Cats
+
+Tabby, Tuxedo, Siamese, Bombay, Calico, Persian, Maine Coon, Bengal, Sphynx, Ragdoll, Russian Blue, Scottish Fold, Manx, Dog Cat, Deep Diver, Scuba Cat, Captain Cat, Astro Cat, Rocket Cat, Cupid Cat, Lucky Cat, Bunny Cat, Firecracker, Skeleton Cat, Pilgrim Cat, Santa Claws
+
+## How to play
+
+The cat walks by himself. A tap makes him jump. He claps any bug that meets his paws. A jump that claps nothing ends in a stumble. Miss on the way up and a second tap on the way down claps at once. Jellyfish must never be clapped.
+
+## Key pages
+
+- [Home](https://clappycat.com/): game overview, how to play, worlds, cats, FAQ
+- [Worlds](https://clappycat.com/worlds/): all 17 areas, holiday levels, bug files
+- [Cats](https://clappycat.com/cats/): all 26 cats and powers
+- [Press kit](https://clappycat.com/press/): fact sheet, descriptions, colours, screenshots
+- [Support](https://clappycat.com/support/): play help, purchases, Restore Purchases, ads, offline
+- [Privacy](https://clappycat.com/privacy/): data practices
+- [Blog](https://clappycat.com/blog/): guides and studio notes
+- [RSS](https://clappycat.com/blog/rss.xml): blog feed
+
+## Blog posts
+
+- [Why We Built a One-Tap Offline Arcade Game Without Forced Pop-Up Ads](https://clappycat.com/blog/why-we-built-a-one-tap-offline-arcade-game/): Why Minimal Style Publishing made Clappy Cat a one-tap offline arcade game, with optional video ads and no forced pop-ups that stop a run.
+- [How to Master Clappy Cat: One-Tap Timing Tips, Bug Patterns, and Unlocking All 26 Cats](https://clappycat.com/blog/how-to-master-clappy-cat/): Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.
+- [Best Offline Cat Games for iPhone in 2026 (No Wi-Fi, No Forced Ads)](https://clappycat.com/blog/best-offline-cat-games-iphone-2026/): What to look for in an offline cat game on iPhone, and how Clappy Cat fits: one-tap play, 154 levels, 26 cats, and no Wi-Fi required.
+
+## Optional
+
+- [App Store](https://apps.apple.com/us/app/clappy-cat/id6788900569)
+- [llms.txt](https://clappycat.com/llms.txt)
