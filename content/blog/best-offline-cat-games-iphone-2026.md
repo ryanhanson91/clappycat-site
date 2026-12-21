@@ -8,6 +8,7 @@ image: clappy-cat-03-reef.webp
 image_alt: Deep Diver floating above the coral reef
 image_focus: 28% 55%
 tags: offline, iPhone, cat games
+picks: true
 faq:
   - q: Does Clappy Cat need Wi-Fi?
     a: No. You can play Clappy Cat anywhere without a connection.
