@@ -510,6 +510,7 @@ SITE_PAGES = [
     ("/worlds/", "0.8", "monthly"),
     ("/cats/", "0.8", "monthly"),
     ("/press/", "0.7", "monthly"),
+    ("/advertise/", "0.6", "monthly"),
     ("/support/", "0.5", "monthly"),
     ("/privacy/", "0.4", "yearly"),
     ("/blog/", "0.9", "weekly"),
@@ -629,6 +630,7 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 - [Worlds](https://clappycat.com/worlds/): all %d areas, holiday levels, bug files
 - [Cats](https://clappycat.com/cats/): Cat-Dex for all %d cats and powers, with one page per cat
 - [Press kit](https://clappycat.com/press/): fact sheet, descriptions, colours, screenshots
+- [Advertise](https://clappycat.com/advertise/): a small sponsor card for an indie game, a free AdSwap, or a cat brand
 - [Support](https://clappycat.com/support/): play help, purchases, Restore Purchases, ads, offline
 - [Privacy](https://clappycat.com/privacy/): data practices
 - [Blog](https://clappycat.com/blog/): guides and studio notes
