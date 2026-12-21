@@ -5,8 +5,16 @@
     <link>https://clappycat.com/blog/</link>
     <description>Guides and studio notes about Clappy Cat, the one-tap offline arcade game for iPhone.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0000</lastBuildDate>
     <atom:link href="https://clappycat.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Clappy Cat Christmas Levels: Santa Claws, Gift Bags, and Eight In-Season Runs</title>
+      <link>https://clappycat.com/blog/clappy-cat-christmas-levels-santa-claws/</link>
+      <guid isPermaLink="true">https://clappycat.com/blog/clappy-cat-christmas-levels-santa-claws/</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Clappy Cat&#x27;s Christmas trail has eight holiday levels from December 1 to January 1. Santa Claws is the Christmas cat, listed with gift bags, and holiday cats are free to play in season.</description>
+      <author>support@clappycat.com (Minimal Style Publishing)</author>
+    </item>
     <item>
       <title>Why We Built a One-Tap Offline Arcade Game Without Forced Pop-Up Ads</title>
       <link>https://clappycat.com/blog/why-we-built-a-one-tap-offline-arcade-game/</link>

@@ -61,6 +61,7 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 
 ## Blog posts
 
+- [Clappy Cat Christmas Levels: Santa Claws, Gift Bags, and Eight In-Season Runs](https://clappycat.com/blog/clappy-cat-christmas-levels-santa-claws/): Clappy Cat's Christmas trail has eight holiday levels from December 1 to January 1. Santa Claws is the Christmas cat, listed with gift bags, and holiday cats are free to play in season.
 - [Why We Built a One-Tap Offline Arcade Game Without Forced Pop-Up Ads](https://clappycat.com/blog/why-we-built-a-one-tap-offline-arcade-game/): Why Minimal Style Publishing made Clappy Cat a one-tap offline arcade game, with optional video ads and no forced pop-ups that stop a run.
 - [How to Master Clappy Cat: One-Tap Timing Tips, Bug Patterns, and Unlocking All 26 Cats](https://clappycat.com/blog/how-to-master-clappy-cat/): Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.
 - [Best Offline Cat Games for iPhone in 2026 (No Wi-Fi, No Forced Ads)](https://clappycat.com/blog/best-offline-cat-games-iphone-2026/): What to look for in an offline cat game on iPhone, and how Clappy Cat fits: one-tap play, 154 levels, 26 cats, and no Wi-Fi required.
