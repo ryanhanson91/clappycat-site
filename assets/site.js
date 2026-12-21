@@ -27,7 +27,7 @@
   // Sticky bar (phones): hidden while the hero button or the closing call is on screen.
   var bar = document.querySelector('.sticky-cta');
   if (bar && 'IntersectionObserver' in window) {
-    var seen = {}, targets = [document.querySelector('.hero .ctas'), document.querySelector('.page-hero .ctas'), document.querySelector('.band'), document.getElementById('notify')].filter(Boolean);
+    var seen = {}, targets = [document.querySelector('.hero .ctas'), document.querySelector('.page-hero .ctas'), document.getElementById('notify'), document.querySelector('.cta-cards'), document.querySelector('.band')].filter(Boolean);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { seen[targets.indexOf(en.target)] = en.isIntersecting; });
       var any = Object.keys(seen).some(function (k) { return seen[k]; });
