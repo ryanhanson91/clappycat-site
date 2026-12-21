@@ -1,4 +1,5 @@
-/* Clappy Cat site. Plain CSS. No frameworks, webfonts or trackers.
+/* Clappy Cat site. Plain CSS. No frameworks or webfonts.
+   Analytics is a build-time gtag snippet and is absent unless a GA4 id is set.
    Rule: backgrounds are always set with background-color and background-image
    separately (never the "background" shorthand with a colour plus gradients). */
 :root{
@@ -446,3 +447,32 @@ code{color:var(--cream)}
 @media(max-width:899px){
   body.blog{padding-bottom:84px}
 }
+
+/* ---------- sponsor strip and /advertise ---------- */
+.promo{background-color:#0c0e1a;border-top:1px solid #1d2140;padding:22px 0 18px}
+.promo-rotator{display:grid;gap:10px}
+@media(min-width:800px){.promo-rotator{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.promo.is-rotating .promo-rotator{display:flex;justify-content:center}
+.promo.is-rotating .promo-card{width:100%;max-width:36rem}
+.promo.is-rotating .promo-card:not(.is-on){display:none}
+.promo-card[hidden]{display:none !important}
+.promo-card{display:block;text-decoration:none;color:inherit;background-color:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}
+.promo-card:hover{color:inherit;border-color:var(--gold)}
+.promo-label{display:block;color:var(--gold);font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.promo-card strong{display:block;color:var(--white);font-size:1.05rem;line-height:1.3;margin:4px 0 6px}
+.promo-text{display:block;color:var(--soft);font-size:.95rem}
+.promo-cta{display:inline-block;margin-top:8px;color:var(--gold);font-weight:900}
+.promo-card.kind-offer{border-color:#6a5a28}
+.sponsor-offers{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:14px}
+@media(min-width:800px){.sponsor-offers{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+.sponsor-offer{background-color:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px 18px}
+.sponsor-offer h3{color:var(--gold);text-transform:uppercase;font-size:1.2rem;line-height:1.15;margin:6px 0 8px}
+.sponsor-offer p{margin:0 0 .7em}
+.sponsor-price{color:var(--cream)!important;font-weight:900}
+.mail-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.mail-line a:not(.btn){font-weight:900;word-break:break-all}
+.light .mail-line a:not(.btn){color:#8a3a00}
+.copy-btn{font:inherit;font-weight:900;font-size:.92rem;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background-color:var(--white);color:var(--ink);cursor:pointer}
+.copy-btn:hover{color:var(--gold);border-color:var(--gold)}
+#sponsor-contact h2{max-width:none}
+#sponsor-contact .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}

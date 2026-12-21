@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the clappycat.com pages: index.html, worlds/index.html, cats/index.html, cats/<slug>/index.html, press/index.html,
-plus the blog, sitemap, robots.txt and llms.txt via tools/blog.py.
+advertise/index.html, plus the blog, sitemap, robots.txt and llms.txt via tools/blog.py.
 
 Run from the repo root:  python3 tools/build.py
 (Optional, when new full-size screenshots arrive: python3 tools/crops.py /path/to/originals
@@ -11,15 +11,20 @@ file exists in assets/, so nothing empty ever appears on the public site.
 Blog posts live in content/blog/*.md. Adding a post and rerunning this script rebuilds
 /blog/, /blog/rss.xml, sitemap.xml and llms.txt.
 """
-import html, json, os, re
+import html, importlib.util, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://clappycat.com"
 STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
-PRIVACY_DATE = "December 17, 2026"  # Clappy Cat 1.2.0 privacy policy
-CSS_VERSION = "10"
+PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
+CSS_VERSION = "11"  # screenshot layout from main plus the sponsor strip
+# Sponsor bookings. Shown on /advertise and used as the mailto for that page.
+SPONSOR_EMAIL = "support@minimalstylepublishing.com"
+# Optional GA4 measurement ID. Leave empty to ship with no analytics tag.
+# Export GA_MEASUREMENT_ID=G-XXXXXXXX when you build to override this.
+GA_MEASUREMENT_ID = ""
 
 # ---------------------------------------------------------------------------
 # CONFIG: launch switch. While APP_STORE_URL is empty the site shows
@@ -146,6 +151,101 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 A = lambda f: os.path.join(ROOT, "assets", f)
 has = lambda f: os.path.exists(A(f))
 
+def ga_measurement_id():
+    """A GA4 id (G-XXXX), or '' when analytics should render nothing."""
+    raw = os.environ.get("GA_MEASUREMENT_ID")
+    if raw is None or not str(raw).strip():
+        raw = GA_MEASUREMENT_ID
+    raw = str(raw or "").strip()
+    if not raw:
+        return ""
+    if re.fullmatch(r"G-[A-Z0-9]+", raw):
+        return raw
+    print("warning: GA measurement id %r is not a G- id; analytics left off" % raw)
+    return ""
+
+def analytics_snippet():
+    gid = ga_measurement_id()
+    if not gid:
+        return ""
+    safe = E(gid)
+    return '''  <script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '%s');
+  </script>
+''' % (safe, safe)
+
+def load_promo_slots():
+    path = os.path.join(ROOT, "content", "sponsors.py")
+    spec = importlib.util.spec_from_file_location("sponsor_slots", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ready = []
+    for slot in getattr(mod, "SLOTS", []):
+        if slot.get("active", True) is False:
+            continue
+        href = str(slot.get("href") or "").strip()
+        title = str(slot.get("title") or "").strip()
+        if not title or not href:
+            continue
+        internal = href.startswith("/") and not href.startswith("//")
+        external = href.startswith("https://") or href.startswith("http://")
+        if not internal and not external:
+            print("warning: skipping sponsor card %r; href must be https or a site path" % slot.get("id"))
+            continue
+        ready.append(slot)
+    return ready
+
+PROMO_SLOTS = load_promo_slots()
+
+def safe_promo_href(href):
+    href = str(href or "").strip()
+    if href.startswith("/") and not href.startswith("//"):
+        return href
+    if href.startswith("https://") or href.startswith("http://"):
+        return href
+    return ""
+
+def promo_slot():
+    """One quiet strip of house games, partners, and the open invitation."""
+    cards = []
+    for slot in PROMO_SLOTS:
+        href = safe_promo_href(slot.get("href"))
+        if not href:
+            continue
+        external = href.startswith("http://") or href.startswith("https://")
+        extra = ' target="_blank" rel="noopener noreferrer"' if external else ""
+        kind = slug(str(slot.get("kind") or "house")) or "house"
+        text = str(slot.get("text") or "").strip()
+        text_html = '<span class="promo-text">%s</span>' % E(text) if text else ""
+        cards.append(
+            '<a class="promo-card kind-%s" data-promo-card href="%s"%s>'
+            '<span class="promo-label">%s</span>'
+            '<strong>%s</strong>'
+            '%s'
+            '<span class="promo-cta">%s</span></a>'
+            % (
+                E(kind),
+                E(href),
+                extra,
+                E(str(slot.get("label") or "")),
+                E(str(slot.get("title") or "")),
+                text_html,
+                E(str(slot.get("cta") or "Open")),
+            )
+        )
+    if not cards:
+        return ""
+    return '''<aside class="promo" data-promo aria-label="Studio games and sponsor spots">
+  <div class="wrap">
+    <div class="promo-rotator">%s</div>
+  </div>
+</aside>
+''' % "".join(cards)
+
 def size(path):
     try:
         from PIL import Image
@@ -265,6 +365,7 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
     else:
         og = '  <meta name="twitter:card" content="summary">'
     banner = '  <meta name="apple-itunes-app" content="app-id=%s">\n' % E(APP_STORE_ID) if (LIVE and APP_STORE_ID) else ""
+    extra = (extra or "") + analytics_snippet()
     return '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -339,8 +440,8 @@ def header():
 ''' % (logo, links, btn(NAV_LABEL, CTA_HREF, "btn btn-sm"), links)
 
 def footer():
-    return '''<footer class="foot"><div class="wrap">
-    <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
+    return promo_slot() + '''<footer class="foot"><div class="wrap">
+    <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="/press/">Press kit</a><a href="/advertise/">Advertise</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
     <p>Clappy Cat for iPhone. &copy; %d %s</p>
   </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
@@ -802,13 +903,55 @@ def press():
 </div></main>
 ''' % dict(ct="".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list, ui=ui_list) + footer() + '</body>\n</html>\n'
 
+def advertise():
+    title = "Advertise with Clappy Cat"
+    desc = "Sponsor a small card on clappycat.com. A featured indie game from $15 a week, a free AdSwap with cozy and puzzle devs, or a cat and pet brand spot."
+    extra = '  <script type="application/ld+json">%s</script>\n' % hub_schema("/advertise/", "WebPage", title, desc)
+    email = SPONSOR_EMAIL
+    mailto = "mailto:%s?subject=%s" % (email, "Clappy%20Cat%20sponsorship")
+    offers = [
+        ("Starter", "Featured Indie Game of the Week", "$15–$25/week or $49–$79/month.",
+         "Your game takes the card at the bottom of the page: a name, one line, and a link. It is meant for a first sponsorship, and it stays the same quiet shape as the rest of the site."),
+        ("Free", "Indie Game AdSwap (Free)", "A swap, not an invoice.",
+         "A cross-promo swap with fellow indie iOS, cozy, and puzzle game devs. You feature a Minimal Style game. We feature yours. Tell us where your card lives and which weeks are open."),
+        ("Cat people", "Cat & Pet Brand Sponsors", "Sponsored spot or a curated pick.",
+         "A sponsored card, or a curated cat-lover recommendation: something a person who already likes this cat might actually want. The card says when a brand has paid for the spot."),
+    ]
+    cards = "".join(
+        '<li class="sponsor-offer"><p class="kicker">%s</p><h3>%s</h3><p class="sponsor-price">%s</p><p>%s</p></li>'
+        % (E(k), E(n), E(p), E(t)) for k, n, p, t in offers
+    )
+    return head(title, desc, "/advertise/", extra) + '''<body>
+''' + header() + '''<main>
+<section class="sec night page-hero"><div class="wrap narrow">
+  <p class="kicker"><a href="/">Clappy Cat</a> / Advertise</p>
+  <h1>A small spot for a small game.</h1>
+  <p class="big">One card, near the bottom of the page.</p>
+  <p>Clappy Cat is a one-tap game about a cat who wanted a nap. Under the pages there is room for one quiet card. It can be your indie game for a week, a swap with another dev, or a note for people who already like cats.</p>
+</div></section>
+<section class="sec dark" id="options"><div class="wrap">
+  <h2>Three ways in.</h2>
+  <ul class="sponsor-offers">%s</ul>
+</div></section>
+<section class="sec light" id="sponsor-contact"><div class="wrap narrow">
+  <h2>Say hello.</h2>
+  <p class="big">Tell us the game or the brand, the link, and which spot you want.</p>
+  <p>A person reads the inbox. If the fit is right, we write back with open weeks.</p>
+  <p class="more"><a class="btn btn-dark" href="%s">Email us</a></p>
+  <p class="mail-line"><a href="%s">%s</a> <button type="button" class="copy-btn" data-copy="%s">Copy email</button></p>
+</div></section>
+</main>
+''' % (cards, E(mailto), E(mailto), E(email), E(email)) + footer() + '''</body>
+</html>
+'''
+
 def doc_page(title, desc, path, body):
     extra = '  <script type="application/ld+json">%s</script>\n' % hub_schema(path, "WebPage", title, desc)
     return head(title, desc, path, extra) + '<body class="docpage">\n' + header() + '<main class="doc"><div class="wrap narrow">\n<article class="content">\n' + body + '</article>\n</div></main>\n' + footer() + '</body>\n</html>\n'
 
 def privacy():
     return doc_page("Privacy Policy - Clappy Cat", "Privacy Policy for Clappy Cat by %s: what the game collects, how ads and purchases work, and how to contact us." % STUDIO, "/privacy/", '''<h1>Clappy Cat Privacy Policy</h1>
-<p class="meta">Last updated: December 17, 2026</p>
+<p class="meta">Last updated: %(d)s</p>
 <p>Clappy Cat is published by %(s)s ("we"). This policy explains what happens to your information when you play Clappy Cat for iPhone or visit this website.</p>
 <h2>What we collect</h2>
 <p>Clappy Cat has no accounts or sign-up. Your progress, unlocks and personal bests are saved only on your device, and we never receive them. The game doesn't ask for your name, email or any other contact details, and we don't use any analytics service. If you email us yourself, for example to ask for help or to be notified when Clappy Cat launches, we use your email address only to reply to you or to tell you about the launch.</p>
@@ -822,7 +965,7 @@ def privacy():
 </ul>
 <p>Sharing a screenshot or an invite always goes through your iPhone's own share sheet: you choose where it goes, and the game does not read your contacts or post anything for you.</p>
 <h2>This website</h2>
-<p>clappycat.com is a static website. It has no analytics, no advertising and no tracking cookies.%(form)s</p>
+<p>%(web)s%(form)s</p>
 <h2>Children</h2>
 <p>Clappy Cat isn't directed at children under 13, and we don't knowingly collect personal information from them.</p>
 <h2>Deleting your data</h2>
@@ -831,7 +974,19 @@ def privacy():
 <p>If this policy changes, we'll update it on this page and change the date at the top.</p>
 <h2>Contact</h2>
 <p>Questions? Email <a href="mailto:%(e)s">%(e)s</a>.</p>
-''' % dict(d=PRIVACY_DATE, s=E(STUDIO), e=E(SIGNUP_EMAIL), form=("" if LIVE else ' If you use the "Get notified at launch" form, it opens your own email app with a note addressed to %s. Nothing is sent until you send it.' % E(SIGNUP_EMAIL))))
+''' % dict(d=E(PRIVACY_DATE), s=E(STUDIO), e=E(SIGNUP_EMAIL), web=website_privacy_paragraph(), form=("" if LIVE else ' If you use the "Get notified at launch" form, it opens your own email app with a note addressed to %s. Nothing is sent until you send it.' % E(SIGNUP_EMAIL))))
+
+def website_privacy_paragraph():
+    """What this build of the site actually loads. No claim about ads in the game."""
+    gid = ga_measurement_id()
+    if gid:
+        measure = (' This build loads Google Analytics 4 to count visits. Google may set cookies for that. '
+                    'Read <a href="https://policies.google.com/privacy">Google\'s Privacy Policy</a>.')
+    else:
+        measure = " This build does not load an analytics tag and does not set tracking cookies."
+    return ("clappycat.com is a static website." + measure +
+            " Some pages end with a small strip of links we place ourselves: other games from %s, or a sponsor who has booked the card."
+            % E(STUDIO))
 
 def support():
     qa = [
@@ -857,6 +1012,7 @@ def support():
 
 def write_pages():
     for path, fn in (("index.html", home), ("worlds/index.html", worlds), ("cats/index.html", cats), ("press/index.html", press),
+                     ("advertise/index.html", advertise),
                      ("privacy/index.html", privacy), ("privacy.html", privacy), ("support/index.html", support), ("support.html", support)):
         full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
         c = fn(); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))

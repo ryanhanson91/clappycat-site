@@ -1,6 +1,6 @@
 # clappycat.com
 
-Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojekyll). Plain HTML and CSS, about 20 lines of inline JS for the signup form. No frameworks, trackers or analytics. Nunito is self-hosted (assets/fonts). assets/site.js adds the button burst, light parallax and the phone sticky bar, and respects reduced motion.
+Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojekyll). Plain HTML and CSS, about 20 lines of inline JS for the signup form. No frameworks. Nunito is self-hosted (assets/fonts). assets/site.js adds the button burst, light parallax, the phone sticky bar and the sponsor-card rotation, and respects reduced motion. Google Analytics 4 is off unless a measurement ID is set at build time.
 
 ## Pages
 - / : home (generated)
@@ -8,6 +8,7 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
 - /cats/ : Cat-Dex hub for all 26 cats, with filters (generated)
 - /cats/<slug>/ : one page per cat (generated)
 - /press/ : press and creator kit (generated)
+- /advertise/ : sponsorship options (generated)
 - /blog/ : article index (generated from content/blog)
 - /blog/<slug>/ : one page per Markdown post
 - /blog/rss.xml, /sitemap.xml, /robots.txt, /llms.txt : generated with the blog
@@ -30,6 +31,12 @@ Set APP_STORE_URL and APP_STORE_ID at the top of tools/build.py and rerun. Every
 
 The signup form has no backend. It opens the visitor's own email app with a ready-made note to SIGNUP_EMAIL. The address is in the form's mailto: action but is never shown as text. To use a real list service later, replace signup() in tools/build.py.
 
+## Sponsors
+content/sponsors.py is the card list for the strip under the page (blog pages included, never in the hero). Order is the rotation order. Set `"active": False` to park a card, or add a `paid`, `adswap`, or `cat-brand` entry and rerun the build. House cards currently point at Nappy Cat and Phi Bloom on the App Store, plus an open spot that links to /advertise. Bookings go to support@minimalstylepublishing.com.
+
+## Analytics
+Leave `GA_MEASUREMENT_ID` empty in tools/build.py and the pages include no gtag snippet. To turn Google Analytics 4 on, either set that constant to a `G-` measurement ID or export `GA_MEASUREMENT_ID` when you run the build (the environment variable wins). Anything that is not a `G-` id is ignored. The privacy page states whether this build loads analytics.
+
 ## Images (assets/)
 Gameplay screenshots are 1320 × 2868 PNGs: clappy-cat-01-garden.png, clappy-cat-02-ship-deck.png, clappy-cat-03-reef.png, clappy-cat-04-glowcap-grove.png, clappy-cat-05-moon.png, clappy-cat-06-disco.png, clappy-cat-07-christmas-market.png and clappy-cat-08-duel.png. Each PNG is the press download. tools/shots.py writes a full-size WebP the pages use, plus a 660px-wide WebP for srcset. Run it again when a PNG changes. The site shows a screenshot only if its file exists. Nothing empty is ever shown.
 
@@ -45,4 +52,4 @@ Optional slots that switch on automatically when the file is added:
 Live at the root and not generated: google.com, pub-6975433244908534, DIRECT, f08c47fec0942fa0. Do not change it.
 
 ## Content rules
-Facts come from website brief v1.01 (game build of 15 December 2026); counts live in the lists at the top of tools/build.py. Never mention or allude to any other game or app. No in-app purchase prices. No invented reviews, ratings or stats. The privacy policy matches the App Store privacy answers.
+Facts come from website brief v1.01 (game build of 15 December 2026); counts live in the lists at the top of tools/build.py. Game, press, and blog copy stays on Clappy Cat. content/sponsors.py is the one place other Minimal Style games and partner cards are named. No in-app purchase prices. No invented reviews, ratings or stats. The privacy policy matches the App Store privacy answers.
