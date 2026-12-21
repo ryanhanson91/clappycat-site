@@ -4,9 +4,9 @@ slug: clappy-cat-christmas-levels-santa-claws
 date: 2026-12-21
 description: Clappy Cat's Christmas trail has eight holiday levels from December 1 to January 1. Santa Claws is the Christmas cat, listed with gift bags, and holiday cats are free to play in season.
 author: Minimal Style Publishing
-image: clappy-cat-07-christmas-santa-claws.webp
-image_alt: Santa Claws in the snow, with a gift bag floating by
-image_focus: 38% 62%
+image: clappy-cat-07-christmas-market.webp
+image_alt: Santa Claws at the Christmas Market at night, with a gift bag floating by
+image_focus: 30% 62%
 tags: christmas, santa claws, holiday, spotlight
 faq:
   - q: When are Clappy Cat Christmas levels available?
@@ -25,7 +25,7 @@ faq:
 
 **Direct answer:** Clappy Cat's Christmas holiday is in season from December 1 to January 1. It has eight Christmas levels. Santa Claws is the Christmas cat, listed with gift bags. Holiday cats are free to play during their holiday. After January 1, the Christmas trail and Santa Claws leave until the next season, unless a Holiday pass keeps them.
 
-This is a spotlight on that Christmas trail: when it is open, how Santa Claws fits the one-tap loop, which Christmas scenes the current screenshots show, and what stays true after the holiday ends.
+This is a spotlight on that Christmas trail: when it is open, how Santa Claws fits the one-tap loop, which Christmas scene the current screenshot shows, and what stays true after the holiday ends.
 
 ## When the Christmas trail is open
 
@@ -51,7 +51,7 @@ The full holiday list sits on [Worlds](/worlds/#holidays).
 
 ## Santa Claws, the Christmas cat
 
-Santa Claws is one of seven holiday cats. The [Cats](/cats/) page lists the power as **Gift bags**. Current screenshots show Santa Claws in a Santa suit, mid-clap in the snow, with a gift bag floating by.
+Santa Claws is one of seven holiday cats. The [Cats](/cats/) page lists the power as **Gift bags**. The current screenshot shows Santa Claws in a Santa suit at the Christmas Market at night, with a gift bag floating by on a red balloon.
 
 The other holiday cats, and the powers the site lists for them, are:
 
@@ -67,18 +67,11 @@ Holiday cats are free to play during their holiday. Santa Claws is free to play 
 
 The rest of the roster is still there: 26 cats in total, 19 standard and 7 holiday. Tabby remains the balanced standard cat. Holiday cats sit beside that roster for the season, then leave when it ends.
 
-## What the Christmas screenshots show
+## What the Christmas screenshot shows
 
-The current build has four Christmas screenshots on the site:
+The Christmas screenshot on the site is the Christmas Market at night. Santa Claws is in a Santa suit beside a lit tree and the market stalls. A gift bag hangs from a red balloon. Snow sits on the roofs and the ground, and a carousel stands at the edge of the square.
 
-- Santa Claws in the snow, with a gift bag floating by
-- Santa Claws walking through the snow as a dragonfly comes in
-- Santa Claws clapping above the stalls of The Christmas Market
-- Santa Claws in The Nutcracker's Ballroom, among toy blocks and a drum
-
-The Christmas Market and The Nutcracker's Ballroom are the two Christmas stops those screenshots name.
-
-The play in those shots is the same one-tap loop as the garden. The cat walks by himself. A tap makes him jump. He claps any bug that meets his paws. A jump that claps nothing ends in a stumble. Miss on the way up and a second tap on the way down claps at once.
+The play in that shot is the same one-tap loop as the garden. The cat walks by himself. A tap makes him jump. He claps any bug that meets his paws. A jump that claps nothing ends in a stumble. Miss on the way up and a second tap on the way down claps at once.
 
 ## How a Christmas run still plays
 
@@ -88,7 +81,7 @@ Christmas does not change the control. It changes the season, the cat, and the t
 2. Tap as a low bug arrives. Tap earlier for a high one.
 3. Every bug that gets past costs one of three lives, unless a cat power changes that. The run ends when the lives are gone.
 
-From level 4, hop over rakes, logs and curbs. The Christmas screenshots show snow, stalls, toy blocks and a drum. Whatever sits on the path still needs a hop.
+From level 4, hop over rakes, logs and curbs. The Christmas Market screenshot shows snow, stalls, a tree and a carousel. Whatever sits on the path still needs a hop.
 
 Jellyfish are the one creature you must never clap. They sting and cost a life. That rule does not take a holiday off.
 
