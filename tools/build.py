@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the clappycat.com pages: index.html, worlds/index.html, cats/index.html, press/index.html,
+"""Generates the clappycat.com pages: index.html, worlds/index.html, cats/index.html, cats/<slug>/index.html, press/index.html,
 plus the blog, sitemap, robots.txt and llms.txt via tools/blog.py.
 
 Run from the repo root:  python3 tools/build.py
@@ -19,7 +19,7 @@ STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
 PRIVACY_DATE = "December 17, 2026"  # Clappy Cat 1.2.0 privacy policy
-CSS_VERSION = "8"
+CSS_VERSION = "9"
 
 # ---------------------------------------------------------------------------
 # CONFIG: launch switch. While APP_STORE_URL is empty the site shows
@@ -167,6 +167,39 @@ def cat_img(name, cls="portrait"):
 def btn(label=None, href=None, cls="btn"):
     return '<a class="%s" href="%s">%s</a>' % (cls, E(href or CTA_HREF), E(label or CTA_LABEL))
 
+def cat_path(name):
+    return "/cats/%s/" % slug(name)
+
+def ld_script(obj):
+    return '  <script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+def crumbs_html(items):
+    lis = []
+    last = len(items) - 1
+    for i, (label, href) in enumerate(items):
+        if i == last:
+            lis.append('<li aria-current="page">%s</li>' % E(label))
+        else:
+            lis.append('<li><a href="%s">%s</a></li>' % (E(href), E(label)))
+    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>%s</ol></nav>' % "".join(lis)
+
+def crumbs_ld(items):
+    els = []
+    for i, (label, href) in enumerate(items, 1):
+        els.append({"@type": "ListItem", "position": i, "name": label, "item": SITE + href})
+    return {"@type": "BreadcrumbList", "itemListElement": els}
+
+def cat_unlock_copy(name, season):
+    if season:
+        return ("%s is a %s holiday cat. Holiday cats turn up in season and are free to play during their holiday. "
+                "A Holiday pass, sold only during that holiday, keeps its levels and cat all year."
+                % (name, season))
+    if name == "Tabby":
+        return "Tabby is the standard cat. The other cats each change how the game plays."
+    return ("%s is one of %d standard cats. Optional one-time purchases can get cats. "
+            "Prices are shown in the game and in the App Store."
+            % (name, N_CATS_STD))
+
 TITLE = "Clappy Cat: the one-tap bug-clapping game for iPhone"
 DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with %d levels, %d cats and an endless Classic mode." % (N_LEVELS, N_CATS)
 
@@ -219,7 +252,6 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
 %(x)s</head>
 ''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra, ogt=E(og_type))
 
-
 def game_schema_node():
     return {
         "@type": ["VideoGame", "MobileApplication"],
@@ -254,7 +286,7 @@ def hub_schema(path, page_type="WebPage", name=None, desc=None):
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=True)
 
-NAV = [("The Game","/#game"),("Worlds","/#worlds"),("Cats","/#cats"),("Blog","/blog/"),("FAQ","/#faq")]
+NAV = [("The Game","/#game"),("Worlds","/worlds/"),("Cats","/cats/"),("Blog","/blog/"),("FAQ","/#faq")]
 def header():
     links = "".join('<a href="%s">%s</a>' % (h, E(t)) for t, h in NAV)
     logo = img("crops/cat-tabby.webp", "", "logo-cat")
@@ -268,7 +300,7 @@ def header():
 
 def footer():
     return '''<footer class="foot"><div class="wrap">
-    <p class="foot-links"><a href="/worlds/">Worlds</a><a href="/cats/">Cats</a><a href="/blog/">Blog</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
+    <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
     <p>Clappy Cat for iPhone. &copy; %d %s</p>
   </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
@@ -382,7 +414,7 @@ def home():
         pic = cat_img(n)
         art = pic if pic else '<div class="stat"><span>%s</span></div>' % E(power)
         tag = '<span class="tag">%s</span>' % E(season) if season else ""
-        cc.append('<li class="catcard">%s<h3>%s</h3><p>%s</p>%s</li>' % (art, E(n), E(power), tag))
+        cc.append('<li class="catcard"><a href="%s">%s<h3>%s</h3><p>%s</p>%s</a></li>' % (cat_path(n), art, E(n), E(power), tag))
     out.append(f'''<section class="sec light" id="cats"><div class="wrap">
   <h2>{N_CATS} cats. Each one bends the rules a little.</h2>
   <div class="lede">
@@ -406,7 +438,7 @@ def home():
 </div></section>
 ''')
     # 8 HOLIDAYS
-    hol_cats = "".join('<li>%s<b>%s</b><span>%s</span></li>' % (cat_img(n, "mini") , E(n), E(s)) for n, p, s in CATS if s)
+    hol_cats = "".join('<li><a href="%s">%s<b>%s</b><span>%s</span></a></li>' % (cat_path(n), cat_img(n, "mini") , E(n), E(s)) for n, p, s in CATS if s)
     hol_shots = "".join(x for x in (shot("clappy-cat-07-christmas-santa-claws.jpg", "phone"), shot("clappy-cat-20-christmas-market.jpg", "phone"), shot("clappy-cat-21-nutcracker-ballroom.jpg", "phone"), shot("clappy-cat-19-walking-christmas.jpg", "phone")) if x)
     out.append(f'''<section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Here for the holidays. Gone after.</h2>
@@ -478,62 +510,186 @@ def cta_band():
 
 def worlds():
     gal = "".join('<li class="world">%s<div class="world-cap"><h3>%s</h3></div></li>' % (shot(f), E(AREA_OF.get(f, ""))) for f in SHOTS if f in AREA_OF and has(f))
-    areas = "".join('<li class="area"><span class="area-n">%02d</span><h3>%s</h3><p class="lv">%d levels</p><p>%s</p></li>' % (i+1, E(n), l, E(s)) for i,(n,l,s) in enumerate(AREAS))
+    areas = "".join('<li class="area" id="%s"><span class="area-n">%02d</span><h3>%s</h3><p class="lv">%d levels</p><p>%s</p></li>' % (slug(n), i+1, E(n), l, E(s)) for i,(n,l,s) in enumerate(AREAS))
     hol = "".join('<li>%s: %d level%s</li>' % (E(h), n, "" if n == 1 else "s") for h, n in HOLIDAYS)
-    hol_cats = "".join('<li>%s<b>%s</b><span>%s · %s</span></li>' % (cat_img(n, "mini"), E(n), E(s), E(p)) for n, p, s in CATS if s)
-    bugs = "".join('<li class="bug">%s<h3>%s</h3><p>%s</p></li>' % (img("bugs/%s.webp" % slug(n), n, "bug-art"), E(n), E(d)) for n, d in BUGS)
-    wdesc = "All %d areas and %d levels of Clappy Cat, the holiday levels, and the bugs you'll be clapping." % (N_AREAS, N_LEVELS)
-    return head("Worlds, levels and bugs: Clappy Cat", wdesc, "/worlds/", '  <script type="application/ld+json">%s</script>\n' % hub_schema("/worlds/", "CollectionPage", "Worlds, levels and bugs: Clappy Cat", wdesc)) + '<body>\n' + header() + '''<main>
+    hol_cats = "".join('<li><a href="%s">%s<b>%s</b><span>%s · %s</span></a></li>' % (cat_path(n), cat_img(n, "mini"), E(n), E(s), E(p)) for n, p, s in CATS if s)
+    bugs = "".join('<li class="bug" id="%s">%s<h3>%s</h3><p>%s</p></li>' % (slug(n), img("bugs/%s.webp" % slug(n), n, "bug-art"), E(n), E(d)) for n, d in BUGS)
+    trail = [("Clappy Cat", "/"), ("Worlds", "/worlds/")]
+    title = "%d areas, %d levels and %d bugs: Clappy Cat" % (N_AREAS, N_LEVELS, N_BUGS)
+    desc = "Guide to all %d areas and %d levels of Clappy Cat, %d holiday levels, and %d kinds of bug, with the habits shown in the bug files." % (N_AREAS, N_LEVELS, N_HOLIDAY, N_BUGS)
+    graph = {"@context": "https://schema.org", "@graph": [
+        game_schema_node(),
+        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
+        crumbs_ld(trail),
+        {"@type": "CollectionPage", "name": "Clappy Cat worlds, levels and bugs", "url": SITE + "/worlds/",
+         "description": desc, "isPartOf": {"@id": SITE + "/#website"}},
+        {"@type": "ItemList", "name": "Clappy Cat areas", "numberOfItems": N_AREAS, "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "url": SITE + "/worlds/#" + slug(n),
+             "description": "%d levels. %s" % (l, s)} for i, (n, l, s) in enumerate(AREAS)]},
+        {"@type": "ItemList", "name": "Clappy Cat bug files", "numberOfItems": len(BUGS), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "url": SITE + "/worlds/#" + slug(n),
+             "description": d} for i, (n, d) in enumerate(BUGS)]},
+    ]}
+    return head(title, desc, "/worlds/", ld_script(graph)) + '<body class="showcase">\n' + header() + '''<main>
 <section class="sec night page-hero"><div class="wrap">
-  <p class="kicker"><a href="/">Clappy Cat</a> / Worlds</p>
-  <h1>%d levels. %d worlds.</h1>
+  %(crumbs)s
+  <h1>%(lv)d levels. %(ar)d areas.</h1>
   <p class="big">It starts in the garden. Then things get a little out of hand.</p>
+  <p>%(lv)d Story levels sit across %(ar)d areas. %(hol)d holiday levels turn up in season. There are %(bugs)d kinds of bug, and every level brings a new one with a habit to learn.</p>
+  <div class="ctas">%(cta)s<a class="btn btn-ghost" href="/cats/">Meet the %(cats)d cats</a></div>
+  <dl class="facts">
+    <div><dt>Areas</dt><dd>%(ar)d</dd></div>
+    <div><dt>Story levels</dt><dd>%(lv)d</dd></div>
+    <div><dt>Holiday levels</dt><dd>%(hol)d</dd></div>
+    <div><dt>Bugs</dt><dd>%(bugs)d</dd></div>
+  </dl>
 </div>
-<ul class="gallery" aria-label="Screenshots. Swipe sideways for more.">%s</ul>
+<ul class="gallery" aria-label="Screenshots. Swipe sideways for more.">%(gal)s</ul>
 </section>
 <section class="sec dark" id="areas"><div class="wrap">
-  <h2>All %d areas</h2>
+  <h2>All %(ar)d areas</h2>
   <p>Each area has its own look, creatures and music. Storybook, Tall Tales, Grim Tales and Wonderland draw on classic books and folklore. More areas and more holiday levels are planned.</p>
-  <ol class="areas">%s</ol>
+  <p>Clap 50 bugs in one run to earn a star and open the next level. An Area pass opens the first level of one area straight away.</p>
+  <ol class="areas">%(areas)s</ol>
 </div></section>
 <section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Holiday levels</h2>
-  <p class="big">%d holiday levels across %d holidays turn up in season and leave when it ends.</p>
+  <p class="big">%(hol)d holiday levels across %(hn)d holidays turn up in season and leave when it ends.</p>
   <p>Haunted runs all October, and Christmas runs from December 1 to January 1. Inside a holiday, a star on one level opens the next.</p>
-  <ul class="chips">%s</ul>
+  <ul class="chips">%(hchips)s</ul>
   <h3 class="mini">Holiday cats: free to play during their holiday</h3>
-  <ul class="holstrip">%s</ul>
+  <ul class="holstrip">%(hcats)s</ul>
+  <p><a class="textlink" href="/cats/">See every cat in the Cat-Dex</a></p>
 </div></section>
 <section class="sec dark" id="bugs"><div class="wrap">
   <h2>The bug files</h2>
-  <p class="big">%d kinds of bug, and every level brings a new one with a habit to learn.</p>
-  <ul class="bugs all">%s</ul>
+  <p class="big">%(bugs)d kinds of bug, and every level brings a new one with a habit to learn.</p>
+  <p>These are the bugs whose habits are written on the site. Jellyfish are the one creature you must never clap.</p>
+  <ul class="bugs all">%(bugcards)s</ul>
 </div></section>
-''' % (N_LEVELS, N_AREAS, gal, N_AREAS, areas, N_HOLIDAY, N_HOLIDAYS, hol, hol_cats, N_BUGS, bugs) + cta_band() + '</main>\n' + footer() + '</body>\n</html>\n'
+<section class="sec night" id="more"><div class="wrap">
+  <h2>Keep exploring</h2>
+  <ul class="morelinks">
+    <li><a href="/cats/">Cat-Dex: all %(cats)d cats</a></li>
+    <li><a href="/press/">Press and creator kit</a></li>
+    <li><a href="/blog/">Clappy Cat blog</a></li>
+    <li><a href="/support/">Support</a></li>
+  </ul>
+</div></section>
+''' % dict(crumbs=crumbs_html(trail), lv=N_LEVELS, ar=N_AREAS, hol=N_HOLIDAY, bugs=N_BUGS, cats=N_CATS,
+           cta=btn(), gal=gal, areas=areas, hn=N_HOLIDAYS, hchips=hol, hcats=hol_cats, bugcards=bugs) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
+
+def cat_card(n, p, s):
+    pic = cat_img(n)
+    art = pic or '<div class="stat"><span>%s</span></div>' % E(p)
+    desc = '<p>%s</p>' % E(p) if pic else ""
+    kind = "holiday" if s else "standard"
+    q = " ".join(x for x in (n, p, s or "standard", kind) if x).lower()
+    return ('<li class="catcard" data-cat data-kind="%s" data-q="%s"><a href="%s">%s<h3>%s</h3>%s%s</a></li>'
+            % (kind, E(q), cat_path(n), art, E(n), desc, '<span class="tag">%s</span>' % E(s) if s else ""))
 
 def cats():
-    def grid(items):
-        out = []
-        for n, p, s in items:
-            pic = cat_img(n)
-            art = pic or '<div class="stat"><span>%s</span></div>' % E(p)
-            desc = '<p>%s</p>' % E(p) if pic else ""  # the gold card already states the power
-            out.append('<li class="catcard">%s<h3>%s</h3>%s%s</li>' % (art, E(n), desc, '<span class="tag">%s</span>' % E(s) if s else ""))
-        return "".join(out)
     std = [c for c in CATS if not c[2]]; hol = [c for c in CATS if c[2]]
-    cdesc = "Meet all %d playable cats in Clappy Cat, each with its own power: %d standard cats and %d holiday cats." % (N_CATS, N_CATS_STD, N_CATS_HOL)
-    return head("All %d cats: Clappy Cat" % N_CATS, cdesc, "/cats/", '  <script type="application/ld+json">%s</script>\n' % hub_schema("/cats/", "CollectionPage", "All %d cats: Clappy Cat" % N_CATS, cdesc)) + '<body>\n' + header() + '''<main>
+    trail = [("Clappy Cat", "/"), ("Cats", "/cats/")]
+    title = "Cat-Dex: all %d cats in Clappy Cat" % N_CATS
+    desc = "Meet all %d collectible cats in Clappy Cat, each with its own power: %d standard cats and %d holiday cats." % (N_CATS, N_CATS_STD, N_CATS_HOL)
+    graph = {"@context": "https://schema.org", "@graph": [
+        game_schema_node(),
+        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
+        crumbs_ld(trail),
+        {"@type": "CollectionPage", "name": "Clappy Cat Cat-Dex", "url": SITE + "/cats/",
+         "description": desc, "isPartOf": {"@id": SITE + "/#website"}},
+        {"@type": "ItemList", "name": "Clappy Cat cats", "numberOfItems": N_CATS, "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "url": SITE + cat_path(n),
+             "description": p} for i, (n, p, s) in enumerate(CATS)]},
+    ]}
+    filters = '''<div class="filters" data-cat-filters>
+    <label class="filter-search">Search cats <input type="search" id="cat-q" name="q" placeholder="Name or power" autocomplete="off"></label>
+    <div class="filter-btns" role="group" aria-label="Filter cats">
+      <button type="button" data-filter="all" aria-pressed="true">All %(n)d</button>
+      <button type="button" data-filter="standard" aria-pressed="false">Standard %(s)d</button>
+      <button type="button" data-filter="holiday" aria-pressed="false">Holiday %(h)d</button>
+    </div>
+    <p class="filter-count" data-cat-count aria-live="polite">Showing %(n)d cats</p>
+  </div>''' % dict(n=N_CATS, s=N_CATS_STD, h=N_CATS_HOL)
+    unlock = '''<section class="sec dark" id="unlocks"><div class="wrap">
+  <h2>How cats unlock</h2>
+  <p class="big">%(n)d cats to collect. Each one has its own power.</p>
+  <ul class="ticks">
+    <li>Tabby is the standard cat. The hero is a tabby who walks on his hind legs.</li>
+    <li>%(std)d standard cats and %(hol)d holiday cats. Holiday cats turn up in season and are free to play during their holiday.</li>
+    <li>Optional one-time purchases can get cats. Prices are shown in the game and in the App Store.</li>
+    <li>A Holiday pass, sold only during that holiday, keeps its levels and cat all year.</li>
+    <li>A video ad can loan a mystery cat for three runs.</li>
+    <li>Progress and unlocks are saved on your device.</li>
+  </ul>
+  <p class="more"><a class="textlink" href="/worlds/">See the %(ar)d areas and bug guide</a></p>
+</div></section>''' % dict(n=N_CATS, std=N_CATS_STD, hol=N_CATS_HOL, ar=N_AREAS)
+    return head(title, desc, "/cats/", ld_script(graph)) + '<body class="showcase">\n' + header() + '''<main>
 <section class="sec light page-hero"><div class="wrap">
-  <p class="kicker"><a href="/">Clappy Cat</a> / Cats</p>
-  <h1>%d cats. One nap.</h1>
+  %(crumbs)s
+  <h1>%(n)d cats. One nap.</h1>
   <p class="big">Each one bends the rules a little. Some clap wider. Some jump faster. Some have extra lives. And one is apparently a dog.</p>
-  <h2 class="mini">The regulars</h2>
-  <ul class="catgrid">%s</ul>
-  <h2 class="mini">Holiday cats</h2>
-  <p>They turn up in season and carry some of the strongest powers.</p>
-  <ul class="catgrid">%s</ul>
+  <p>This Cat-Dex lists every collectible cat in Clappy Cat, with the power shown in the game. Open a cat for its page.</p>
+  <div class="ctas">%(cta)s<a class="btn btn-ghost" href="/worlds/">Explore the %(ar)d areas</a></div>
+  %(filters)s
+  <h2 class="mini" data-cat-group="standard">The regulars</h2>
+  <ul class="catgrid" data-cat-group="standard">%(std)s</ul>
+  <h2 class="mini" data-cat-group="holiday">Holiday cats</h2>
+  <p data-cat-group="holiday">They turn up in season and carry some of the strongest powers.</p>
+  <ul class="catgrid" data-cat-group="holiday">%(hol)s</ul>
 </div></section>
-''' % (N_CATS, grid(std), grid(hol)) + cta_band() + '</main>\n' + footer() + '</body>\n</html>\n'
+%(unlock)s
+''' % dict(crumbs=crumbs_html(trail), n=N_CATS, cta=btn(), ar=N_AREAS, filters=filters,
+           std="".join(cat_card(*c) for c in std), hol="".join(cat_card(*c) for c in hol), unlock=unlock) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
+
+def cat_page(name, power, season):
+    path = cat_path(name)
+    trail = [("Clappy Cat", "/"), ("Cats", "/cats/"), (name, path)]
+    kind = "Holiday cat" if season else "Standard cat"
+    title = "%s: %s | Clappy Cat Cat-Dex" % (name, power)
+    desc = "%s is a %s in Clappy Cat. Power: %s. One of %d collectible cats." % (name, kind.lower(), power.rstrip("."), N_CATS)
+    pic = cat_img(name)
+    art = pic or '<div class="stat"><span>%s</span></div>' % E(power)
+    related = [c for c in CATS if c[0] != name and bool(c[2]) == bool(season)][:6]
+    rel = "".join(cat_card(*c) for c in related)
+    extra = ""
+    if name == "Astro Cat" and has("clappy-cat-04-moon-astro-cat.jpg"):
+        extra = '<figure class="cat-shot">%s<figcaption>Astro Cat on the Moon, with Earth and a UFO overhead.</figcaption></figure>' % shot("clappy-cat-04-moon-astro-cat.jpg", "phone")
+    if name == "Santa Claws" and has("clappy-cat-07-christmas-santa-claws.jpg"):
+        extra = '<figure class="cat-shot">%s<figcaption>Santa Claws in the snow, with a gift bag floating by.</figcaption></figure>' % shot("clappy-cat-07-christmas-santa-claws.jpg", "phone")
+    graph = {"@context": "https://schema.org", "@graph": [
+        crumbs_ld(trail),
+        {"@type": "WebPage", "name": title, "url": SITE + path, "description": desc,
+         "isPartOf": {"@type": "CollectionPage", "name": "Clappy Cat Cat-Dex", "url": SITE + "/cats/"},
+         "about": {"@type": "Thing", "name": name, "description": power}},
+    ]}
+    facts = [("Name", name), ("Power", power), ("Group", kind)]
+    if season: facts.append(("Holiday", season))
+    facts.append(("Game", "Clappy Cat for iPhone"))
+    ft = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (E(k), E(v)) for k, v in facts)
+    tag = '<span class="tag">%s</span>' % E(season) if season else '<span class="tag">Standard</span>'
+    return head(title, desc, path, ld_script(graph)) + '<body class="showcase">\n' + header() + '''<main>
+<section class="sec light page-hero cat-profile"><div class="wrap split">
+  <div>
+    %(crumbs)s
+    <h1>%(name)s</h1>
+    %(tag)s
+    <p class="big">%(power)s</p>
+    <p>%(unlock)s</p>
+    <dl class="facts lightfacts">%(facts)s</dl>
+    <div class="ctas">%(cta)s<a class="btn btn-ghost" href="/cats/">Back to all %(n)d cats</a></div>
+  </div>
+  <div class="cat-portrait">%(art)s%(extra)s</div>
+</div></section>
+<section class="sec dark"><div class="wrap">
+  <h2>More %(group)s</h2>
+  <ul class="catgrid">%(rel)s</ul>
+  <p class="more"><a class="textlink" href="/worlds/">Worlds and bug guide</a> · <a class="textlink" href="/press/">Press kit</a></p>
+</div></section>
+''' % dict(crumbs=crumbs_html(trail), kind=E(kind), name=E(name), tag=tag, power=E(power),
+           unlock=E(cat_unlock_copy(name, season)), facts=ft, cta=btn(), n=N_CATS, art=art, extra=extra,
+           group="holiday cats" if season else "standard cats", rel=rel) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
 
 def press():
     present = [f for f in SHOTS if has(f)]
@@ -592,7 +748,7 @@ def doc_page(title, desc, path, body):
 
 def privacy():
     return doc_page("Privacy Policy - Clappy Cat", "Privacy Policy for Clappy Cat by %s: what the game collects, how ads and purchases work, and how to contact us." % STUDIO, "/privacy/", '''<h1>Clappy Cat Privacy Policy</h1>
-<p class="meta">Last updated: %(d)s</p>
+<p class="meta">Last updated: December 17, 2026</p>
 <p>Clappy Cat is published by %(s)s ("we"). This policy explains what happens to your information when you play Clappy Cat for iPhone or visit this website.</p>
 <h2>What we collect</h2>
 <p>Clappy Cat has no accounts or sign-up. Your progress, unlocks and personal bests are saved only on your device, and we never receive them. The game doesn't ask for your name, email or any other contact details, and we don't use any analytics service. If you email us yourself, for example to ask for help or to be notified when Clappy Cat launches, we use your email address only to reply to you or to tell you about the launch.</p>
@@ -644,6 +800,10 @@ def write_pages():
                      ("privacy/index.html", privacy), ("privacy.html", privacy), ("support/index.html", support), ("support.html", support)):
         full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
         c = fn(); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))
+    for name, power, season in CATS:
+        path = "cats/%s/index.html" % slug(name)
+        full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+        c = cat_page(name, power, season); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))
 
 
 def main():

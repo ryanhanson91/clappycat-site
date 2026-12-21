@@ -27,12 +27,47 @@
   // Sticky bar (phones): hidden while the hero button or the closing call is on screen.
   var bar = document.querySelector('.sticky-cta');
   if (bar && 'IntersectionObserver' in window) {
-    var seen = {}, targets = [document.querySelector('.hero .ctas'), document.getElementById('notify'), document.querySelector('.cta-cards'), document.querySelector('.band')].filter(Boolean);
+    var seen = {}, targets = [document.querySelector('.hero .ctas'), document.querySelector('.page-hero .ctas'), document.getElementById('notify'), document.querySelector('.cta-cards'), document.querySelector('.band')].filter(Boolean);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { seen[targets.indexOf(en.target)] = en.isIntersecting; });
       var any = Object.keys(seen).some(function (k) { return seen[k]; });
       bar.classList.toggle('off', any);
     });
     targets.forEach(function (t) { io.observe(t); });
+  }
+  // Cat-Dex filters: name/power search plus standard and holiday groups.
+  var filters = document.querySelector('[data-cat-filters]');
+  if (filters) {
+    var q = document.getElementById('cat-q');
+    var buttons = [].slice.call(filters.querySelectorAll('[data-filter]'));
+    var cards = [].slice.call(document.querySelectorAll('[data-cat]'));
+    var count = document.querySelector('[data-cat-count]');
+    var kind = 'all';
+    var apply = function () {
+      var needle = (q && q.value || '').trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var okKind = kind === 'all' || card.getAttribute('data-kind') === kind;
+        var hay = (card.getAttribute('data-q') || '') + ' ' + (card.textContent || '');
+        var okText = !needle || hay.toLowerCase().indexOf(needle) !== -1;
+        var on = okKind && okText;
+        card.hidden = !on;
+        if (on) shown += 1;
+      });
+      ['standard', 'holiday'].forEach(function (group) {
+        var nodes = [].slice.call(document.querySelectorAll('[data-cat-group="' + group + '"]'));
+        var any = cards.some(function (card) { return card.getAttribute('data-kind') === group && !card.hidden; });
+        nodes.forEach(function (el) { el.hidden = !any; });
+      });
+      if (count) count.textContent = shown === 1 ? 'Showing 1 cat' : 'Showing ' + shown + ' cats';
+    };
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        kind = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        apply();
+      });
+    });
+    if (q) q.addEventListener('input', apply);
   }
 })();
