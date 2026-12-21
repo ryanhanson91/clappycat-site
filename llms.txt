@@ -52,7 +52,7 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 
 - [Home](https://clappycat.com/): game overview, how to play, worlds, cats, FAQ
 - [Worlds](https://clappycat.com/worlds/): all 17 areas, holiday levels, bug files
-- [Cats](https://clappycat.com/cats/): all 26 cats and powers
+- [Cats](https://clappycat.com/cats/): Cat-Dex for all 26 cats and powers, with one page per cat
 - [Press kit](https://clappycat.com/press/): fact sheet, descriptions, colours, screenshots
 - [Support](https://clappycat.com/support/): play help, purchases, Restore Purchases, ads, offline
 - [Privacy](https://clappycat.com/privacy/): data practices

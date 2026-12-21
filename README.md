@@ -5,7 +5,8 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
 ## Pages
 - / : home (generated)
 - /worlds/ : all 17 areas, holiday levels, bug files (generated)
-- /cats/ : all 26 cats (generated)
+- /cats/ : Cat-Dex hub for all 26 cats, with filters (generated)
+- /cats/<slug>/ : one page per cat (generated)
 - /press/ : press and creator kit (generated)
 - /blog/ : article index (generated from content/blog)
 - /blog/<slug>/ : one page per Markdown post
@@ -18,7 +19,7 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
     python3 tools/og.py                                   # 1200x630 share image from real screenshots
     python3 tools/build.py                                # writes the pages, blog, sitemap, robots.txt and llms.txt
 
-tools/build.py holds everything in one place: the launch switch, the area, cat, bug and holiday lists, the counts (computed from the lists), and all copy. tools/blog.py reads content/blog/*.md.
+tools/build.py holds everything in one place: the launch switch, the area, cat, bug and holiday lists, the counts (computed from the lists), and all copy. Cat-Dex and worlds pages read those lists only; do not add stats that are not already in the lists or the support copy. tools/blog.py reads content/blog/*.md.
 
 ## Publishing a blog post
 Add a Markdown file in content/blog/ with the front matter shown in content/blog/README.md, then run `python3 tools/build.py`. The script regenerates the blog index, the article page, RSS, the sitemap and llms.txt. Commit the Markdown source and the generated files.

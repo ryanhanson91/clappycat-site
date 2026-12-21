@@ -524,6 +524,11 @@ def render_sitemap(posts):
             "  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>"
             % (SITE, path, today, freq, pri)
         )
+    for name, _power, _season in site.CATS:
+        urls.append(
+            "  <url><loc>%s/cats/%s/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>"
+            % (SITE, site.slug(name), today)
+        )
     for p in posts:
         urls.append(
             "  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>"
@@ -622,7 +627,7 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 
 - [Home](https://clappycat.com/): game overview, how to play, worlds, cats, FAQ
 - [Worlds](https://clappycat.com/worlds/): all %d areas, holiday levels, bug files
-- [Cats](https://clappycat.com/cats/): all %d cats and powers
+- [Cats](https://clappycat.com/cats/): Cat-Dex for all %d cats and powers, with one page per cat
 - [Press kit](https://clappycat.com/press/): fact sheet, descriptions, colours, screenshots
 - [Support](https://clappycat.com/support/): play help, purchases, Restore Purchases, ads, offline
 - [Privacy](https://clappycat.com/privacy/): data practices
