@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the clappycat.com pages: index.html, worlds/index.html, cats/index.html, cats/<slug>/index.html, press/index.html,
-advertise/index.html, plus the blog, sitemap, robots.txt and llms.txt via tools/blog.py.
+advertise/index.html, cozy-cat-picks/index.html, plus the blog, sitemap, robots.txt and llms.txt via tools/blog.py.
 
 Run from the repo root:  python3 tools/build.py
 (Optional, when new full-size screenshots arrive: python3 tools/crops.py /path/to/originals
@@ -19,12 +19,15 @@ STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
 PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
-CSS_VERSION = "11"  # screenshot layout from main plus the sponsor strip
+CSS_VERSION = "12"  # cozy cat picks page and the blog callout
 # Sponsor bookings. Shown on /advertise and used as the mailto for that page.
 SPONSOR_EMAIL = "support@minimalstylepublishing.com"
 # Optional GA4 measurement ID. Leave empty to ship with no analytics tag.
 # Export GA_MEASUREMENT_ID=G-XXXXXXXX when you build to override this.
 GA_MEASUREMENT_ID = ""
+# Optional "Featured on Adsly" badge. Leave empty until Adsly issues the snippet,
+# then paste that HTML here and rebuild. It is printed in the footer only.
+ADSLY_BADGE_HTML = ""
 
 # ---------------------------------------------------------------------------
 # CONFIG: launch switch. While APP_STORE_URL is empty the site shows
@@ -200,6 +203,39 @@ def load_promo_slots():
     return ready
 
 PROMO_SLOTS = load_promo_slots()
+
+def load_cat_picks():
+    """The six cozy finds, plus the disclosure shown above the first card."""
+    path = os.path.join(ROOT, "content", "cat_picks.py")
+    spec = importlib.util.spec_from_file_location("cat_picks", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    disclosure = str(getattr(mod, "DISCLOSURE", "") or "").strip()
+    ready = []
+    for pick in getattr(mod, "PICKS", []):
+        if pick.get("active", True) is False:
+            continue
+        href = str(pick.get("href") or "").strip()
+        title = str(pick.get("title") or "").strip()
+        brand = str(pick.get("brand") or "").strip()
+        text = str(pick.get("text") or "").strip()
+        if not (href.startswith("https://") and title and brand and text):
+            print("warning: skipping cat pick %r; need brand, title, text, and an https href" % pick.get("id"))
+            continue
+        ready.append({
+            "id": str(pick.get("id") or ""),
+            "brand": brand,
+            "title": title,
+            "text": text,
+            "href": href,
+        })
+    if not disclosure:
+        raise SystemExit("content/cat_picks.py is missing DISCLOSURE")
+    if not ready:
+        raise SystemExit("content/cat_picks.py has no active picks")
+    return disclosure, ready
+
+CAT_PICKS_DISCLOSURE, CAT_PICKS = load_cat_picks()
 
 def safe_promo_href(href):
     href = str(href or "").strip()
@@ -440,12 +476,15 @@ def header():
 ''' % (logo, links, btn(NAV_LABEL, CTA_HREF, "btn btn-sm"), links)
 
 def footer():
+    badge = (ADSLY_BADGE_HTML or "").strip()
+    # Trusted config snippet (the Adsly embed). Empty stays out of the page.
+    badge_html = ('    <div class="adsly-badge">%s</div>\n' % badge) if badge else ""
     return promo_slot() + '''<footer class="foot"><div class="wrap">
-    <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="/press/">Press kit</a><a href="/advertise/">Advertise</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
+    <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="/cozy-cat-picks/">Cozy cat picks</a><a href="/press/">Press kit</a><a href="/advertise/">Advertise</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
     <p>Clappy Cat for iPhone. &copy; %d %s</p>
-  </div></footer>
+%s  </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
-''' % (YEAR, E(STUDIO), CSS_VERSION)
+''' % (YEAR, E(STUDIO), badge_html, CSS_VERSION)
 
 def hero_media():
     frames = [f for f in HERO_REEL if display_file(f)]
@@ -903,6 +942,52 @@ def press():
 </div></main>
 ''' % dict(ct="".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list, ui=ui_list) + footer() + '</body>\n</html>\n'
 
+def cozy_picks():
+    """Shop list. The App Store button stays in the hero, above every affiliate card."""
+    path = "/cozy-cat-picks/"
+    title = "Cozy cat picks"
+    desc = "Six cozy finds for the cat at home: furniture, a fountain, a feeder, handmade gifts, a monthly box, and a sunny window perch. Some links are affiliate links."
+    data = json.loads(hub_schema(path, "WebPage", title, desc))
+    data["@graph"].append({
+        "@type": "ItemList",
+        "name": "Cozy cat picks",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": "%s: %s" % (p["brand"], p["title"]), "url": p["href"]}
+            for i, p in enumerate(CAT_PICKS, 1)
+        ],
+    })
+    extra = '  <script type="application/ld+json">%s</script>\n' % json.dumps(data, ensure_ascii=True)
+    cards = []
+    for p in CAT_PICKS:
+        cards.append(
+            '<li><a class="pick" href="%s" target="_blank" rel="sponsored noopener noreferrer">'
+            '<p class="pick-flag">Affiliate link</p>'
+            '<p class="pick-brand">%s</p>'
+            '<h3>%s</h3>'
+            '<p>%s</p>'
+            '<span class="pick-go">Have a look<span class="sr"> (opens in a new tab)</span></span>'
+            '</a></li>'
+            % (E(p["href"]), E(p["brand"]), E(p["title"]), E(p["text"]))
+        )
+    return head(title, desc, path, extra) + '''<body class="picks">
+''' + header() + '''<main>
+<section class="sec night page-hero"><div class="wrap narrow">
+  <p class="kicker"><a href="/">Clappy Cat</a> / Cozy cat picks</p>
+  <h1>For the cat who already lives here.</h1>
+  <p class="big">Six things worth setting out at home.</p>
+  <p>A perch in the sun, water that keeps moving, breakfast that shows up on time, and a gift for the friend whose camera roll is mostly whiskers.</p>
+  <div class="ctas">%s</div>
+  <p class="avail">Free on the App Store. The cozy list starts just below.</p>
+</div></section>
+<section class="sec light" id="picks"><div class="wrap">
+  <p class="pick-note">%s</p>
+  <ul class="pick-grid">%s</ul>
+</div></section>
+</main>
+''' % (btn(), E(CAT_PICKS_DISCLOSURE), "".join(cards)) + footer() + '''</body>
+</html>
+'''
+
 def advertise():
     title = "Advertise with Clappy Cat"
     desc = "Sponsor a small card on clappycat.com. A featured indie game from $15 a week, a free AdSwap with cozy and puzzle devs, or a cat and pet brand spot."
@@ -986,6 +1071,7 @@ def website_privacy_paragraph():
         measure = " This build does not load an analytics tag and does not set tracking cookies."
     return ("clappycat.com is a static website." + measure +
             " Some pages end with a small strip of links we place ourselves: other games from %s, or a sponsor who has booked the card."
+            " The Cozy cat picks page names a few shops. Some of those links are affiliate links, labeled on the page, and buying through one may earn us a small commission. They do not add cookies on this site."
             % E(STUDIO))
 
 def support():
@@ -1013,6 +1099,7 @@ def support():
 def write_pages():
     for path, fn in (("index.html", home), ("worlds/index.html", worlds), ("cats/index.html", cats), ("press/index.html", press),
                      ("advertise/index.html", advertise),
+                     ("cozy-cat-picks/index.html", cozy_picks),
                      ("privacy/index.html", privacy), ("privacy.html", privacy), ("support/index.html", support), ("support.html", support)):
         full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
         c = fn(); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))

@@ -215,6 +215,7 @@ def load_posts():
             "image_focus": meta.get("image_focus") or "50% 42%",
             "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             "faq": meta.get("faq") or [],
+            "picks": str(meta.get("picks") or "").strip().lower() in ("true", "yes", "1"),
             "body_md": body,
             "html": html_body,
             "minutes": reading_minutes(body),
@@ -276,6 +277,19 @@ def cta_cards():
   </a>
 </aside>
 ''' % E(site.APP_STORE_URL)
+
+
+def lover_callout():
+    """One horizontal card. Internal link only; the shops live on /cozy-cat-picks/."""
+    return '''<aside class="lover-callout" aria-label="For cat lovers">
+  <a href="/cozy-cat-picks/">
+    <p class="kicker">For cat lovers</p>
+    <p class="lover-title">Cozy things for the cat at home</p>
+    <p class="lover-blurb">A sunny perch, fresh water, and a few gifts. Some links on that page are affiliate links.</p>
+    <span class="textlink">See the picks</span>
+  </a>
+</aside>
+'''
 
 
 def faq_html(faq):
@@ -422,6 +436,18 @@ def render_post(post, posts):
     extra, og_type, image, image_alt = extra_head(
         post_schema(post), og_type="article", published=post["date"], image=post["image"], image_alt=post["image_alt"]
     )
+    related_html = '''<section class="sec dark related"><div class="wrap">
+  <h2>Related articles</h2>
+  <ul class="post-list related-list">%s</ul>
+  <p class="more"><a class="textlink" href="/blog/">All blog posts</a></p>
+</div></section>
+''' % rel
+    # App Store cards stay ahead of the one affiliate callout. Other posts keep
+    # the older order: related articles, then the download cards.
+    if post.get("picks"):
+        tail = cta_cards() + lover_callout() + related_html
+    else:
+        tail = related_html + cta_cards()
     return (
         site.head(post["title"] + " · Clappy Cat", post["description"], post["path"], extra, og_type=og_type, image=image, image_alt=image_alt)
         + '<body class="blog article">\n'
@@ -443,13 +469,7 @@ def render_post(post, posts):
     %s
   </div>
 </article>
-<section class="sec dark related"><div class="wrap">
-  <h2>Related articles</h2>
-  <ul class="post-list related-list">%s</ul>
-  <p class="more"><a class="textlink" href="/blog/">All blog posts</a></p>
-</div></section>
-%s
-'''
+%s'''
         % (
             E(post["title"]),
             iso_date(post["date"]),
@@ -460,10 +480,9 @@ def render_post(post, posts):
             ('<div class="wrap article-hero-media">%s</div>' % hero) if hero else "",
             post["html"],
             faq_html(post["faq"]),
-            rel,
-            cta_cards(),
+            tail,
         )
-        + "</main>\n"
+        + "\n</main>\n"
         + site.sticky()
         + site.footer()
         + "</body>\n</html>\n"
@@ -514,6 +533,7 @@ SITE_PAGES = [
     ("/cats/", "0.8", "monthly"),
     ("/press/", "0.7", "monthly"),
     ("/advertise/", "0.6", "monthly"),
+    ("/cozy-cat-picks/", "0.5", "monthly"),
     ("/support/", "0.5", "monthly"),
     ("/privacy/", "0.4", "yearly"),
     ("/blog/", "0.9", "weekly"),

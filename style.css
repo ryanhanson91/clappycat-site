@@ -476,3 +476,36 @@ code{color:var(--cream)}
 .copy-btn:hover{color:var(--gold);border-color:var(--gold)}
 #sponsor-contact h2{max-width:none}
 #sponsor-contact .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* ---------- cozy cat picks ---------- */
+.pick-note{max-width:68ch;margin:0 0 22px;color:var(--ink);font-size:1.08rem;font-weight:800;line-height:1.45}
+.light .pick-note{color:var(--ink)}
+.pick-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+@media(min-width:700px){.pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pick{display:flex;flex-direction:column;align-items:flex-start;height:100%;padding:22px 20px 18px;border-radius:var(--r);background-color:var(--white);color:var(--ink);text-decoration:none;border:1px solid #ead9b0;box-shadow:0 14px 34px rgba(60,40,0,.12)}
+.light .pick,.pick:hover{color:var(--ink)}
+.pick-flag{display:inline-block;margin:0 0 14px;padding:4px 10px;border-radius:99px;background-color:var(--ink);color:var(--gold);font-weight:900;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.pick-brand{margin:0 0 4px;color:#8a3a00;font-weight:900;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.pick h3{color:var(--ink);font-size:1.45rem;line-height:1.12;margin:0 0 8px;text-transform:none}
+.pick p{color:var(--ink2);margin:0}
+.pick-go{margin-top:auto;padding-top:16px;font-weight:900;color:#8a3a00}
+.lover-callout{max-width:var(--max);margin:0 auto;padding:0 20px 28px}
+.lover-callout a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:22px;background-color:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+.lover-callout .kicker{margin:0}
+.lover-callout .lover-title{margin:0;color:var(--white);font-weight:900;font-size:1.2rem}
+.lover-callout .lover-blurb{margin:0;color:var(--soft);font-size:.98rem}
+.lover-callout .textlink{color:var(--gold);font-weight:900;margin-top:6px}
+@media(min-width:700px){
+  .lover-callout a{display:grid;grid-template-columns:1fr auto;grid-template-areas:"kicker link" "title link" "blurb link";column-gap:28px;row-gap:2px;align-items:center}
+  .lover-callout .kicker{grid-area:kicker}
+  .lover-callout .lover-title{grid-area:title}
+  .lover-callout .lover-blurb{grid-area:blurb}
+  .lover-callout .textlink{grid-area:link;margin-top:0;white-space:nowrap}
+}
+.adsly-badge{margin-top:16px;display:flex;justify-content:center}
+.adsly-badge img{margin-left:auto;margin-right:auto}
+@media (prefers-reduced-motion:no-preference){
+  .pick{transition:transform .2s ease}
+  .pick:hover{transform:translateY(-3px)}
+}

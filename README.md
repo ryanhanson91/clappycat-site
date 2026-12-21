@@ -9,6 +9,7 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
 - /cats/<slug>/ : one page per cat (generated)
 - /press/ : press and creator kit (generated)
 - /advertise/ : sponsorship options (generated)
+- /cozy-cat-picks/ : six cozy cat finds, affiliate links labeled (generated from content/cat_picks.py). Linked from the footer and from a blog post with `picks: true`, never from the top navigation.
 - /blog/ : article index (generated from content/blog)
 - /blog/<slug>/ : one page per Markdown post
 - /blog/rss.xml, /sitemap.xml, /robots.txt, /llms.txt : generated with the blog
@@ -30,6 +31,9 @@ Add a Markdown file in content/blog/ with the front matter shown in content/blog
 Set APP_STORE_URL and APP_STORE_ID at the top of tools/build.py and rerun. Every primary button then reads "Play Clappy Cat" or "Play now" and links to the App Store, the signup form is removed, and the Smart App Banner tag is added. Until then, buttons read "Get launch notification" and jump to the signup form (#notify).
 
 The signup form has no backend. It opens the visitor's own email app with a ready-made note to SIGNUP_EMAIL. The address is in the form's mailto: action but is never shown as text. To use a real list service later, replace signup() in tools/build.py.
+
+## Cozy cat picks
+content/cat_picks.py is the card list for /cozy-cat-picks/. Swap `href` when an affiliate tracking link is approved, then rerun the build. The disclosure above the grid lives in that same file. `ADSLY_BADGE_HTML` at the top of tools/build.py stays empty until Adsly sends the "Featured on Adsly" snippet. Paste that HTML, rebuild, and it shows in the footer.
 
 ## Sponsors
 content/sponsors.py is the card list for the strip under the page (blog pages included, never in the hero). Order is the rotation order. Set `"active": False` to park a card, or add a `paid`, `adswap`, or `cat-brand` entry and rerun the build. House cards currently point at Nappy Cat and Phi Bloom on the App Store, plus an open spot that links to /advertise. Bookings go to support@minimalstylepublishing.com.
