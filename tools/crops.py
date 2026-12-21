@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""NOTE: the cat portraits (assets/crops/cat-*.webp) and bug tiles (assets/bugs/) are now captured from the playable game build, so the cat-* entries below were removed. 
-Cuts close-ups out of the real full-size game screenshots (1290 x 2796) for the site.
+"""NOTE: the cat portraits (assets/crops/cat-*.webp) and bug tiles (assets/bugs/) are now captured from the playable game build, so the cat-* entries below were removed.
+The step close-ups already in assets/crops/ stay as they are. This script only rebuilds them when the older 1290 x 2796 sources are passed in. The current gameplay PNGs are 1320 x 2868 and are not cropped here.
+Cuts close-ups out of those older full-size game screenshots for the site.
 Usage: python3 tools/crops.py /path/to/original/screenshots
 Writes WebP files to assets/crops/. Only crops whose source screenshot exists are made."""
 import os, sys

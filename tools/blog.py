@@ -236,15 +236,18 @@ def related_for(post, posts, n=2):
 
 
 def card_img(post, featured=False):
-    tag = site.img(post["image"] if site.has(post["image"]) else "og-image.jpg", post["image_alt"], "post-card-img", eager=featured)
+    sizes = "(min-width: 800px) 280px, 72vw" if featured else "(min-width: 800px) 46vw, 92vw"
+    src = post["image"] if site.display_file(post["image"]) else "og-image.jpg"
+    tag = site.img(src, post["image_alt"], "post-card-img", eager=featured, sizes=sizes)
     if not tag or featured:
         return tag
     return tag.replace("<img ", '<img style="object-position:%s" ' % E(post["image_focus"]), 1)
 
 
 def image_src(filename):
-    if filename.endswith(".jpg") and site.has(filename[:-4] + ".webp"):
-        filename = filename[:-4] + ".webp"
+    shown = site.display_file(filename)
+    if shown:
+        return "/assets/" + shown
     if site.has(filename):
         return "/assets/" + filename
     if site.has("og-image.jpg"):
@@ -415,7 +418,7 @@ def render_post(post, posts):
         % (E(p["path"]), iso_date(p["date"]), E(fmt_date(p["date"])), p["minutes"], E(p["title"]), E(p["description"]))
         for p in related
     )
-    hero = site.img(post["image"], post["image_alt"], "article-hero-img", eager=True)
+    hero = site.img(post["image"], post["image_alt"], "article-hero-img", eager=True, sizes="(min-width: 900px) 280px, 72vw")
     extra, og_type, image, image_alt = extra_head(
         post_schema(post), og_type="article", published=post["date"], image=post["image"], image_alt=post["image_alt"]
     )

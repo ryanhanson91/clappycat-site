@@ -19,7 +19,7 @@ STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
 PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
-CSS_VERSION = "10"
+CSS_VERSION = "11"  # screenshot layout from main plus the sponsor strip
 # Sponsor bookings. Shown on /advertise and used as the mailto for that page.
 SPONSOR_EMAIL = "support@minimalstylepublishing.com"
 # Optional GA4 measurement ID. Leave empty to ship with no analytics tag.
@@ -97,49 +97,53 @@ N_CATS = len(CATS); N_CATS_HOL = sum(1 for c in CATS if c[2]); N_CATS_STD = N_CA
 N_BUGS = 177; N_TUNES = "130"; N_DIFF = 5
 assert (N_LEVELS, N_AREAS, N_HOLIDAY, N_HOLIDAYS, N_CATS, N_CATS_STD, N_CATS_HOL) == (154, 17, 25, 9, 26, 19, 7)
 
-# Screenshot files (from the website brief) and their alt text.
+# Menus, the level map, the cat screen, the bug card and the comics. Not gameplay.
+# Each JPG also has a WebP the pages use. The JPG is the press download.
 SHOTS = {
- "clappy-cat-01-garden.jpg": "The cat clapping a bug above the garden as a fly comes in",
- "clappy-cat-02-city-night.jpg": "A city street at night, with lit windows and a street lamp",
- "clappy-cat-03-pirate-ship.jpg": "On the deck of the pirate ship, under the sails",
- "clappy-cat-04-moon-astro-cat.jpg": "Astro Cat on the Moon, with Earth and a UFO overhead",
- "clappy-cat-05-glowcap-grove.jpg": "Giant glowing mushrooms in Glowcap Grove",
- "clappy-cat-06-enchanted-woods.jpg": "The cat among glowing trees in the Enchanted Woods",
- "clappy-cat-07-christmas-santa-claws.jpg": "Santa Claws in the snow, with a gift bag floating by",
  "clappy-cat-08-title-menu.jpg": "The title menu with Story and Classic modes",
  "clappy-cat-09-level-map.jpg": "The trail map of Home Turf, with stars earned",
  "clappy-cat-10-cats.jpg": "The cat selection screen with twelve cats and their powers",
  "clappy-cat-11-bug-card.jpg": "A new bug card introducing the Firefly",
  "clappy-cat-12-comic-two-hours-of-sleep.jpg": "Comic frame: Two hours of sleep. That is ALL I ask.",
  "clappy-cat-13-comic-no-nap-no-mercy.jpg": "Chapter one title card: Home Turf, No nap. No mercy.",
- "clappy-cat-14-walking-garden.jpg": "The cat walking past the garden fence as a fly comes in",
- "clappy-cat-15-walking-beach.jpg": "The cat walking the beach with two bugs on the way in",
- "clappy-cat-16-walking-balloon-festival.jpg": "The cat walking under hot-air balloons at the Balloon Festival",
- "clappy-cat-17-walking-city-night.jpg": "The cat walking a city street at night, with a traffic cone to hop",
- "clappy-cat-18-walking-gingerbread-house.jpg": "The cat walking past the gingerbread house at night",
- "clappy-cat-19-walking-christmas.jpg": "Santa Claws walking through the snow as a dragonfly comes in",
- "clappy-cat-20-christmas-market.jpg": "Santa Claws clapping above the stalls of The Christmas Market",
- "clappy-cat-21-nutcracker-ballroom.jpg": "Santa Claws in The Nutcracker's Ballroom, among toy blocks and a drum",
- "clappy-cat-storybook.jpg": "The cat walking through Sherwood Forest in the Storybook area",
+}
+# Gameplay screenshots, 1320 x 2868. stem.png is the full-size press download.
+# stem.webp is the page image (same pixels, WebP). stem-660.webp is the small srcset file.
+# Regenerate the WebPs with tools/shots.py after replacing a PNG.
+GAMEPLAY = [
+ {"stem": "clappy-cat-01-garden", "world": "Garden", "cat": "Tabby",
+  "alt": "Tabby mid-jump in the garden as a fly comes in"},
+ {"stem": "clappy-cat-02-ship-deck", "world": "Pirate Ship", "cat": "Captain Cat",
+  "alt": "Captain Cat jumping on the pirate ship deck as a bug comes in"},
+ {"stem": "clappy-cat-03-reef", "world": "Coral Reef", "cat": "Deep Diver",
+  "alt": "Deep Diver floating above the coral reef"},
+ {"stem": "clappy-cat-04-glowcap-grove", "world": "Glowcap Grove", "cat": "Tabby",
+  "alt": "Tabby popping a coin in Glowcap Grove at night"},
+ {"stem": "clappy-cat-05-moon", "world": "The Moon", "cat": "Astro Cat",
+  "alt": "Astro Cat in low gravity on the Moon, with Earth overhead"},
+ {"stem": "clappy-cat-06-disco", "world": "Disco Night", "cat": "Tabby",
+  "alt": "Tabby jumping on the disco dance floor as a bug comes in"},
+ {"stem": "clappy-cat-07-christmas-market", "world": "Christmas Market", "cat": "Santa Claws",
+  "alt": "Santa Claws at the Christmas Market at night, with a gift bag floating by"},
+ {"stem": "clappy-cat-08-duel", "world": "The Duel", "cat": "Samurai Cat",
+  "alt": "Samurai Cat jumping in The Duel by moonlight"},
+]
+GAMEPLAY_BY = {g["stem"]: g for g in GAMEPLAY}
+# Cat profile pages that have a matching gameplay shot. Deep Diver is the brass-helmet cat.
+CAT_SHOT = {
+ "Tabby": "clappy-cat-01-garden",
+ "Captain Cat": "clappy-cat-02-ship-deck",
+ "Deep Diver": "clappy-cat-03-reef",
+ "Astro Cat": "clappy-cat-05-moon",
+ "Santa Claws": "clappy-cat-07-christmas-market",
 }
 # Optional media slots: they appear automatically once the file is in assets/.
 HERO_VIDEO = "hero.mp4"          # 10-20 s portrait gameplay loop, muted, under 3 MB
 GAMEPLAY_VIDEO = "gameplay.mp4"  # short clip for the How it works section
-HERO_REEL = ["clappy-cat-01-garden.jpg", "clappy-cat-14-walking-garden.jpg", "clappy-cat-16-walking-balloon-festival.jpg", "clappy-cat-06-enchanted-woods.jpg"]
-FEATURED_AREAS = [  # (area, candidate screenshots in order of preference)
- ("Home Turf", ["clappy-cat-02-city-night.jpg", "clappy-cat-15-walking-beach.jpg", "clappy-cat-09-level-map.jpg"]),
- ("Great Outdoors", ["clappy-cat-16-walking-balloon-festival.jpg"]),
- ("Storybook", ["clappy-cat-storybook.jpg"]),
- ("Grim Tales", ["clappy-cat-18-walking-gingerbread-house.jpg"]),
- ("High Seas", ["clappy-cat-03-pirate-ship.jpg"]),
- ("Fungus Among Us", ["clappy-cat-05-glowcap-grove.jpg"]),
- ("Enchanted Woods", ["clappy-cat-06-enchanted-woods.jpg"]),
- ("Out of This World", ["clappy-cat-04-moon-astro-cat.jpg"]),
-]
-AREA_OF = {"clappy-cat-02-city-night.jpg":"Home Turf","clappy-cat-15-walking-beach.jpg":"Home Turf","clappy-cat-09-level-map.jpg":"Home Turf",
- "clappy-cat-14-walking-garden.jpg":"Home Turf","clappy-cat-17-walking-city-night.jpg":"Home Turf","clappy-cat-16-walking-balloon-festival.jpg":"Great Outdoors",
- "clappy-cat-storybook.jpg":"Storybook","clappy-cat-18-walking-gingerbread-house.jpg":"Grim Tales","clappy-cat-03-pirate-ship.jpg":"High Seas",
- "clappy-cat-06-enchanted-woods.jpg":"Enchanted Woods","clappy-cat-05-glowcap-grove.jpg":"Fungus Among Us","clappy-cat-04-moon-astro-cat.jpg":"Out of This World"}
+HERO_REEL = ["clappy-cat-01-garden", "clappy-cat-02-ship-deck", "clappy-cat-03-reef", "clappy-cat-06-disco"]
+SKILL_SHOT = "clappy-cat-05-moon"
+HOLIDAY_SHOT = "clappy-cat-07-christmas-market"
+OG_ALT = "Clappy Cat: No nap. No mercy. Tabby in the garden, Captain Cat on the pirate ship, and Astro Cat on the Moon."
 HIGHLIGHT_CATS = ["Tabby","Tuxedo","Calico","Persian","Dog Cat","Astro Cat","Lucky Cat","Santa Claws"]  # shown on the home page; powers come from CATS
 
 E = lambda s: html.escape(s, quote=True)
@@ -247,19 +251,55 @@ def size(path):
         from PIL import Image
         with Image.open(path) as im: return im.size
     except Exception:
-        return (720, 1560)
+        return (1320, 2868)
+
+def stem_of(f):
+    for ext in (".webp", ".png", ".jpg"):
+        if f.endswith(ext):
+            f = f[: -len(ext)]
+            break
+    return f[:-4] if f.endswith("-660") else f
+
+def display_file(f):
+    """WebP used on the page. PNG and JPG stay as downloads."""
+    stem = stem_of(f)
+    if has(stem + ".webp"): return stem + ".webp"
+    if f.endswith((".png", ".jpg", ".webp")) and has(f): return f
+    if has(stem + ".jpg"): return stem + ".jpg"
+    return ""
 
 def img(f, alt, cls="", eager=False, sizes=None):
-    """<img> for assets/f, or '' when the file is missing."""
-    if not has(f): return ""
-    if f.endswith(".jpg") and has(f[:-4] + ".webp"): f = f[:-4] + ".webp"   # WebP copy for the page; the JPG stays for press downloads
-    w, h = size(A(f))
+    """<img> for assets/f, or '' when the file is missing. Gameplay shots get a srcset."""
+    shown = display_file(f)
+    if not shown: return ""
+    w, h = size(A(shown))
+    extra = ""
+    narrow = stem_of(shown) + "-660.webp"
+    if shown.endswith(".webp") and has(narrow):
+        sw = size(A(narrow))[0]
+        if not sizes:
+            sizes = "(min-width: 900px) 300px, 72vw"
+        extra = ' srcset="/assets/%s %dw, /assets/%s %dw" sizes="%s"' % (narrow, sw, shown, w, E(sizes))
     load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
     c = ' class="%s"' % cls if cls else ""
-    return '<img src="/assets/%s" alt="%s" width="%d" height="%d"%s%s>' % (f, E(alt), w, h, c, load)
+    return '<img src="/assets/%s" alt="%s" width="%d" height="%d"%s%s%s>' % (shown, E(alt), w, h, c, extra, load)
 
-def shot(f, cls="", eager=False):
-    return img(f, SHOTS.get(f, ""), cls, eager)
+def shot_alt(f):
+    g = GAMEPLAY_BY.get(stem_of(f))
+    if g: return g["alt"]
+    return SHOTS.get(f) or SHOTS.get(stem_of(f) + ".jpg", "")
+
+def shot(f, cls="", eager=False, sizes=None):
+    return img(f, shot_alt(f), cls, eager, sizes)
+
+def gameplay_cards():
+    """Gallery cards for the eight gameplay screenshots. Full frame, no crop."""
+    cards = []
+    for g in GAMEPLAY:
+        if not display_file(g["stem"]): continue
+        pic = shot(g["stem"], sizes="(min-width: 420px) 290px, 70vw")
+        cards.append('<li class="world">%s<div class="world-cap"><h3>%s</h3><p>%s</p></div></li>' % (pic, E(g["world"]), E(g["cat"])))
+    return "".join(cards)
 
 def cat_img(name, cls="portrait"):
     return img("crops/cat-%s.webp" % slug(name), "%s, from the game's cat selection screen" % name, cls)
@@ -309,7 +349,7 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
     if img_file.endswith(".jpg") and has(img_file[:-4] + ".webp") and image:
         img_file = img_file[:-4] + ".webp"
     img_url = SITE + "/assets/" + img_file
-    alt = image_alt or "Clappy Cat: No nap. No mercy. Gameplay screenshots of the cat clapping bugs in the garden."
+    alt = image_alt or OG_ALT
     if image and has(img_file):
         og = '''  <meta property="og:image" content="%s">
   <meta property="og:image:alt" content="%s">
@@ -319,9 +359,9 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
         og = '''  <meta property="og:image" content="%s/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Clappy Cat: No nap. No mercy. Gameplay screenshots of the cat clapping bugs in the garden.">
+  <meta property="og:image:alt" content="%s">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="%s/assets/og-image.jpg">''' % (SITE, SITE)
+  <meta name="twitter:image" content="%s/assets/og-image.jpg">''' % (SITE, E(OG_ALT), SITE)
     else:
         og = '  <meta name="twitter:card" content="summary">'
     banner = '  <meta name="apple-itunes-app" content="app-id=%s">\n' % E(APP_STORE_ID) if (LIVE and APP_STORE_ID) else ""
@@ -408,11 +448,13 @@ def footer():
 ''' % (YEAR, E(STUDIO), CSS_VERSION)
 
 def hero_media():
-    if has(HERO_VIDEO):
-        return '<div class="hero-media" data-par="0.06"><video class="hero-video" src="/assets/%s" poster="/assets/%s" autoplay muted loop playsinline preload="metadata" aria-label="Clappy Cat gameplay"></video></div>' % (HERO_VIDEO, HERO_REEL[0])
-    frames = [f for f in HERO_REEL if has(f)]
+    frames = [f for f in HERO_REEL if display_file(f)]
+    if has(HERO_VIDEO) and frames:
+        poster = display_file(frames[0])
+        return '<div class="hero-media" data-par="0.06"><video class="hero-video" src="/assets/%s" poster="/assets/%s" autoplay muted loop playsinline preload="metadata" aria-label="Clappy Cat gameplay"></video></div>' % (HERO_VIDEO, poster)
     if not frames: return ""
-    imgs = "".join(img(f, SHOTS[f], "f%d" % (i + 1), eager=(i == 0)) for i, f in enumerate(frames))
+    hero_sizes = "(min-width: 900px) 340px, 76vw"
+    imgs = "".join(shot(f, "f%d" % (i + 1), eager=(i == 0), sizes=hero_sizes) for i, f in enumerate(frames))
     return '<div class="hero-media" data-par="0.06"><div class="reel n%d">%s</div></div>' % (len(frames), imgs)
 
 def signup():
@@ -435,7 +477,6 @@ def home():
     ld = hub_schema("/", "WebPage", TITLE, DESC)
     keywords = '  <meta name="keywords" content="Clappy Cat, one tap mobile game, casual arcade game, free cat game, bug clapping game, iPhone game, offline cat game">\n'
     out = [head(TITLE, DESC, "/", keywords + '  <script type="application/ld+json">%s</script>\n' % ld), '<body class="home">\n', header(), '<main>\n']
-    areas_lv = dict((a[0], a[1]) for a in AREAS)
     # 1 HERO
     out.append(f'''<section class="hero" id="top"><div class="wrap hero-grid">
   <div class="hero-copy">
@@ -471,15 +512,11 @@ def home():
       <li>Every clap lands with a clap sound and a haptic tap on the phone.</li>
     </ul>
   </div>
-  <div class="bug-side">{shot("clappy-cat-17-walking-city-night.jpg", "phone")}</div>
+  <div class="bug-side">{shot(SKILL_SHOT, "phone", sizes="(min-width: 900px) 300px, 72vw")}</div>
 </div></section>
 ''')
     # 4 WORLDS
-    cards = []
-    for area, cands in FEATURED_AREAS:
-        f = next((c for c in cands if has(c)), None)
-        if not f: continue
-        cards.append('<li class="world">%s<div class="world-cap"><h3>%s</h3><p>%d levels</p></div></li>' % (shot(f), E(area), areas_lv[area]))
+    cards = gameplay_cards()
     out.append(f'''<section class="sec night" id="worlds"><div class="wrap">
   <h2>{N_LEVELS} levels. {N_AREAS} areas. One very tired cat.</h2>
   <div class="lede">
@@ -487,7 +524,7 @@ def home():
     <p>A garden, a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. More worlds are on the way.</p>
   </div>
 </div>
-<ul class="gallery" aria-label="Featured areas. Swipe sideways for more.">{"".join(cards)}</ul>
+<ul class="gallery" aria-label="Gameplay screenshots. Swipe sideways for more.">{cards}</ul>
 <div class="wrap center"><a class="btn btn-ghost" href="/worlds/">Explore all {N_AREAS} areas</a></div>
 </section>
 ''')
@@ -540,7 +577,7 @@ def home():
 ''')
     # 8 HOLIDAYS
     hol_cats = "".join('<li><a href="%s">%s<b>%s</b><span>%s</span></a></li>' % (cat_path(n), cat_img(n, "mini") , E(n), E(s)) for n, p, s in CATS if s)
-    hol_shots = "".join(x for x in (shot("clappy-cat-07-christmas-santa-claws.jpg", "phone"), shot("clappy-cat-20-christmas-market.jpg", "phone"), shot("clappy-cat-21-nutcracker-ballroom.jpg", "phone"), shot("clappy-cat-19-walking-christmas.jpg", "phone")) if x)
+    hol_shots = shot(HOLIDAY_SHOT, "phone", sizes="(min-width: 900px) 280px, 72vw")
     out.append(f'''<section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Here for the holidays. Gone after.</h2>
   <p class="big">Holiday levels and cats turn up in season and leave when it ends.</p>
@@ -610,7 +647,7 @@ def cta_band():
 ''' % ("Free to play. Optional one-time purchases. No subscriptions.", btn())
 
 def worlds():
-    gal = "".join('<li class="world">%s<div class="world-cap"><h3>%s</h3></div></li>' % (shot(f), E(AREA_OF.get(f, ""))) for f in SHOTS if f in AREA_OF and has(f))
+    gal = gameplay_cards()
     areas = "".join('<li class="area" id="%s"><span class="area-n">%02d</span><h3>%s</h3><p class="lv">%d levels</p><p>%s</p></li>' % (slug(n), i+1, E(n), l, E(s)) for i,(n,l,s) in enumerate(AREAS))
     hol = "".join('<li>%s: %d level%s</li>' % (E(h), n, "" if n == 1 else "s") for h, n in HOLIDAYS)
     hol_cats = "".join('<li><a href="%s">%s<b>%s</b><span>%s · %s</span></a></li>' % (cat_path(n), cat_img(n, "mini"), E(n), E(s), E(p)) for n, p, s in CATS if s)
@@ -755,10 +792,10 @@ def cat_page(name, power, season):
     related = [c for c in CATS if c[0] != name and bool(c[2]) == bool(season)][:6]
     rel = "".join(cat_card(*c) for c in related)
     extra = ""
-    if name == "Astro Cat" and has("clappy-cat-04-moon-astro-cat.jpg"):
-        extra = '<figure class="cat-shot">%s<figcaption>Astro Cat on the Moon, with Earth and a UFO overhead.</figcaption></figure>' % shot("clappy-cat-04-moon-astro-cat.jpg", "phone")
-    if name == "Santa Claws" and has("clappy-cat-07-christmas-santa-claws.jpg"):
-        extra = '<figure class="cat-shot">%s<figcaption>Santa Claws in the snow, with a gift bag floating by.</figcaption></figure>' % shot("clappy-cat-07-christmas-santa-claws.jpg", "phone")
+    stem = CAT_SHOT.get(name)
+    if stem and display_file(stem):
+        cap = shot_alt(stem)
+        extra = '<figure class="cat-shot">%s<figcaption>%s.</figcaption></figure>' % (shot(stem, "phone", sizes="(min-width: 900px) 280px, 72vw"), E(cap))
     graph = {"@context": "https://schema.org", "@graph": [
         crumbs_ld(trail),
         {"@type": "WebPage", "name": title, "url": SITE + path, "description": desc,
@@ -792,10 +829,30 @@ def cat_page(name, power, season):
            unlock=E(cat_unlock_copy(name, season)), facts=ft, cta=btn(), n=N_CATS, art=art, extra=extra,
            group="holiday cats" if season else "standard cats", rel=rel) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
 
+def press_gameplay_grid():
+    items = []
+    for g in GAMEPLAY:
+        png = g["stem"] + ".png"
+        if not has(png): continue
+        pic = shot(g["stem"], sizes="(min-width: 700px) 160px, 42vw")
+        items.append('<li><a href="/assets/%s" download="%s"><span class="shot-pic">%s</span><span class="shot-cap"><b>%s</b><small>%s</small></span></a></li>'
+                     % (png, os.path.basename(png), pic, E(g["world"]), E(g["cat"])))
+    return '<ul class="shot-grid">%s</ul>' % "".join(items)
+
 def press():
-    present = [f for f in SHOTS if has(f)]
-    shots_list = "".join('<li><a href="/assets/%s">%s</a>: %s</li>' % (f, f, E(SHOTS[f])) for f in present)
-    if has("og-image.jpg"): shots_list += '<li><a href="/assets/og-image.jpg">og-image.jpg</a>: 1200 x 630 share image</li>'
+    play = []
+    for g in GAMEPLAY:
+        png = g["stem"] + ".png"
+        if has(png):
+            play.append('<li><a href="/assets/%s">%s</a>: %s. 1320 × 2868 PNG.</li>' % (png, os.path.basename(png), E(g["alt"])))
+    ui = []
+    for f in SHOTS:
+        if has(f):
+            ui.append('<li><a href="/assets/%s">%s</a>: %s</li>' % (f, f, E(SHOTS[f])))
+    if has("og-image.jpg"):
+        ui.append('<li><a href="/assets/og-image.jpg">og-image.jpg</a>: 1200 × 630 share image</li>')
+    shots_list = press_gameplay_grid() + '<ul class="shot-files">' + "".join(play) + "</ul>"
+    ui_list = "".join(ui)
     pal = [("Night","#101220"),("Gold","#ffd84a"),("Orange","#ff9f1c"),("Cream","#fff3b0"),("Heart pink","#ff5a79"),("Garden sky","#6fc3f4"),("Tabby orange","#e59a4b")]
     sw = "".join('<li><span class="sw" style="background-color:%s"></span>%s <code>%s</code></li>' % (c,n,c) for n,c in pal)
     facts = [("Name","Clappy Cat"),("Genre","Casual arcade, one-tap timing"),("Platform","iPhone"),
@@ -836,12 +893,15 @@ def press():
     <h2>Colors</h2>
     <ul class="swatches">%(sw)s</ul>
     <h2>Screenshots</h2>
-    <p>Portrait gameplay screenshots from the current build.</p>
-    <ul>%(sl)s</ul>
+    <p>Eight gameplay screenshots from the current build. Each picture links to the full-size 1320 × 2868 PNG. The pages use a WebP of the same frame.</p>
+    %(sl)s
+    <h2>Menus, comics and the bug card</h2>
+    <p>JPG downloads. The site shows the WebP copy.</p>
+    <ul>%(ui)s</ul>
     <p class="meta">App icon, logo and gameplay video will be added here when ready.</p>
   </article>
 </div></main>
-''' % dict(ct="".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list) + footer() + '</body>\n</html>\n'
+''' % dict(ct="".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list, ui=ui_list) + footer() + '</body>\n</html>\n'
 
 def advertise():
     title = "Advertise with Clappy Cat"

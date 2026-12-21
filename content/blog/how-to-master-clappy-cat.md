@@ -5,8 +5,8 @@ date: 2026-12-19
 description: Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.
 author: Minimal Style Publishing
 image: clappy-cat-01-garden.webp
-image_alt: The cat clapping a bug above the garden as a fly comes in
-image_focus: 50% 42%
+image_alt: Tabby mid-jump in the garden as a fly comes in
+image_focus: 24% 40%
 tags: guide, tips, cats, bugs
 faq:
   - q: How do you play Clappy Cat?
