@@ -4,7 +4,13 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda f: os.path.join(ROOT, "assets", f)
-FONT = "/usr/share/fonts/truetype/sand-box/google/Bricolage Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf"
+FONT_CANDIDATES = [
+    os.environ.get("OG_FONT", ""),
+    "/usr/share/fonts/truetype/sand-box/google/Bricolage Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf",
+]
+FONT = next((p for p in FONT_CANDIDATES if p and os.path.exists(p)), "")
+if not FONT:
+    raise SystemExit("Bricolage Grotesque was not found. Set OG_FONT to the variable font.")
 def font(size, wght=800):
     f = ImageFont.truetype(FONT, size)
     f.set_variation_by_name(b"ExtraBold" if wght >= 800 else b"SemiBold")
@@ -16,7 +22,7 @@ for y in range(H):
     for x in range(W):
         t = max(0.0, 1 - (((x - 900) / 700) ** 2 + ((y - 320) / 520) ** 2))
         px[x, y] = (int(12 + 18 * t), int(14 + 30 * t), int(26 + 58 * t))
-shots = ["clappy-cat-14-walking-garden.jpg", "clappy-cat-01-garden.jpg", "clappy-cat-16-walking-balloon-festival.jpg"]
+shots = ["clappy-cat-02-ship-deck.png", "clappy-cat-01-garden.png", "clappy-cat-05-moon.png"]
 x = 610; sh = 560
 for i, f in enumerate(shots):
     if not os.path.exists(A(f)): continue
