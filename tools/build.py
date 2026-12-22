@@ -16,10 +16,16 @@ import html, importlib.util, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://clappycat.com"
 STUDIO = "Minimal Style Publishing"
+STUDIO_URL = "https://minimalstylepublishing.com"
+WEB_ARCADE_NAME = "MSP Web Arcade"
+WEB_ARCADE_URL = "https://webgames.minimalstylepublishing.com"
+TALLY_NAME = "Tally for Cal'ies"
+TALLY_URL = "https://tallyforcalies.com"
+TALLY_APP_STORE_URL = "https://apps.apple.com/app/id6788913612"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
 PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
-CSS_VERSION = "12"  # cozy cat picks page and the blog callout
+CSS_VERSION = "13"  # studio cross-links in the footer
 # Sponsor bookings. Shown on /advertise and used as the mailto for that page.
 SPONSOR_EMAIL = "support@minimalstylepublishing.com"
 # Optional GA4 measurement ID. Leave empty to ship with no analytics tag.
@@ -429,8 +435,32 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
 %(x)s</head>
 ''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra, ogt=E(og_type))
 
-def game_schema_node():
+def publisher_node(logo=False):
+    """Minimal Style Publishing, the studio that publishes Clappy Cat."""
+    node = {
+        "@type": "Organization",
+        "@id": STUDIO_URL + "/#organization",
+        "name": STUDIO,
+        "url": STUDIO_URL,
+    }
+    if logo:
+        node["logo"] = {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"}
+    return node
+
+
+def website_node():
     return {
+        "@type": "WebSite",
+        "@id": SITE + "/#website",
+        "name": "Clappy Cat",
+        "url": SITE + "/",
+        "publisher": {"@id": STUDIO_URL + "/#organization"},
+        "relatedLink": [STUDIO_URL, WEB_ARCADE_URL, TALLY_URL],
+    }
+
+
+def game_schema_node():
+    node = {
         "@type": ["VideoGame", "MobileApplication"],
         "@id": SITE + "/#game",
         "name": "Clappy Cat",
@@ -443,22 +473,29 @@ def game_schema_node():
         "genre": ["Casual", "Arcade"],
         "playMode": "SinglePlayer",
         "applicationSuite": "Clappy Cat",
-        "downloadUrl": APP_STORE_URL,
-        "installUrl": APP_STORE_URL,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
-        "publisher": {"@type": "Organization", "name": STUDIO, "url": "https://minimalstylepublishing.com"},
-        "author": {"@type": "Organization", "name": STUDIO},
+        "publisher": publisher_node(),
+        "author": {"@id": STUDIO_URL + "/#organization"},
     }
+    if APP_STORE_URL:
+        node["downloadUrl"] = APP_STORE_URL
+        node["installUrl"] = APP_STORE_URL
+        node["sameAs"] = [APP_STORE_URL]
+    return node
 
 
 def hub_schema(path, page_type="WebPage", name=None, desc=None):
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Clappy Cat", "item": SITE + "/"}]
     if path != "/":
         crumbs.append({"@type": "ListItem", "position": 2, "name": name or path.strip("/").title(), "item": SITE + path})
+    page = {"@type": page_type, "name": name or TITLE, "url": SITE + path, "description": desc or DESC, "isPartOf": {"@id": SITE + "/#website"}}
+    if path == "/":
+        page["relatedLink"] = [STUDIO_URL, WEB_ARCADE_URL, TALLY_URL, TALLY_APP_STORE_URL]
     graph = [
+        publisher_node(),
         game_schema_node(),
-        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
-        {"@type": page_type, "name": name or TITLE, "url": SITE + path, "description": desc or DESC, "isPartOf": {"@id": SITE + "/#website"}},
+        website_node(),
+        page,
         {"@type": "BreadcrumbList", "itemListElement": crumbs},
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=True)
@@ -475,16 +512,34 @@ def header():
   </div></header>
 ''' % (logo, links, btn(NAV_LABEL, CTA_HREF, "btn btn-sm"), links)
 
+def studio_links_html():
+    """Quiet outbound links to the rest of the Minimal Style Publishing sites."""
+    items = (
+        (STUDIO, STUDIO_URL),
+        (WEB_ARCADE_NAME, WEB_ARCADE_URL),
+        (TALLY_NAME, TALLY_URL),
+    )
+    return "".join(
+        '<a href="%s" target="_blank" rel="noopener noreferrer">%s<span class="sr"> (opens in a new tab)</span></a>'
+        % (E(href), E(label))
+        for label, href in items
+    )
+
+
 def footer():
     badge = (ADSLY_BADGE_HTML or "").strip()
     # Trusted config snippet (the Adsly embed). Empty stays out of the page.
     badge_html = ('    <div class="adsly-badge">%s</div>\n' % badge) if badge else ""
     return promo_slot() + '''<footer class="foot"><div class="wrap">
     <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="/cozy-cat-picks/">Cozy cat picks</a><a href="/press/">Press kit</a><a href="/advertise/">Advertise</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
-    <p>Clappy Cat for iPhone. &copy; %d %s</p>
+    <nav class="foot-studio" aria-label="More from Minimal Style Publishing">
+      <p class="foot-studio-label">More from the studio</p>
+      <p class="foot-links">%s</p>
+    </nav>
+    <p>Clappy Cat for iPhone. &copy; %d <a href="%s">%s</a></p>
 %s  </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
-''' % (YEAR, E(STUDIO), badge_html, CSS_VERSION)
+''' % (studio_links_html(), YEAR, E(STUDIO_URL), E(STUDIO), badge_html, CSS_VERSION)
 
 def hero_media():
     frames = [f for f in HERO_REEL if display_file(f)]
@@ -695,8 +750,9 @@ def worlds():
     title = "%d areas, %d levels and %d bugs: Clappy Cat" % (N_AREAS, N_LEVELS, N_BUGS)
     desc = "Guide to all %d areas and %d levels of Clappy Cat, %d holiday levels, and %d kinds of bug, with the habits shown in the bug files." % (N_AREAS, N_LEVELS, N_HOLIDAY, N_BUGS)
     graph = {"@context": "https://schema.org", "@graph": [
+        publisher_node(),
         game_schema_node(),
-        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
+        website_node(),
         crumbs_ld(trail),
         {"@type": "CollectionPage", "name": "Clappy Cat worlds, levels and bugs", "url": SITE + "/worlds/",
          "description": desc, "isPartOf": {"@id": SITE + "/#website"}},
@@ -771,8 +827,9 @@ def cats():
     title = "Cat-Dex: all %d cats in Clappy Cat" % N_CATS
     desc = "Meet all %d collectible cats in Clappy Cat, each with its own power: %d standard cats and %d holiday cats." % (N_CATS, N_CATS_STD, N_CATS_HOL)
     graph = {"@context": "https://schema.org", "@graph": [
+        publisher_node(),
         game_schema_node(),
-        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
+        website_node(),
         crumbs_ld(trail),
         {"@type": "CollectionPage", "name": "Clappy Cat Cat-Dex", "url": SITE + "/cats/",
          "description": desc, "isPartOf": {"@id": SITE + "/#website"}},
@@ -836,10 +893,13 @@ def cat_page(name, power, season):
         cap = shot_alt(stem)
         extra = '<figure class="cat-shot">%s<figcaption>%s.</figcaption></figure>' % (shot(stem, "phone", sizes="(min-width: 900px) 280px, 72vw"), E(cap))
     graph = {"@context": "https://schema.org", "@graph": [
+        publisher_node(),
+        website_node(),
         crumbs_ld(trail),
         {"@type": "WebPage", "name": title, "url": SITE + path, "description": desc,
          "isPartOf": {"@type": "CollectionPage", "name": "Clappy Cat Cat-Dex", "url": SITE + "/cats/"},
-         "about": {"@type": "Thing", "name": name, "description": power}},
+         "about": {"@type": "Thing", "name": name, "description": power},
+         "publisher": {"@id": STUDIO_URL + "/#organization"}},
     ]}
     facts = [("Name", name), ("Power", power), ("Group", kind)]
     if season: facts.append(("Holiday", season))
@@ -903,7 +963,13 @@ def press():
       ("Music","More than %s original tunes, with a jukebox" % N_TUNES),
       ("Difficulty","Five settings, from Easy to IMPOSSIBLE"),
       ("Publisher",STUDIO),("Status","Available now on the App Store" if LIVE else "In development. Coming soon to the App Store"),("Contact",SIGNUP_EMAIL)]
-    ft = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, E(v)) for k,v in facts)
+    ft = "".join(
+        '<tr><th scope="row">%s</th><td>%s</td></tr>' % (
+            E(k),
+            ('<a href="%s">%s</a>' % (E(STUDIO_URL), E(v))) if k == "Publisher" else E(v),
+        )
+        for k, v in facts
+    )
     pdesc = "Facts, descriptions and screenshots for writers and creators covering Clappy Cat, a free one-tap cat arcade game for iPhone."
     return head("Press and creator kit: Clappy Cat", pdesc, "/press/", '  <script type="application/ld+json">%s</script>\n' % hub_schema("/press/", "WebPage", "Press and creator kit: Clappy Cat", pdesc)) + '<body>\n' + header() + '''<main class="doc"><div class="wrap narrow">
   <article class="content">

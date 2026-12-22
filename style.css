@@ -269,6 +269,9 @@ code{color:var(--cream)}
 .foot p{margin:6px 0;color:var(--soft);font-size:.95rem}
 .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
 .foot-links a{font-weight:800}
+.foot-studio{margin:16px 0 10px;padding-top:14px;border-top:1px solid #1d2140}
+.foot-studio-label{margin:0 0 8px;color:var(--cream);font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.foot > .wrap > p a{font-weight:800}
 
 /* ---------- motion (CSS only; nothing is hidden if it doesn't run) ---------- */
 @media (prefers-reduced-motion:no-preference){

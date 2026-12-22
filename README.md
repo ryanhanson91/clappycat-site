@@ -10,6 +10,7 @@ Static site on GitHub Pages (branch main, root, custom domain via CNAME, .nojeky
 - /press/ : press and creator kit (generated)
 - /advertise/ : sponsorship options (generated)
 - /cozy-cat-picks/ : six cozy cat finds, affiliate links labeled (generated from content/cat_picks.py). Linked from the footer and from a blog post with `picks: true`, never from the top navigation.
+- Footer studio links: Minimal Style Publishing (`https://minimalstylepublishing.com`), MSP Web Arcade (`https://webgames.minimalstylepublishing.com`), and Tally for Cal'ies (`https://tallyforcalies.com`). The same URLs are listed in llms.txt and in the JSON-LD publisher / relatedLink fields.
 - /blog/ : article index (generated from content/blog)
 - /blog/<slug>/ : one page per Markdown post
 - /blog/rss.xml, /sitemap.xml, /robots.txt, /llms.txt : generated with the blog
@@ -56,4 +57,4 @@ Optional slots that switch on automatically when the file is added:
 Live at the root and not generated: google.com, pub-6975433244908534, DIRECT, f08c47fec0942fa0. Do not change it.
 
 ## Content rules
-Facts come from website brief v1.01 (game build of 15 December 2026); counts live in the lists at the top of tools/build.py. Game, press, and blog copy stays on Clappy Cat. content/sponsors.py is the one place other Minimal Style games and partner cards are named. No in-app purchase prices. No invented reviews, ratings or stats. The privacy policy matches the App Store privacy answers.
+Facts come from website brief v1.01 (game build of 15 December 2026); counts live in the lists at the top of tools/build.py. Game, press, and blog copy stays on Clappy Cat. content/sponsors.py is the one place other Minimal Style games and partner cards are named. The footer studio row is the site-wide cross-link to Minimal Style Publishing, MSP Web Arcade, and Tally for Cal'ies. No in-app purchase prices. No invented reviews, ratings or stats. The privacy policy matches the App Store privacy answers.

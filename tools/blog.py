@@ -308,13 +308,8 @@ def post_schema(post):
             "description": post["description"],
             "datePublished": iso_date(post["date"]),
             "dateModified": iso_date(post["date"]),
-            "author": {"@type": "Organization", "name": post["author"], "url": "https://minimalstylepublishing.com"},
-            "publisher": {
-                "@type": "Organization",
-                "name": STUDIO,
-                "url": SITE + "/",
-                "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"},
-            },
+            "author": {"@type": "Organization", "name": post["author"], "url": site.STUDIO_URL, "@id": site.STUDIO_URL + "/#organization"},
+            "publisher": site.publisher_node(logo=True),
             "image": image_abs(post["image"]),
             "mainEntityOfPage": post["url"],
             "url": post["url"],
@@ -345,14 +340,17 @@ def post_schema(post):
 
 def blog_index_schema(posts):
     graph = [
+        site.publisher_node(),
         site.game_schema_node(),
+        site.website_node(),
         {
             "@type": "Blog",
             "@id": SITE + "/blog/#blog",
             "name": "Clappy Cat Blog",
             "url": SITE + "/blog/",
             "description": "Guides, offline play notes and studio posts about Clappy Cat, the one-tap iPhone arcade game.",
-            "publisher": {"@type": "Organization", "name": STUDIO},
+            "publisher": {"@id": site.STUDIO_URL + "/#organization"},
+            "isPartOf": {"@id": SITE + "/#website"},
             "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": iso_date(p["date"])} for p in posts],
         },
         {
@@ -605,14 +603,14 @@ Clappy Cat is available on the App Store: %s
 Press kit: https://clappycat.com/press/
 Support: https://clappycat.com/support/
 Privacy: https://clappycat.com/privacy/
-Studio: https://minimalstylepublishing.com
+Studio: %s
 Contact: support@clappycat.com
 
 ## Facts (current build)
 
 - Name: Clappy Cat
 - Tagline: No nap. No mercy. Also: Easy to learn. Rude to master.
-- Publisher: Minimal Style Publishing
+- Publisher: Minimal Style Publishing (%s)
 - Platform: iPhone (designed for iPhone; iOS 16.4 or later)
 - Price: Free to play, with optional one-time purchases. No subscriptions. Nothing random is sold.
 - Genre: Casual arcade, one-tap timing
@@ -663,12 +661,23 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 
 %s
 
+## Minimal Style Publishing
+
+Clappy Cat is published by Minimal Style Publishing. Related sites from the same studio:
+
+- [Minimal Style Publishing](%s): publisher site for the studio's iPhone games and apps
+- [MSP Web Arcade](%s): browser games from Minimal Style Publishing
+- [Tally for Cal'ies](%s): calorie counter from the same studio
+- [Tally for Cal'ies on the App Store](%s)
+
 ## Optional
 
 - [App Store](%s)
 - [llms.txt](https://clappycat.com/llms.txt)
 """ % (
         site.APP_STORE_URL,
+        site.STUDIO_URL,
+        site.STUDIO_URL,
         site.N_LEVELS,
         site.N_AREAS,
         site.N_HOLIDAY,
@@ -684,6 +693,10 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
         site.N_AREAS,
         site.N_CATS,
         post_lines,
+        site.STUDIO_URL,
+        site.WEB_ARCADE_URL,
+        site.TALLY_URL,
+        site.TALLY_APP_STORE_URL,
         site.APP_STORE_URL,
     )
 

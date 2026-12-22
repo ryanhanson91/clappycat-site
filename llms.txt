@@ -13,7 +13,7 @@ Contact: support@clappycat.com
 
 - Name: Clappy Cat
 - Tagline: No nap. No mercy. Also: Easy to learn. Rude to master.
-- Publisher: Minimal Style Publishing
+- Publisher: Minimal Style Publishing (https://minimalstylepublishing.com)
 - Platform: iPhone (designed for iPhone; iOS 16.4 or later)
 - Price: Free to play, with optional one-time purchases. No subscriptions. Nothing random is sold.
 - Genre: Casual arcade, one-tap timing
@@ -66,6 +66,15 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 - [Why We Built a One-Tap Offline Arcade Game Without Forced Pop-Up Ads](https://clappycat.com/blog/why-we-built-a-one-tap-offline-arcade-game/): Why Minimal Style Publishing made Clappy Cat a one-tap offline arcade game, with optional video ads and no forced pop-ups that stop a run.
 - [How to Master Clappy Cat: One-Tap Timing Tips, Bug Patterns, and Unlocking All 26 Cats](https://clappycat.com/blog/how-to-master-clappy-cat/): Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.
 - [Best Offline Cat Games for iPhone in 2026 (No Wi-Fi, No Forced Ads)](https://clappycat.com/blog/best-offline-cat-games-iphone-2026/): What to look for in an offline cat game on iPhone, and how Clappy Cat fits: one-tap play, 154 levels, 26 cats, and no Wi-Fi required.
+
+## Minimal Style Publishing
+
+Clappy Cat is published by Minimal Style Publishing. Related sites from the same studio:
+
+- [Minimal Style Publishing](https://minimalstylepublishing.com): publisher site for the studio's iPhone games and apps
+- [MSP Web Arcade](https://webgames.minimalstylepublishing.com): browser games from Minimal Style Publishing
+- [Tally for Cal'ies](https://tallyforcalies.com): calorie counter from the same studio
+- [Tally for Cal'ies on the App Store](https://apps.apple.com/app/id6788913612)
 
 ## Optional
 
