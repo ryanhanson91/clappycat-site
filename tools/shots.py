@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build page WebPs from the full-size gameplay PNGs in assets/.
 
-Each assets/clappy-cat-*.png (1320 x 2868) is the press download.
+Each assets/clappy-cat-*.png (1290 x 2796) is the press download.
 This writes:
   <stem>.webp       full-size WebP the pages display
   <stem>-660.webp   narrower WebP for srcset on small screens
@@ -14,8 +14,8 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
-FULL = (1320, 2868)
-NARROW = 660  # 660 * 2868 / 1320 = 1434 exactly
+FULL = (1290, 2796)
+NARROW = 660  # 660 * 2796 / 1290 = 1430.5, rounded to 1431
 
 def main():
     paths = sorted(glob.glob(os.path.join(ASSETS, "clappy-cat-*.png")))
@@ -28,7 +28,7 @@ def main():
             continue
         stem = path[:-4]
         im.save(stem + ".webp", "WEBP", quality=86, method=6)
-        narrow = im.resize((NARROW, NARROW * FULL[1] // FULL[0]), Image.Resampling.LANCZOS)
+        narrow = im.resize((NARROW, round(NARROW * FULL[1] / FULL[0])), Image.Resampling.LANCZOS)
         narrow.save(stem + "-660.webp", "WEBP", quality=84, method=6)
         print(os.path.basename(stem), im.size, os.path.getsize(stem + ".webp"), os.path.getsize(stem + "-660.webp"))
 

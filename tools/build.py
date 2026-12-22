@@ -19,7 +19,7 @@ STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
 PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
-CSS_VERSION = "12"  # cozy cat picks page and the blog callout
+CSS_VERSION = "13"  # v1.2.0 screenshot aspect ratio
 # Sponsor bookings. Shown on /advertise and used as the mailto for that page.
 SPONSOR_EMAIL = "support@minimalstylepublishing.com"
 # Optional GA4 measurement ID. Leave empty to ship with no analytics tag.
@@ -106,47 +106,46 @@ SHOTS = {
  "clappy-cat-08-title-menu.jpg": "The title menu with Story and Classic modes",
  "clappy-cat-09-level-map.jpg": "The trail map of Home Turf, with stars earned",
  "clappy-cat-10-cats.jpg": "The cat selection screen with twelve cats and their powers",
- "clappy-cat-11-bug-card.jpg": "A new bug card introducing the Firefly",
  "clappy-cat-12-comic-two-hours-of-sleep.jpg": "Comic frame: Two hours of sleep. That is ALL I ask.",
  "clappy-cat-13-comic-no-nap-no-mercy.jpg": "Chapter one title card: Home Turf, No nap. No mercy.",
 }
-# Gameplay screenshots, 1320 x 2868. stem.png is the full-size press download.
+# App Store screenshots from v1.2.0, 1290 x 2796. stem.png is the full-size press download.
 # stem.webp is the page image (same pixels, WebP). stem-660.webp is the small srcset file.
 # Regenerate the WebPs with tools/shots.py after replacing a PNG.
 GAMEPLAY = [
- {"stem": "clappy-cat-01-garden", "world": "Garden", "cat": "Tabby",
-  "alt": "Tabby mid-jump in the garden as a fly comes in"},
- {"stem": "clappy-cat-02-ship-deck", "world": "Pirate Ship", "cat": "Captain Cat",
-  "alt": "Captain Cat jumping on the pirate ship deck as a bug comes in"},
- {"stem": "clappy-cat-03-reef", "world": "Coral Reef", "cat": "Deep Diver",
-  "alt": "Deep Diver floating above the coral reef"},
- {"stem": "clappy-cat-04-glowcap-grove", "world": "Glowcap Grove", "cat": "Tabby",
-  "alt": "Tabby popping a coin in Glowcap Grove at night"},
- {"stem": "clappy-cat-05-moon", "world": "The Moon", "cat": "Astro Cat",
-  "alt": "Astro Cat in low gravity on the Moon, with Earth overhead"},
- {"stem": "clappy-cat-06-disco", "world": "Disco Night", "cat": "Tabby",
-  "alt": "Tabby jumping on the disco dance floor as a bug comes in"},
- {"stem": "clappy-cat-07-christmas-market", "world": "Christmas Market", "cat": "Santa Claws",
-  "alt": "Santa Claws at the Christmas Market at night, with a gift bag floating by"},
- {"stem": "clappy-cat-08-duel", "world": "The Duel", "cat": "Samurai Cat",
-  "alt": "Samurai Cat jumping in The Duel by moonlight"},
+ {"stem": "clappy-cat-01-winter-santa", "world": "Winter", "cat": "Santa Claws",
+  "alt": "Santa Claws jumping in a snowy Christmas night, with a gift bag floating by"},
+ {"stem": "clappy-cat-02-lake-shallows", "world": "Lake Shallows", "cat": "Tabby",
+  "alt": "Tabby underwater in Lake Shallows, wearing a diving helmet as a minnow swims by"},
+ {"stem": "clappy-cat-03-night-forest-jump", "world": "Night Forest", "cat": "Tabby",
+  "alt": "Tabby jumping in a night forest as a bug flies past a black cat in a tree hollow"},
+ {"stem": "clappy-cat-04-garden", "world": "Garden", "cat": "Tabby",
+  "alt": "Tabby standing in the sunny garden as a fly comes in"},
+ {"stem": "clappy-cat-05-night-forest-owl", "world": "Night Forest", "cat": "Tabby",
+  "alt": "Tabby in a night forest, with an owl watching from a tree hollow"},
+ {"stem": "clappy-cat-06-level74-intro", "world": "Lake Shallows", "cat": "Minnow",
+  "alt": "Level 74 intro card for Lake Shallows, introducing the Minnow"},
+ {"stem": "clappy-cat-07-level1-intro", "world": "Garden", "cat": "Fly",
+  "alt": "Level 1 intro card for the Garden, introducing the Fly"},
+ {"stem": "clappy-cat-08-out-of-lives", "world": "Out of lives", "cat": "Try again",
+  "alt": "The out of lives screen after a garden run, with a score of 27"},
+ {"stem": "clappy-cat-09-how-to-play", "world": "How to play", "cat": "One tap",
+  "alt": "The How to play card: tap to jump, time the clap, and keep the hearts"},
 ]
 GAMEPLAY_BY = {g["stem"]: g for g in GAMEPLAY}
-# Cat profile pages that have a matching gameplay shot. Deep Diver is the brass-helmet cat.
+# Cat profile pages that have a matching gameplay shot.
 CAT_SHOT = {
- "Tabby": "clappy-cat-01-garden",
- "Captain Cat": "clappy-cat-02-ship-deck",
- "Deep Diver": "clappy-cat-03-reef",
- "Astro Cat": "clappy-cat-05-moon",
- "Santa Claws": "clappy-cat-07-christmas-market",
+ "Tabby": "clappy-cat-04-garden",
+ "Santa Claws": "clappy-cat-01-winter-santa",
 }
 # Optional media slots: they appear automatically once the file is in assets/.
 HERO_VIDEO = "hero.mp4"          # 10-20 s portrait gameplay loop, muted, under 3 MB
 GAMEPLAY_VIDEO = "gameplay.mp4"  # short clip for the How it works section
-HERO_REEL = ["clappy-cat-01-garden", "clappy-cat-02-ship-deck", "clappy-cat-03-reef", "clappy-cat-06-disco"]
-SKILL_SHOT = "clappy-cat-05-moon"
-HOLIDAY_SHOT = "clappy-cat-07-christmas-market"
-OG_ALT = "Clappy Cat: No nap. No mercy. Tabby in the garden, Captain Cat on the pirate ship, and Astro Cat on the Moon."
+HERO_REEL = ["clappy-cat-04-garden", "clappy-cat-02-lake-shallows", "clappy-cat-03-night-forest-jump", "clappy-cat-01-winter-santa"]
+SKILL_SHOT = "clappy-cat-03-night-forest-jump"
+HOLIDAY_SHOT = "clappy-cat-01-winter-santa"
+BUG_SHOT = "clappy-cat-07-level1-intro"
+OG_ALT = "Clappy Cat: No nap. No mercy. Tabby in the garden, Tabby underwater in Lake Shallows, and Santa Claws in the snow."
 HIGHLIGHT_CATS = ["Tabby","Tuxedo","Calico","Persian","Dog Cat","Astro Cat","Lucky Cat","Santa Claws"]  # shown on the home page; powers come from CATS
 
 E = lambda s: html.escape(s, quote=True)
@@ -287,7 +286,7 @@ def size(path):
         from PIL import Image
         with Image.open(path) as im: return im.size
     except Exception:
-        return (1320, 2868)
+        return (1290, 2796)
 
 def stem_of(f):
     for ext in (".webp", ".png", ".jpg"):
@@ -576,7 +575,7 @@ def home():
     <p class="big">{N_BUGS} kinds of bug, and the new one on each level has a habit to learn.</p>
     <p>Bees hover. Fireflies go dark between blinks. The grasshopper waits, then leaps. Learn the habit and the clap gets easier.</p>
   </div>
-  <div class="bug-side">{shot("clappy-cat-11-bug-card.jpg", "phone")}</div>
+  <div class="bug-side">{shot(BUG_SHOT, "phone")}</div>
 </div>
 <div class="wrap">
   <h3 class="mini">From the bug files</h3>
@@ -883,7 +882,7 @@ def press():
     for g in GAMEPLAY:
         png = g["stem"] + ".png"
         if has(png):
-            play.append('<li><a href="/assets/%s">%s</a>: %s. 1320 × 2868 PNG.</li>' % (png, os.path.basename(png), E(g["alt"])))
+            play.append('<li><a href="/assets/%s">%s</a>: %s. 1290 × 2796 PNG.</li>' % (png, os.path.basename(png), E(g["alt"])))
     ui = []
     for f in SHOTS:
         if has(f):
@@ -932,9 +931,9 @@ def press():
     <h2>Colors</h2>
     <ul class="swatches">%(sw)s</ul>
     <h2>Screenshots</h2>
-    <p>Eight gameplay screenshots from the current build. Each picture links to the full-size 1320 × 2868 PNG. The pages use a WebP of the same frame.</p>
+    <p>Nine screenshots from the current App Store build. Each picture links to the full-size 1290 × 2796 PNG. The pages use a WebP of the same frame.</p>
     %(sl)s
-    <h2>Menus, comics and the bug card</h2>
+    <h2>Menus and comics</h2>
     <p>JPG downloads. The site shows the WebP copy.</p>
     <ul>%(ui)s</ul>
     <p class="meta">App icon, logo and gameplay video will be added here when ready.</p>

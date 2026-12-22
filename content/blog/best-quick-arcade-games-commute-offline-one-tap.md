@@ -4,9 +4,9 @@ slug: best-quick-arcade-games-commute-offline-one-tap
 date: 2026-12-22
 description: What makes a commute arcade game worth opening on a train or bus, and why Clappy Cat fits: one tap, offline play, and a short run that still asks for real timing.
 author: Minimal Style Publishing
-image: clappy-cat-06-disco.webp
-image_alt: Tabby jumping on the disco dance floor as a bug comes in
-image_focus: 32% 48%
+image: clappy-cat-03-night-forest-jump.webp
+image_alt: Tabby jumping in a night forest as a bug flies past a black cat in a tree hollow
+image_focus: 30% 38%
 tags: commute, offline, arcade, one-tap
 faq:
   - q: What is the best kind of arcade game for a commute?
