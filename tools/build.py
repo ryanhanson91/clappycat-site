@@ -39,6 +39,7 @@ ADSLY_BADGE_HTML = ""
 # ---------------------------------------------------------------------------
 APP_STORE_URL = "https://apps.apple.com/us/app/clappy-cat/id6788900569"
 APP_STORE_ID = "6788900569"
+YOUTUBE_URL = "https://www.youtube.com/@ClappyCat"
 # Launch-signup destination (used only while not live). It is a mailto: handled by the
 # visitor's own email app: no third-party form service, no backend. The address is
 # never shown as text on the page. Replace with a form endpoint later if wanted.
@@ -451,6 +452,28 @@ def game_schema_node():
     }
 
 
+def add_same_as(obj, url):
+    """Attach an official profile URL to Organization / VideoGame / WebSite nodes."""
+    if not isinstance(obj, dict):
+        return
+    types = obj.get("@type")
+    names = types if isinstance(types, list) else ([types] if types else [])
+    if any(n in ("Organization", "VideoGame", "WebSite", "MobileApplication") for n in names):
+        same = obj.get("sameAs")
+        if same is None:
+            obj["sameAs"] = [url]
+        elif isinstance(same, list):
+            if url not in same:
+                same.append(url)
+        elif same != url:
+            obj["sameAs"] = [same, url]
+    for value in obj.values():
+        if isinstance(value, dict):
+            add_same_as(value, url)
+        elif isinstance(value, list):
+            for item in value:
+                add_same_as(item, url)
+
 def hub_schema(path, page_type="WebPage", name=None, desc=None):
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Clappy Cat", "item": SITE + "/"}]
     if path != "/":
@@ -461,7 +484,10 @@ def hub_schema(path, page_type="WebPage", name=None, desc=None):
         {"@type": page_type, "name": name or TITLE, "url": SITE + path, "description": desc or DESC, "isPartOf": {"@id": SITE + "/#website"}},
         {"@type": "BreadcrumbList", "itemListElement": crumbs},
     ]
-    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=True)
+    data = {"@context": "https://schema.org", "@graph": graph}
+    if path == "/":
+        add_same_as(data, YOUTUBE_URL)
+    return json.dumps(data, ensure_ascii=True)
 
 NAV = [("The Game","/#game"),("Worlds","/worlds/"),("Cats","/cats/"),("Blog","/blog/"),("FAQ","/#faq")]
 def header():
@@ -480,11 +506,11 @@ def footer():
     # Trusted config snippet (the Adsly embed). Empty stays out of the page.
     badge_html = ('    <div class="adsly-badge">%s</div>\n' % badge) if badge else ""
     return promo_slot() + '''<footer class="foot"><div class="wrap">
-    <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="/cozy-cat-picks/">Cozy cat picks</a><a href="/press/">Press kit</a><a href="/advertise/">Advertise</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
+    <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="%s" target="_blank" rel="noopener noreferrer">YouTube</a><a href="/cozy-cat-picks/">Cozy cat picks</a><a href="/press/">Press kit</a><a href="/advertise/">Advertise</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
     <p>Clappy Cat for iPhone. &copy; %d %s</p>
 %s  </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
-''' % (YEAR, E(STUDIO), badge_html, CSS_VERSION)
+''' % (E(YOUTUBE_URL), YEAR, E(STUDIO), badge_html, CSS_VERSION)
 
 def hero_media():
     frames = [f for f in HERO_REEL if display_file(f)]
@@ -647,7 +673,15 @@ def home():
   <p class="more"><a class="btn btn-dark" href="/press/">Press and creator kit</a></p>
 </div></section>
 ''')
-    # 11 FAQ
+    # 11 YOUTUBE
+    out.append('''<section class="sec night" id="youtube"><div class="wrap">
+  <h2>Watch Clappy Cat on YouTube.</h2>
+  <p class="big">Short gameplay clips from the official channel.</p>
+  <p>Watch the Clappy Cat clips on YouTube: the jump, the clap, and the bugs that got past. The channel is <a href="%s" target="_blank" rel="noopener noreferrer">@ClappyCat</a>.</p>
+  <p class="more"><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</div></section>
+''' % (E(YOUTUBE_URL), E(YOUTUBE_URL)))
+    # 12 FAQ
     faq = [("Is Clappy Cat free?","Yes. It is free to play, with optional one-time purchases."),
            ("Are there ads?","A small banner can show on menus and during runs, never during a comic. Video ads play only when you tap for a boost. One purchase removes them all."),
            ("Does Clappy Cat work offline?","Yes. You can play anywhere without a connection."),
