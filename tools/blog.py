@@ -615,6 +615,7 @@ Contact: support@clappycat.com
 - Publisher: Minimal Style Publishing
 - Platform: iPhone (designed for iPhone; iOS 16.4 or later)
 - Price: Free to play, with optional one-time purchases. No subscriptions. Nothing random is sold.
+- Starting coins: every new player starts with 5,000 bonus coins automatically on install. No code is needed.
 - Genre: Casual arcade, one-tap timing
 - Story mode: %d levels across %d areas
 - Holiday levels: %d across %d holidays, in season only

@@ -19,7 +19,8 @@ STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
 PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
-CSS_VERSION = "12"  # cozy cat picks page and the blog callout
+CSS_VERSION = "13"  # homepage 5,000 bonus coins callout
+STARTING_COINS = "5,000"  # every new player starts with this many bonus coins
 # Sponsor bookings. Shown on /advertise and used as the mailto for that page.
 SPONSOR_EMAIL = "support@minimalstylepublishing.com"
 # Optional GA4 measurement ID. Leave empty to ship with no analytics tag.
@@ -378,7 +379,7 @@ def cat_unlock_copy(name, season):
             % (name, N_CATS_STD))
 
 TITLE = "Clappy Cat: the one-tap bug-clapping game for iPhone"
-DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with %d levels, %d cats and an endless Classic mode." % (N_LEVELS, N_CATS)
+DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with %d levels, %d cats and an endless Classic mode. Every new player starts with %s bonus coins." % (N_LEVELS, N_CATS, STARTING_COINS)
 
 def head(title, desc, path, extra="", og_type="website", image=None, image_alt=None):
     url = SITE + path
@@ -539,7 +540,22 @@ def signup():
     </script>''' % dict(e=E(SIGNUP_EMAIL), s=E(SIGNUP_SUBJECT))
 
 def home():
-    ld = hub_schema("/", "WebPage", TITLE, DESC)
+    faq = [("Is Clappy Cat free?","Yes. It is free to play, with optional one-time purchases. Every new player starts with %s bonus coins automatically on install." % STARTING_COINS),
+           ("Do new players get bonus coins?","Yes. Every new player starts with %s bonus coins automatically when they install and play. No code is needed." % STARTING_COINS),
+           ("Are there ads?","A small banner can show on menus and during runs, never during a comic. Video ads play only when you tap for a boost. One purchase removes them all."),
+           ("Does Clappy Cat work offline?","Yes. You can play anywhere without a connection."),
+           ("How do new levels open?","Clap 50 bugs in one run to earn a star, and the next level opens."),
+           ("When do holiday levels appear?","In season. Haunted runs all October, and Christmas runs from December 1 to January 1."),
+           ("What is Classic?","One endless run with no stars, only your best score.")]
+    data = json.loads(hub_schema("/", "WebPage", TITLE, DESC))
+    data["@graph"].append({
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faq
+        ],
+    })
+    ld = json.dumps(data, ensure_ascii=True)
     keywords = '  <meta name="keywords" content="Clappy Cat, one tap mobile game, casual arcade game, free cat game, bug clapping game, iPhone game, offline cat game">\n'
     out = [head(TITLE, DESC, "/", keywords + '  <script type="application/ld+json">%s</script>\n' % ld), '<body class="home">\n', header(), '<main>\n']
     # 1 HERO
@@ -548,6 +564,10 @@ def home():
     <p class="kicker">Clappy Cat for iPhone</p>
     <h1>No nap.<br>No mercy.</h1>
     <p class="hero-lead">Tap to jump. Clap the bug. A one-tap timing game with {N_LEVELS} levels, {N_CATS} cats and one cat who just wants two hours of sleep.</p>
+    <aside class="bonus-callout" aria-label="Starting bonus coins">
+      <p class="bonus-pill">Every new player starts with {STARTING_COINS} bonus coins</p>
+      <p class="bonus-copy">Download Clappy Cat free on the App Store and jump in with {STARTING_COINS} coins already waiting—no code needed.</p>
+    </aside>
     <div class="ctas">{btn()}{btn("See how it plays", "#game", "btn btn-ghost")}</div>
 {"" if LIVE else '    <p class="avail">Free to play. Coming soon to the App Store.</p>\n'}  </div>
   {hero_media()}
@@ -682,12 +702,6 @@ def home():
 </div></section>
 ''' % (E(YOUTUBE_URL), E(YOUTUBE_URL)))
     # 12 FAQ
-    faq = [("Is Clappy Cat free?","Yes. It is free to play, with optional one-time purchases."),
-           ("Are there ads?","A small banner can show on menus and during runs, never during a comic. Video ads play only when you tap for a boost. One purchase removes them all."),
-           ("Does Clappy Cat work offline?","Yes. You can play anywhere without a connection."),
-           ("How do new levels open?","Clap 50 bugs in one run to earn a star, and the next level opens."),
-           ("When do holiday levels appear?","In season. Haunted runs all October, and Christmas runs from December 1 to January 1."),
-           ("What is Classic?","One endless run with no stars, only your best score.")]
     out.append('''<section class="sec dark" id="faq"><div class="wrap narrow">
   <h2>Questions</h2>
   <div class="faq">%s</div>
@@ -700,11 +714,12 @@ def home():
   <div class="final-copy">
     <h2>The bugs won't clap themselves.</h2>
     %s
-    <p class="support-line">Free to play. Optional one-time purchases. No subscriptions.</p>
+    <p class="support-line">Every new player starts with %s bonus coins. Free to play. Optional one-time purchases. No subscriptions.</p>
   </div>
 </div></section>
 ''' % (img("crops/cat-clap.webp", "The cat mid-clap in a burst of light", "final-img"),
-       btn("Play Clappy Cat", APP_STORE_URL, "btn btn-dark") if LIVE else signup()))
+       btn("Play Clappy Cat", APP_STORE_URL, "btn btn-dark") if LIVE else signup(),
+       STARTING_COINS))
     out.append('</main>\n' + sticky() + footer() + '</body>\n</html>\n')
     return "".join(out)
 
