@@ -4,9 +4,9 @@ slug: how-to-master-clappy-cat
 date: 2026-12-19
 description: Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.
 author: Minimal Style Publishing
-image: clappy-cat-01-garden.webp
-image_alt: Tabby mid-jump in the garden as a fly comes in
-image_focus: 24% 40%
+image: clappy-cat-09-how-to-play.webp
+image_alt: The How to play card: tap to jump, time the clap, and keep the hearts
+image_focus: 50% 42%
 tags: guide, tips, cats, bugs
 faq:
   - q: How do you play Clappy Cat?

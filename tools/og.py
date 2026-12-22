@@ -22,7 +22,7 @@ for y in range(H):
     for x in range(W):
         t = max(0.0, 1 - (((x - 900) / 700) ** 2 + ((y - 320) / 520) ** 2))
         px[x, y] = (int(12 + 18 * t), int(14 + 30 * t), int(26 + 58 * t))
-shots = ["clappy-cat-02-ship-deck.png", "clappy-cat-01-garden.png", "clappy-cat-05-moon.png"]
+shots = ["clappy-cat-02-lake-shallows.png", "clappy-cat-04-garden.png", "clappy-cat-01-winter-santa.png"]
 x = 610; sh = 560
 for i, f in enumerate(shots):
     if not os.path.exists(A(f)): continue

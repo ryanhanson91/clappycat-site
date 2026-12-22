@@ -17,7 +17,7 @@ slug: url-slug
 date: 2026-12-20
 description: One-sentence summary for search and cards.
 author: Minimal Style Publishing
-image: clappy-cat-01-garden.webp
+image: clappy-cat-04-garden.webp
 image_alt: Short description of the screenshot
 image_focus: 50% 42%
 tags: offline, guide

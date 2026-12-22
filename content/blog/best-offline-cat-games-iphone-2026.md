@@ -4,9 +4,9 @@ slug: best-offline-cat-games-iphone-2026
 date: 2026-12-18
 description: What to look for in an offline cat game on iPhone, and how Clappy Cat fits: one-tap play, 154 levels, 26 cats, and no Wi-Fi required.
 author: Minimal Style Publishing
-image: clappy-cat-03-reef.webp
-image_alt: Deep Diver floating above the coral reef
-image_focus: 28% 55%
+image: clappy-cat-02-lake-shallows.webp
+image_alt: Tabby underwater in Lake Shallows, wearing a diving helmet as a minnow swims by
+image_focus: 32% 62%
 tags: offline, iPhone, cat games
 picks: true
 faq:
