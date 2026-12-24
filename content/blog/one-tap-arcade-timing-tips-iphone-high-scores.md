@@ -1,8 +1,9 @@
 ---
 title: "One-Tap Arcade Timing Tips for iPhone: How to Build Rhythm and Chase High Scores"
+seo_title: "One-Tap Arcade Timing Tips for High Scores · Clappy Cat"
 slug: one-tap-arcade-timing-tips-iphone-high-scores
 date: 2026-12-24
-description: Timing tips for one-tap arcade play on iPhone: read jump arcs and bug paths, use the second-tap recovery clap, stay calm as difficulty climbs, and chase high scores in Clappy Cat.
+description: One-tap arcade timing tips for iPhone: read jump arcs and bug paths, use the down-clap, stay calm as difficulty climbs, and chase high scores.
 author: Minimal Style Publishing
 image: clappy-cat-02-ship-deck.webp
 image_alt: Captain Cat jumping on the pirate ship deck as a bug comes in
@@ -86,7 +87,7 @@ A few habits keep that recovery honest:
 2. Tap once on the way down. The recovery is a clap, not a flurry.
 3. Do not start the next jump in your head until this one has finished. A rushed second hop is how a saved bug turns into a stumble.
 
-Some cats change that recovery. Bengal has 2 down claps. Scottish Fold has a bigger down clap. Pilgrim Cat, the Thanksgiving holiday cat, has 2 big down claps. The standard Tabby still gets the one down-clap the game teaches first. Learn that save before you lean on a power.
+Some cats change that recovery. [Bengal](/cats/bengal/) has 2 down claps. [Scottish Fold](/cats/scottish-fold/) has a bigger down clap. [Pilgrim Cat](/cats/pilgrim-cat/), the Thanksgiving holiday cat, has 2 big down claps. The standard [Tabby](/cats/tabby/) still gets the one down-clap the game teaches first. Learn that save before you lean on a power.
 
 ## Build a rhythm you can actually keep
 
@@ -146,9 +147,9 @@ A simple way to use both:
 - Switch to Classic when you want the same timing with no map in the way.
 - Come back to Story when Classic shows you which path still makes you late.
 
-Holiday trails use the same star rule in season. Christmas runs from December 1 to January 1 and has eight levels. Haunted runs all October. Across nine holidays there are 25 holiday levels. The tap does not change. The season does.
+Holiday trails use the same star rule in season. Christmas runs from December 1 to January 1 and has eight levels. Haunted runs all October. Across nine holidays there are 25 holiday levels. The tap does not change. The season does. The [Christmas levels and Santa Claws spotlight](/blog/clappy-cat-christmas-levels-santa-claws/) covers that December trail.
 
-The full area list is on [Worlds](/worlds/). For a broader look at stars, difficulties and all 26 cats, read [How to Master Clappy Cat](/blog/how-to-master-clappy-cat/). This page stays on the jump, the path, and the score.
+The full area list is on [Worlds](/worlds/). For a broader look at stars, difficulties and all 26 cats, read [How to Master Clappy Cat](/blog/how-to-master-clappy-cat/). For the studio reason the game stayed one tap and offline, read [Why We Built a One-Tap Offline Arcade Game](/blog/why-we-built-a-one-tap-offline-arcade-game/). This page stays on the jump, the path, and the score.
 
 ## Starting coins, and cats that change the jump
 
@@ -156,13 +157,15 @@ Every new player starts with 5,000 bonus coins automatically on install. No code
 
 The hero is Tabby: balanced, the standard cat. There are 26 cats, 19 standard and 7 holiday, and each one has a power. A few of those powers sit right on the timing:
 
-- Bombay shows when to tap, which helps while the window is still new.
-- Siamese has a quicker hop.
-- Maine Coon has a taller clap.
-- Manx has a longer hang.
-- Ragdoll slows the bugs.
-- Persian has no stumble, so an empty jump is less punishing while you learn.
-- Astro Cat has quick jumps, even in space.
+- [Bombay](/cats/bombay/) shows when to tap, which helps while the window is still new.
+- [Siamese](/cats/siamese/) has a quicker hop.
+- [Maine Coon](/cats/maine-coon/) has a taller clap.
+- [Manx](/cats/manx/) has a longer hang.
+- [Ragdoll](/cats/ragdoll/) slows the bugs.
+- [Persian](/cats/persian/) has no stumble, so an empty jump is less punishing while you learn.
+- [Astro Cat](/cats/astro-cat/) has quick jumps, even in space.
+- [Sphynx](/cats/sphynx/) has short fumbles after a miss.
+- [Rocket Cat](/cats/rocket-cat/) has one mid-air boost, anywhere.
 
 Holiday cats are free to play during their holiday. Optional one-time purchases can get cats. There are no subscriptions, and nothing random is sold. Prices are in the game and on the App Store.
 

@@ -1,8 +1,9 @@
 ---
 title: "Best Quick Arcade Games to Play on Your Commute (Offline, One-Tap)"
+seo_title: "Quick Offline Arcade Games for Your Commute · Clappy Cat"
 slug: best-quick-arcade-games-commute-offline-one-tap
 date: 2026-12-22
-description: What makes a commute arcade game worth opening on a train or bus, and why Clappy Cat fits: one tap, offline play, and a short run that still asks for real timing.
+description: Commute arcade games that start fast, play offline, and still ask for real timing. Why Clappy Cat fits a short train or bus ride.
 author: Minimal Style Publishing
 image: clappy-cat-06-disco.webp
 image_alt: Tabby jumping on the disco dance floor as a bug comes in
@@ -73,7 +74,7 @@ The current build gives a commute more than a single endless hop:
 - **Five difficulties**, from Easy to IMPOSSIBLE
 - **More than 130 original tunes**, with a jukebox, if you want sound on for the ride
 
-Holiday levels and cats turn up in season. Christmas runs from December 1 to January 1 and has eight levels. Santa Claws is the Christmas cat. Holiday cats are free to play during their holiday.
+Holiday levels and cats turn up in season. Christmas runs from December 1 to January 1 and has eight levels. Santa Claws is the Christmas cat. Holiday cats are free to play during their holiday. Read the [Christmas levels spotlight](/blog/clappy-cat-christmas-levels-santa-claws/) while that trail is open.
 
 The game is designed for iPhone and needs iOS 16.4 or later. It is free to play, with optional one-time purchases. There are no subscriptions, and nothing random is sold.
 
@@ -88,9 +89,9 @@ A few habits help when the carriage is crowded:
 - Learn one new bug per level. Bees hover. Fireflies go dark between blinks. The grasshopper waits, then leaps.
 - Never clap a jellyfish. It stings and costs a life.
 - If a new bug is eating the run, drop the difficulty. The pattern stays. The window gets kinder.
-- Pick a cat for the problem in front of you. Bombay shows when to tap. Calico has 4 lives. Ragdoll slows the bugs.
+- Pick a cat for the problem in front of you. [Bombay](/cats/bombay/) shows when to tap. [Calico](/cats/calico/) has 4 lives. [Ragdoll](/cats/ragdoll/) slows the bugs. [Bengal](/cats/bengal/) has 2 down claps. [Rocket Cat](/cats/rocket-cat/) has one mid-air boost.
 
-For timing, bug habits and all 26 cats, read [How to Master Clappy Cat](/blog/how-to-master-clappy-cat/). The full area list is on [Worlds](/worlds/). Every cat and power is on [Cats](/cats/).
+For timing, bug habits and all 26 cats, read [How to Master Clappy Cat](/blog/how-to-master-clappy-cat/). For the studio reason the game stayed one tap and offline, read [Why We Built a One-Tap Offline Arcade Game](/blog/why-we-built-a-one-tap-offline-arcade-game/). The full area list is on [Worlds](/worlds/). Every cat and power is on [Cats](/cats/).
 
 ## Story, Classic, and the length of the ride
 
