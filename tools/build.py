@@ -19,7 +19,7 @@ STUDIO = "Minimal Style Publishing"
 YEAR = 2026
 BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
 PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
-CSS_VERSION = "13"  # homepage 5,000 bonus coins callout
+CSS_VERSION = "14"  # cat guides, 404, manifest, specialist cat links
 STARTING_COINS = "5,000"  # every new player starts with this many bonus coins
 # Sponsor bookings. Shown on /advertise and used as the mailto for that page.
 SPONSOR_EMAIL = "support@minimalstylepublishing.com"
@@ -150,6 +150,8 @@ SKILL_SHOT = "clappy-cat-05-moon"
 HOLIDAY_SHOT = "clappy-cat-07-christmas-market"
 OG_ALT = "Clappy Cat: No nap. No mercy. Tabby in the garden, Captain Cat on the pirate ship, and Astro Cat on the Moon."
 HIGHLIGHT_CATS = ["Tabby","Tuxedo","Calico","Persian","Dog Cat","Astro Cat","Lucky Cat","Santa Claws"]  # shown on the home page; powers come from CATS
+# Cats that used to be linked only from /cats/. The homepage now gives each one a card.
+SPECIALIST_CATS = ["Bengal","Manx","Sphynx","Ragdoll","Russian Blue","Scottish Fold","Deep Diver","Scuba Cat","Captain Cat","Rocket Cat"]
 
 E = lambda s: html.escape(s, quote=True)
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -238,6 +240,21 @@ def load_cat_picks():
     return disclosure, ready
 
 CAT_PICKS_DISCLOSURE, CAT_PICKS = load_cat_picks()
+
+def load_cat_guides():
+    path = os.path.join(ROOT, "content", "cat_guides.py")
+    spec = importlib.util.spec_from_file_location("cat_guides", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    guides = getattr(mod, "GUIDES", None)
+    if not isinstance(guides, dict):
+        raise SystemExit("content/cat_guides.py is missing GUIDES")
+    missing = [n for n, _p, _s in CATS if n not in guides]
+    if missing:
+        raise SystemExit("content/cat_guides.py is missing: %s" % ", ".join(missing))
+    return guides
+
+CAT_GUIDES = load_cat_guides()
 
 def safe_promo_href(href):
     href = str(href or "").strip()
@@ -379,9 +396,9 @@ def cat_unlock_copy(name, season):
             % (name, N_CATS_STD))
 
 TITLE = "Clappy Cat: the one-tap bug-clapping game for iPhone"
-DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap timing game with %d levels, %d cats and an endless Classic mode. Every new player starts with %s bonus coins." % (N_LEVELS, N_CATS, STARTING_COINS)
+DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap iPhone game with %d levels, %d cats, Classic mode, and %s bonus coins for every new player." % (N_LEVELS, N_CATS, STARTING_COINS)
 
-def head(title, desc, path, extra="", og_type="website", image=None, image_alt=None):
+def head(title, desc, path, extra="", og_type="website", image=None, image_alt=None, robots=None, canonical=True):
     url = SITE + path
     img_file = image or "og-image.jpg"
     if img_file.endswith(".jpg") and has(img_file[:-4] + ".webp") and image:
@@ -404,6 +421,8 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
         og = '  <meta name="twitter:card" content="summary">'
     banner = '  <meta name="apple-itunes-app" content="app-id=%s">\n' % E(APP_STORE_ID) if (LIVE and APP_STORE_ID) else ""
     extra = (extra or "") + analytics_snippet()
+    canon = '  <link rel="canonical" href="%s">\n' % url if canonical else ""
+    robots_tag = '  <meta name="robots" content="%s">\n' % E(robots) if robots else ""
     return '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -416,7 +435,7 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
   <meta name="color-scheme" content="dark light">
   <title>%(t)s</title>
   <meta name="description" content="%(d)s">
-  <link rel="canonical" href="%(u)s">
+%(canon)s%(robots)s  <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Clappy Cat Blog" href="/blog/rss.xml">
   <meta property="og:type" content="%(ogt)s">
   <meta property="og:site_name" content="Clappy Cat">
@@ -429,7 +448,7 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
 %(b)s  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css?v=%(v)s">
 %(x)s</head>
-''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra, ogt=E(og_type))
+''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra, ogt=E(og_type), canon=canon, robots=robots_tag)
 
 def game_schema_node():
     return {
@@ -606,7 +625,7 @@ def home():
   <h2>{N_LEVELS} levels. {N_AREAS} areas. One very tired cat.</h2>
   <div class="lede">
     <p class="big">Start in the garden. End up in space.</p>
-    <p>A garden, a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. More worlds are on the way.</p>
+    <p>A garden, a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. <a href="/cats/captain-cat/">Captain Cat</a> belongs on the pirate ship. <a href="/cats/scuba-cat/">Scuba Cat</a> belongs on the reef. <a href="/cats/astro-cat/">Astro Cat</a> belongs on the Moon. More worlds are on the way.</p>
   </div>
 </div>
 <ul class="gallery" aria-label="Gameplay screenshots. Swipe sideways for more.">{cards}</ul>
@@ -638,13 +657,22 @@ def home():
         art = pic if pic else '<div class="stat"><span>%s</span></div>' % E(power)
         tag = '<span class="tag">%s</span>' % E(season) if season else ""
         cc.append('<li class="catcard"><a href="%s">%s<h3>%s</h3><p>%s</p>%s</a></li>' % (cat_path(n), art, E(n), E(power), tag))
+    spec = []
+    for n in SPECIALIST_CATS:
+        _, power, season = next(c for c in CATS if c[0] == n)
+        pic = cat_img(n)
+        art = pic if pic else '<div class="stat"><span>%s</span></div>' % E(power)
+        spec.append('<li class="catcard"><a href="%s">%s<h3>%s</h3><p>%s</p></a></li>' % (cat_path(n), art, E(n), E(power)))
     out.append(f'''<section class="sec light" id="cats"><div class="wrap">
   <h2>{N_CATS} cats. Each one bends the rules a little.</h2>
   <div class="lede">
     <p class="big">Tuxedo has a wider clap. Calico has 4 lives. Lucky Cat has 9.</p>
-    <p>The hero is a tabby who walks on his hind legs. {N_CATS - 1} more cats each change how the game plays.</p>
+    <p>The hero is a tabby who walks on his hind legs. {N_CATS - 1} more cats each change how the game plays. Bengal saves with 2 down claps. Ragdoll slows the bugs. Deep Diver swims the reef.</p>
   </div>
   <ul class="catgrid eight">{"".join(cc)}</ul>
+  <h3 class="mini">Specialist cats worth a look</h3>
+  <p>These cats change a particular problem: a late clap, a fast sky, a reef, a pirate deck, or a space jump. Open a page for the power, the worlds that suit it, and the cats to compare. Start with <a href="/cats/bengal/">Bengal</a>, <a href="/cats/ragdoll/">Ragdoll</a>, <a href="/cats/deep-diver/">Deep Diver</a> or <a href="/cats/rocket-cat/">Rocket Cat</a>.</p>
+  <ul class="catgrid specialist">{"".join(spec)}</ul>
   <p class="center more"><a class="btn btn-dark" href="/cats/">Meet all {N_CATS} cats</a></p>
 </div></section>
 ''')
@@ -666,7 +694,7 @@ def home():
     out.append(f'''<section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Here for the holidays. Gone after.</h2>
   <p class="big">Holiday levels and cats turn up in season and leave when it ends.</p>
-  <p>{N_HOLIDAY} holiday levels and {N_CATS_HOL} holiday cats arrive across {N_HOLIDAYS} holidays, from Valentine's Day to Christmas. Christmas alone has eight levels. Holiday cats are free to play during their holiday.</p>
+  <p>{N_HOLIDAY} holiday levels and {N_CATS_HOL} holiday cats arrive across {N_HOLIDAYS} holidays, from Valentine's Day to Christmas. Christmas alone has eight levels. Holiday cats are free to play during their holiday. The <a href="/blog/clappy-cat-christmas-levels-santa-claws/">Christmas spotlight</a> covers Santa Claws and the eight in-season runs.</p>
   {'<div class="holshots">%s</div>' % hol_shots if hol_shots else ""}
   <ul class="holstrip" aria-label="Holiday cats">{hol_cats}</ul>
   <p><a class="textlink" href="/worlds/#holidays">See every holiday level</a></p>
@@ -774,14 +802,15 @@ def worlds():
 </section>
 <section class="sec dark" id="areas"><div class="wrap">
   <h2>All %(ar)d areas</h2>
-  <p>Each area has its own look, creatures and music. Storybook, Tall Tales, Grim Tales and Wonderland draw on classic books and folklore. More areas and more holiday levels are planned.</p>
+    <p>Each area has its own look, creatures and music. Storybook, Tall Tales, Grim Tales and Wonderland draw on classic books and folklore. More areas and more holiday levels are planned.</p>
+  <p>Some cats are built for a stretch of the trail. <a href="/cats/captain-cat/">Captain Cat</a> shrugs off propellers and axes on High Seas. <a href="/cats/deep-diver/">Deep Diver</a> swims up or down on Deep Water, and <a href="/cats/scuba-cat/">Scuba Cat</a> never sinks and takes no jellyfish stings. <a href="/cats/astro-cat/">Astro Cat</a> keeps quick jumps in space, and <a href="/cats/rocket-cat/">Rocket Cat</a> has one mid-air boost anywhere.</p>
   <p>Clap 50 bugs in one run to earn a star and open the next level. An Area pass opens the first level of one area straight away.</p>
   <ol class="areas">%(areas)s</ol>
 </div></section>
 <section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Holiday levels</h2>
   <p class="big">%(hol)d holiday levels across %(hn)d holidays turn up in season and leave when it ends.</p>
-  <p>Haunted runs all October, and Christmas runs from December 1 to January 1. Inside a holiday, a star on one level opens the next.</p>
+    <p>Haunted runs all October, and Christmas runs from December 1 to January 1. Inside a holiday, a star on one level opens the next. Read the <a href="/blog/clappy-cat-christmas-levels-santa-claws/">Christmas levels and Santa Claws spotlight</a> while that trail is open.</p>
   <ul class="chips">%(hchips)s</ul>
   <h3 class="mini">Holiday cats: free to play during their holiday</h3>
   <ul class="holstrip">%(hcats)s</ul>
@@ -869,16 +898,27 @@ def cats():
 ''' % dict(crumbs=crumbs_html(trail), n=N_CATS, cta=btn(), ar=N_AREAS, filters=filters,
            std="".join(cat_card(*c) for c in std), hol="".join(cat_card(*c) for c in hol), unlock=unlock) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
 
+def cat_by_name(name):
+    return next(c for c in CATS if c[0] == name)
+
+def cat_link(name):
+    return '<a href="%s">%s</a>' % (cat_path(name), E(name))
+
 def cat_page(name, power, season):
     path = cat_path(name)
     trail = [("Clappy Cat", "/"), ("Cats", "/cats/"), (name, path)]
     kind = "Holiday cat" if season else "Standard cat"
-    title = "%s: %s | Clappy Cat Cat-Dex" % (name, power)
-    desc = "%s is a %s in Clappy Cat. Power: %s. One of %d collectible cats." % (name, kind.lower(), power.rstrip("."), N_CATS)
+    guide = CAT_GUIDES[name]
+    title = guide["title"]
+    desc = guide["meta"]
     pic = cat_img(name)
     art = pic or '<div class="stat"><span>%s</span></div>' % E(power)
-    related = [c for c in CATS if c[0] != name and bool(c[2]) == bool(season)][:6]
+    related = [cat_by_name(n) for n in guide["related"] if n != name]
     rel = "".join(cat_card(*c) for c in related)
+    compare = "".join(
+        "<li><strong>%s.</strong> %s</li>" % (cat_link(n), E(cat_by_name(n)[1]))
+        for n in guide["compare_with"] if n != name
+    )
     extra = ""
     stem = CAT_SHOT.get(name)
     if stem and display_file(stem):
@@ -908,14 +948,26 @@ def cat_page(name, power, season):
   </div>
   <div class="cat-portrait">%(art)s%(extra)s</div>
 </div></section>
-<section class="sec dark"><div class="wrap">
-  <h2>More %(group)s</h2>
+<section class="sec dark cat-guide"><div class="wrap narrow">
+  <h2>How %(name)s plays</h2>
+  <p>%(look)s</p>
+  <p>%(play)s</p>
+  <h2>Best worlds and levels</h2>
+  <p>%(worlds)s</p>
+  <p>The full area list is on <a href="/worlds/">Worlds</a>. Timing notes live in <a href="/blog/how-to-master-clappy-cat/">How to Master Clappy Cat</a> and <a href="/blog/one-tap-arcade-timing-tips-iphone-high-scores/">one-tap timing tips</a>.</p>
+  <h2>Compare with similar cats</h2>
+  <p>%(compare_copy)s</p>
+  <ul class="ticks">%(compare)s</ul>
+</div></section>
+<section class="sec night"><div class="wrap">
+  <h2>Related cats</h2>
   <ul class="catgrid">%(rel)s</ul>
-  <p class="more"><a class="textlink" href="/worlds/">Worlds and bug guide</a> · <a class="textlink" href="/press/">Press kit</a></p>
+  <p class="more"><a class="textlink" href="/cats/">All %(n)d cats</a> · <a class="textlink" href="/worlds/">Worlds and bug guide</a> · <a class="textlink" href="/press/">Press kit</a></p>
 </div></section>
 ''' % dict(crumbs=crumbs_html(trail), kind=E(kind), name=E(name), tag=tag, power=E(power),
            unlock=E(cat_unlock_copy(name, season)), facts=ft, cta=btn(), n=N_CATS, art=art, extra=extra,
-           group="holiday cats" if season else "standard cats", rel=rel) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
+           look=E(guide["look"]), play=E(guide["play"]), worlds=E(guide["worlds"]),
+           compare_copy=E(guide["compare"]), compare=compare, rel=rel) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
 
 def press_gameplay_grid():
     items = []
@@ -989,12 +1041,12 @@ def press():
     <p class="meta">App icon, logo and gameplay video will be added here when ready.</p>
   </article>
 </div></main>
-''' % dict(ct="".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list, ui=ui_list) + footer() + '</body>\n</html>\n'
+''' % dict(ct="".join('<tr><th scope="row"><a href="%s">%s</a></th><td>%s</td><td>%s</td></tr>' % (cat_path(n), E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list, ui=ui_list) + footer() + '</body>\n</html>\n'
 
 def cozy_picks():
     """Shop list. The App Store button stays in the hero, above every affiliate card."""
     path = "/cozy-cat-picks/"
-    title = "Cozy cat picks"
+    title = "Cozy Cat Picks: Six Finds for Cat Lovers | Clappy Cat"
     desc = "Six cozy finds for the cat at home: furniture, a fountain, a feeder, handmade gifts, a monthly box, and a sunny window perch. Some links are affiliate links."
     data = json.loads(hub_schema(path, "WebPage", title, desc))
     data["@graph"].append({
@@ -1145,13 +1197,59 @@ def support():
 <p>Clappy Cat is published by %(s)s.</p>
 ''' % dict(e=E(SIGNUP_EMAIL), items=items, s=E(STUDIO)))
 
+def not_found():
+    title = "Page not found · Clappy Cat"
+    desc = "That page is not on clappycat.com. Jump back to the game, the Cat-Dex, or the blog and keep walking the trail."
+    extra = '  <script type="application/ld+json">%s</script>\n' % hub_schema("/404.html", "WebPage", title, desc)
+    return head(title, desc, "/404.html", extra, robots="noindex", canonical=False) + '<body class="docpage">\n' + header() + '''<main class="doc"><div class="wrap narrow">
+<article class="content notfound">
+  <p class="kicker">404</p>
+  <h1>This page wandered off.</h1>
+  <p class="big">The cat is still here. The bugs are still coming. This URL is not.</p>
+  <p>Try one of these instead:</p>
+  <ul class="morelinks">
+    <li><a href="/">Home: tap to jump, clap the bug</a></li>
+    <li><a href="/cats/">Cat-Dex: all 26 cats</a></li>
+    <li><a href="/blog/">Blog: guides and studio notes</a></li>
+    <li><a href="/worlds/">Worlds, levels and bug files</a></li>
+    <li><a href="/support/">Support</a></li>
+  </ul>
+</article>
+</div></main>
+''' + footer() + '</body>\n</html>\n'
+
+def webmanifest():
+    data = {
+        "name": "Clappy Cat",
+        "short_name": "Clappy Cat",
+        "description": "The one-tap bug-clapping game for iPhone.",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#101220",
+        "theme_color": "#101220",
+        "icons": [
+            {"src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png"},
+            {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+        ],
+    }
+    return json.dumps(data, indent=2, ensure_ascii=True) + "\n"
+
 def write_pages():
     for path, fn in (("index.html", home), ("worlds/index.html", worlds), ("cats/index.html", cats), ("press/index.html", press),
                      ("advertise/index.html", advertise),
                      ("cozy-cat-picks/index.html", cozy_picks),
-                     ("privacy/index.html", privacy), ("privacy.html", privacy), ("support/index.html", support), ("support.html", support)):
-        full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+                     ("privacy/index.html", privacy), ("support/index.html", support),
+                     ("404.html", not_found)):
+        full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
         c = fn(); open(full, "w", encoding="utf-8").write(c); print("wrote", path, len(c))
+    for stale in ("privacy.html", "support.html"):
+        stale_path = os.path.join(ROOT, stale)
+        if os.path.exists(stale_path):
+            os.remove(stale_path)
+            print("removed", stale)
+    manifest = webmanifest()
+    open(os.path.join(ROOT, "site.webmanifest"), "w", encoding="utf-8").write(manifest)
+    print("wrote site.webmanifest", len(manifest))
     for name, power, season in CATS:
         path = "cats/%s/index.html" % slug(name)
         full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)

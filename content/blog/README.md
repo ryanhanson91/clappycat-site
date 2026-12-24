@@ -13,6 +13,7 @@ Each post starts with front matter:
 ```
 ---
 title: Post title
+seo_title: Short title for the browser tab, about 55 to 62 characters
 slug: url-slug
 date: 2026-12-20
 description: One-sentence summary for search and cards.

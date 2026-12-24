@@ -1,5 +1,6 @@
 ---
 title: Best Offline Cat Games for iPhone in 2026 (No Wi-Fi, No Forced Ads)
+seo_title: "Best Offline Cat Games for iPhone 2026 · Clappy Cat Guide"
 slug: best-offline-cat-games-iphone-2026
 date: 2026-12-18
 description: What to look for in an offline cat game on iPhone, and how Clappy Cat fits: one-tap play, 154 levels, 26 cats, and no Wi-Fi required.
@@ -44,13 +45,13 @@ That is the whole control scheme. It is easy to start, and it stays interesting 
 The current build has:
 
 - **154 levels** across **17 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
-- **26 cats**, 19 standard and 7 holiday, each with a power that changes the run
+- **26 cats**, 19 standard and 7 holiday, each with a power that changes the run. Try [Ragdoll](/cats/ragdoll/) if the bugs feel fast, [Deep Diver](/cats/deep-diver/) on the reef, or [Russian Blue](/cats/russian-blue/) for a 6-second shield.
 - **177 kinds of bug**, with a new one on every level and a habit to learn
 - **25 holiday levels** across 9 holidays, from Valentine's Day to Christmas
 - **Story mode** on a scrolling map, and **Classic**, one endless run for your best score
 - **Five difficulties**, from Easy to IMPOSSIBLE
 
-Holiday levels and cats turn up in season and leave when it ends. Christmas alone has eight levels. That gives the game a reason to come back after the first trail is done.
+Holiday levels and cats turn up in season and leave when it ends. Christmas alone has eight levels. That gives the game a reason to come back after the first trail is done. The [Christmas levels and Santa Claws spotlight](/blog/clappy-cat-christmas-levels-santa-claws/) covers that trail. For the studio note behind offline play, read [Why We Built a One-Tap Offline Arcade Game](/blog/why-we-built-a-one-tap-offline-arcade-game/).
 
 ## No Wi-Fi, and ads that wait for a tap
 

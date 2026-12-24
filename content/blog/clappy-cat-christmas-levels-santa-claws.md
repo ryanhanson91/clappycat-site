@@ -1,8 +1,9 @@
 ---
 title: "Clappy Cat Christmas Levels: Santa Claws, Gift Bags, and Eight In-Season Runs"
+seo_title: "Clappy Cat Christmas Levels and Santa Claws · Clappy Cat"
 slug: clappy-cat-christmas-levels-santa-claws
 date: 2026-12-21
-description: Clappy Cat's Christmas trail has eight holiday levels from December 1 to January 1. Santa Claws is the Christmas cat, listed with gift bags, and holiday cats are free to play in season.
+description: Clappy Cat Christmas has eight holiday levels from December 1 to January 1. Santa Claws brings gift bags, and holiday cats are free in season.
 author: Minimal Style Publishing
 image: clappy-cat-07-christmas-market.webp
 image_alt: Santa Claws at the Christmas Market at night, with a gift bag floating by
@@ -51,7 +52,7 @@ The full holiday list sits on [Worlds](/worlds/#holidays).
 
 ## Santa Claws, the Christmas cat
 
-Santa Claws is one of seven holiday cats. The [Cats](/cats/) page lists the power as **Gift bags**. The current screenshot shows Santa Claws in a Santa suit at the Christmas Market at night, with a gift bag floating by on a red balloon.
+Santa Claws is one of seven holiday cats. The [Santa Claws](/cats/santa-claws/) page and the [Cats](/cats/) list give the power as **Gift bags**. The current screenshot shows Santa Claws in a Santa suit at the Christmas Market at night, with a gift bag floating by on a red balloon.
 
 The other holiday cats, and the powers the site lists for them, are:
 
@@ -85,7 +86,7 @@ From level 4, hop over rakes, logs and curbs. The Christmas Market screenshot sh
 
 Jellyfish are the one creature you must never clap. They sting and cost a life. That rule does not take a holiday off.
 
-For timing, bug habits and the full cat list, read [How to Master Clappy Cat](/blog/how-to-master-clappy-cat/). For offline play on a plane or a couch with the Wi-Fi off, read [Best Offline Cat Games for iPhone in 2026](/blog/best-offline-cat-games-iphone-2026/). Christmas play uses the same offline rule: you can play anywhere without a connection.
+For timing, bug habits and the full cat list, read [How to Master Clappy Cat](/blog/how-to-master-clappy-cat/). For offline play on a plane or a couch with the Wi-Fi off, read [Best Offline Cat Games for iPhone in 2026](/blog/best-offline-cat-games-iphone-2026/). For the studio reason the game stayed one tap, read [Why We Built a One-Tap Offline Arcade Game](/blog/why-we-built-a-one-tap-offline-arcade-game/). Christmas play uses the same offline rule: you can play anywhere without a connection.
 
 ## After January 1
 
