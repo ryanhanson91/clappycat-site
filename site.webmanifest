@@ -1,0 +1,21 @@
+{
+  "name": "Clappy Cat",
+  "short_name": "Clappy Cat",
+  "description": "The one-tap bug-clapping game for iPhone.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101220",
+  "theme_color": "#101220",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

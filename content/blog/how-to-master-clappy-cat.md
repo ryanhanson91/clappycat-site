@@ -1,5 +1,6 @@
 ---
 title: "How to Master Clappy Cat: One-Tap Timing Tips, Bug Patterns, and Unlocking All 26 Cats"
+seo_title: "How to Master Clappy Cat Timing Tips · Clappy Cat Guide"
 slug: how-to-master-clappy-cat
 date: 2026-12-19
 description: Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.
@@ -78,7 +79,7 @@ Classic is one endless run with no stars, only your best score. A new bug joins 
 
 The hero is Tabby: balanced, the standard cat. The other 25 each bend a rule.
 
-Standard cats include Tuxedo (wider clap), Siamese (quicker hop), Bombay (shows when to tap), Calico (4 lives), Persian (no stumble), Maine Coon (taller clap), Bengal (2 down claps), Sphynx (short fumbles), Ragdoll (slower bugs), Russian Blue (6-second shield), Scottish Fold (bigger down clap), Manx (longer hang), Dog Cat (starts every run with a shield), Deep Diver (swims up or down, 2 strokes), Scuba Cat (never sinks, no jellyfish stings), Captain Cat (shrugs off propellers and axes), Astro Cat (quick jumps, even in space) and Rocket Cat (one mid-air boost, anywhere).
+Standard cats include [Tuxedo](/cats/tuxedo/) (wider clap), [Siamese](/cats/siamese/) (quicker hop), [Bombay](/cats/bombay/) (shows when to tap), [Calico](/cats/calico/) (4 lives), [Persian](/cats/persian/) (no stumble), [Maine Coon](/cats/maine-coon/) (taller clap), [Bengal](/cats/bengal/) (2 down claps), [Sphynx](/cats/sphynx/) (short fumbles), [Ragdoll](/cats/ragdoll/) (slower bugs), [Russian Blue](/cats/russian-blue/) (6-second shield), [Scottish Fold](/cats/scottish-fold/) (bigger down clap), [Manx](/cats/manx/) (longer hang), [Dog Cat](/cats/dog-cat/) (starts every run with a shield), [Deep Diver](/cats/deep-diver/) (swims up or down, 2 strokes), [Scuba Cat](/cats/scuba-cat/) (never sinks, no jellyfish stings), [Captain Cat](/cats/captain-cat/) (shrugs off propellers and axes), [Astro Cat](/cats/astro-cat/) (quick jumps, even in space) and [Rocket Cat](/cats/rocket-cat/) (one mid-air boost, anywhere).
 
 Holiday cats are free to play during their holiday:
 
@@ -94,7 +95,9 @@ Holiday levels and cats appear in season and leave when it ends. Haunted runs al
 
 Cats can also be opened with optional one-time purchases. There are no subscriptions, and nothing random is sold. Prices are in the game and on the App Store.
 
-Pick a cat for the problem in front of you. Calico or Lucky Cat if lives are the issue. Ragdoll or Skeleton Cat if the bugs are too fast. Scuba Cat if jellyfish keep catching you. Bombay if you are still learning the tap window.
+Pick a cat for the problem in front of you. [Calico](/cats/calico/) or [Lucky Cat](/cats/lucky-cat/) if lives are the issue. [Ragdoll](/cats/ragdoll/) or [Skeleton Cat](/cats/skeleton-cat/) if the bugs are too fast. [Scuba Cat](/cats/scuba-cat/) if jellyfish keep catching you. [Bombay](/cats/bombay/) if you are still learning the tap window. [Bengal](/cats/bengal/) and [Scottish Fold](/cats/scottish-fold/) help when the down-clap is the save. [Manx](/cats/manx/) hangs longer. [Sphynx](/cats/sphynx/) shortens a fumble. [Russian Blue](/cats/russian-blue/) brings a 6-second shield. [Deep Diver](/cats/deep-diver/) and [Captain Cat](/cats/captain-cat/) belong on the reef and the pirate ship. [Rocket Cat](/cats/rocket-cat/) has one mid-air boost.
+
+For timing drills, read [One-Tap Arcade Timing Tips for iPhone](/blog/one-tap-arcade-timing-tips-iphone-high-scores/). For the studio note behind the one-tap design, read [Why We Built a One-Tap Offline Arcade Game](/blog/why-we-built-a-one-tap-offline-arcade-game/). Christmas players can open the [Christmas levels and Santa Claws spotlight](/blog/clappy-cat-christmas-levels-santa-claws/).
 
 ## A short practice plan
 

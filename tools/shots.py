@@ -27,9 +27,9 @@ def main():
             print("skip (unexpected size)", os.path.basename(path), im.size)
             continue
         stem = path[:-4]
-        im.save(stem + ".webp", "WEBP", quality=86, method=6)
+        im.save(stem + ".webp", "WEBP", quality=80, method=6)
         narrow = im.resize((NARROW, NARROW * FULL[1] // FULL[0]), Image.Resampling.LANCZOS)
-        narrow.save(stem + "-660.webp", "WEBP", quality=84, method=6)
+        narrow.save(stem + "-660.webp", "WEBP", quality=78, method=6)
         print(os.path.basename(stem), im.size, os.path.getsize(stem + ".webp"), os.path.getsize(stem + "-660.webp"))
 
 if __name__ == "__main__":
