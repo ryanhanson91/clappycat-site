@@ -1,5 +1,6 @@
 ---
 title: Why We Built a One-Tap Offline Arcade Game Without Forced Pop-Up Ads
+seo_title: "Why We Built a One-Tap Offline Arcade Game · Clappy Cat"
 slug: why-we-built-a-one-tap-offline-arcade-game
 date: 2026-12-20
 description: Why Minimal Style Publishing made Clappy Cat a one-tap offline arcade game, with optional video ads and no forced pop-ups that stop a run.
@@ -50,7 +51,7 @@ That is the fair-play line we wanted. The game can earn its keep. It should not 
 
 ## A world that grows without changing the tap
 
-The trail leaves the garden and goes through storybooks, tall tales, the deep sea and outer space. There are 17 areas, 177 kinds of bug, and 26 cats with powers. Holiday levels and cats turn up in season: 25 holiday levels across 9 holidays, and 7 holiday cats.
+The trail leaves the garden and goes through storybooks, tall tales, the deep sea and outer space. There are 17 areas, 177 kinds of bug, and 26 cats with powers. [Deep Diver](/cats/deep-diver/) and [Scuba Cat](/cats/scuba-cat/) belong on the reef. [Captain Cat](/cats/captain-cat/) belongs on the pirate ship. [Astro Cat](/cats/astro-cat/) and [Rocket Cat](/cats/rocket-cat/) belong in space. Holiday levels and cats turn up in season: 25 holiday levels across 9 holidays, and 7 holiday cats. The [Christmas spotlight](/blog/clappy-cat-christmas-levels-santa-claws/) covers Santa Claws and the eight December levels.
 
 The story is told in short animated comics with no narrator. Something bigger is behind the bugs. The play stays one tap the whole way.
 

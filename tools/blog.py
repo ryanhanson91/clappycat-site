@@ -206,6 +206,7 @@ def load_posts():
         posts.append({
             "file": name,
             "title": meta["title"],
+            "seo_title": meta.get("seo_title") or meta["title"],
             "slug": slug,
             "date": date,
             "description": meta.get("description") or meta["title"],
@@ -226,14 +227,27 @@ def load_posts():
     return posts
 
 
-def related_for(post, posts, n=2):
+MUST_LINK_POSTS = (
+    "clappy-cat-christmas-levels-santa-claws",
+    "why-we-built-a-one-tap-offline-arcade-game",
+)
+
+def related_for(post, posts, n=3):
     others = [p for p in posts if p["slug"] != post["slug"]]
     scored = []
     tags = set(post["tags"])
     for p in others:
         scored.append((len(tags.intersection(p["tags"])), p["date"], p))
     scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [p for _, _, p in scored[:n]]
+    related = [p for _, _, p in scored[:n]]
+    have = set(p["slug"] for p in related)
+    by_slug = {p["slug"]: p for p in posts}
+    for slug in MUST_LINK_POSTS:
+        if slug == post["slug"] or slug in have or slug not in by_slug:
+            continue
+        related.append(by_slug[slug])
+        have.add(slug)
+    return related
 
 
 def card_img(post, featured=False):
@@ -449,7 +463,7 @@ def render_post(post, posts):
     else:
         tail = related_html + cta_cards()
     return (
-        site.head(post["title"] + " · Clappy Cat", post["description"], post["path"], extra, og_type=og_type, image=image, image_alt=image_alt)
+        site.head(post["seo_title"], post["description"], post["path"], extra, og_type=og_type, image=image, image_alt=image_alt)
         + '<body class="blog article">\n'
         + site.header()
         + '''<main>
@@ -615,6 +629,7 @@ Contact: support@clappycat.com
 - Publisher: Minimal Style Publishing
 - Platform: iPhone (designed for iPhone; iOS 16.4 or later)
 - Price: Free to play, with optional one-time purchases. No subscriptions. Nothing random is sold.
+- Starting coins: every new player starts with 5,000 bonus coins automatically on install. No code is needed.
 - Genre: Casual arcade, one-tap timing
 - Story mode: %d levels across %d areas
 - Holiday levels: %d across %d holidays, in season only
