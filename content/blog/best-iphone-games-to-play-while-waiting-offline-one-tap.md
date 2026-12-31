@@ -5,8 +5,8 @@ slug: best-iphone-games-to-play-while-waiting-offline-one-tap
 date: 2026-12-29
 description: iPhone games for waiting in line, at the doctor or DMV, for food, or between classes: instant start, one-handed offline play, short rounds, and sound-off sessions. Why Clappy Cat fits a quick break.
 author: Minimal Style Publishing
-image: clappy-cat-08-duel.webp
-image_alt: Samurai Cat jumping in The Duel by moonlight
+image: clappy-cat-06-duel.webp
+image_alt: Samurai Cat standing on a moonlit deck as a bat flies in
 image_focus: 48% 42%
 tags: waiting, queue, offline, iPhone, one-tap, arcade
 faq:
@@ -85,7 +85,7 @@ The story is told in short comics. The play itself stays one tap. That is a good
 
 The current build gives a short wait more than a single endless hop:
 
-- **154 Story levels** across **17 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
+- **262 Story levels** across **30 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
 - **26 cats**, 19 standard and 7 holiday, each with a power that changes the run
 - **177 kinds of bug**, with a new one on every level and a habit to learn
 - **Classic**, one endless run with no stars, only your best score

@@ -5,7 +5,7 @@ slug: one-tap-arcade-timing-tips-iphone-high-scores
 date: 2026-12-24
 description: One-tap arcade timing tips for iPhone: read jump arcs and bug paths, use the down-clap, stay calm as difficulty climbs, and chase high scores.
 author: Minimal Style Publishing
-image: clappy-cat-02-ship-deck.webp
+image: clappy-cat-08-ship-deck.webp
 image_alt: Captain Cat jumping on the pirate ship deck as a bug comes in
 image_focus: 22% 58%
 tags: one-tap, timing, high scores, iPhone, arcade
@@ -19,7 +19,7 @@ faq:
   - q: Do short Clappy Cat runs help you build timing?
     a: Yes. A run can end in a few seconds if a bug gets past, and every clap lands with a clap sound and a haptic tap. Those short tries are how the jump, the clap and the down-clap start to feel automatic.
   - q: Should I practise timing in Story mode or Classic?
-    a: Story mode is 154 levels across 17 areas on a scrolling map, and each level brings a new bug with a habit to learn. Classic is one endless run with no stars, only your best score. Learn habits on the trail, then take the same tap into Classic for a high-score chase.
+    a: Story mode is 262 levels across 30 areas on a scrolling map, and each level brings a new bug with a habit to learn. Classic is one endless run with no stars, only your best score. Learn habits on the trail, then take the same tap into Classic for a high-score chase.
   - q: Do new Clappy Cat players start with bonus coins?
     a: Yes. Every new player starts with 5,000 bonus coins automatically on install. No code is needed.
   - q: Does Clappy Cat timing play work offline on iPhone?
@@ -136,7 +136,7 @@ Put the phone down when the minute ends. The trail stays on the device. Progress
 
 The title menu offers two shapes of the same tap.
 
-**Story** is the map, level by level: 154 levels across 17 areas, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. Each level brings a new bug. Story is where you learn the paths.
+**Story** is the map, level by level: 262 levels across 30 areas, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. Each level brings a new bug. Story is where you learn the paths.
 
 **Classic** is one endless run. There are no stars, only your best score. A new bug joins at every stage and the scenery moves on. Classic is where a tidy jump turns into a high-score chase.
 

@@ -16,10 +16,18 @@ import html, importlib.util, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://clappycat.com"
 STUDIO = "Minimal Style Publishing"
+STUDIO_URL = "https://minimalstylepublishing.com"
+WEB_ARCADE_NAME = "MSP Web Arcade"
+WEB_ARCADE_URL = "https://webgames.minimalstylepublishing.com"
+TALLY_NAME = "Tally for Cal'ies"
+TALLY_URL = "https://tallyforcalies.com"
 YEAR = 2026
-BRIEF_DATE = "December 15, 2026"   # date of the game build the site facts come from (website brief v1.01)
+APP_VERSION = "1.3.0"  # App Store version released 25 December 2026
+BRIEF_DATE = "December 25, 2026"   # App Store listing for 1.3.0
 PRIVACY_DATE = "December 21, 2026"  # website sponsor strip + optional GA4 note; game section is still the 1.2.0 policy
-CSS_VERSION = "14"  # cat guides, 404, manifest, specialist cat links
+CSS_VERSION = "15"  # studio footer links, v1.3.0 screenshots
+LISTING_LEVELS = 262  # App Store 1.3.0: 262 levels across 30 areas
+LISTING_AREAS = 30
 STARTING_COINS = "5,000"  # every new player starts with this many bonus coins
 # Sponsor bookings. Shown on /advertise and used as the mailto for that page.
 SPONSOR_EMAIL = "support@minimalstylepublishing.com"
@@ -52,7 +60,7 @@ CTA_LABEL = "Play Clappy Cat" if LIVE else "Get notified at launch"
 CTA_HREF = APP_STORE_URL if LIVE else "/#notify"
 NAV_LABEL = "Play now" if LIVE else "Get notified"
 
-# CONFIG: game data from website brief v1.01 (game build of 15 December 2026: 154 levels, 177 bugs, 26 cats, 25 holiday levels). Counts are computed from these lists.
+# CONFIG: named area list from website brief v1.01. Public totals follow the App Store 1.3.0 listing (262 levels, 30 areas). The 17 areas below are the ones this site documents by name.
 AREAS = [  # (name, levels, stops)
  ("Home Turf",10,"Garden, Meadow, Barnyard, Bayou, City, Beach"),
  ("Great Outdoors",7,"Cloud Walk, Balloon Festival, Treetop Village, Desert, Jungle"),
@@ -112,43 +120,44 @@ SHOTS = {
  "clappy-cat-12-comic-two-hours-of-sleep.jpg": "Comic frame: Two hours of sleep. That is ALL I ask.",
  "clappy-cat-13-comic-no-nap-no-mercy.jpg": "Chapter one title card: Home Turf, No nap. No mercy.",
 }
-# Gameplay screenshots, 1320 x 2868. stem.png is the full-size press download.
+# App Store screenshots from v1.3.0, 1290 x 2796. stem.png is the full-size press download.
 # stem.webp is the page image (same pixels, WebP). stem-660.webp is the small srcset file.
 # Regenerate the WebPs with tools/shots.py after replacing a PNG.
 GAMEPLAY = [
- {"stem": "clappy-cat-01-garden", "world": "Garden", "cat": "Tabby",
-  "alt": "Tabby mid-jump in the garden as a fly comes in"},
- {"stem": "clappy-cat-02-ship-deck", "world": "Pirate Ship", "cat": "Captain Cat",
+ {"stem": "clappy-cat-01-winter-santa", "world": "Winter", "cat": "Santa Claws",
+  "alt": "Santa Claws jumping in a snowy Christmas night, with a gift bag floating by on a red balloon"},
+ {"stem": "clappy-cat-02-lake-shallows", "world": "Lake Shallows", "cat": "Tabby",
+  "alt": "Tabby underwater in Lake Shallows, wearing a diving helmet as a minnow swims by"},
+ {"stem": "clappy-cat-03-night-forest-jump", "world": "Night Forest", "cat": "Tabby",
+  "alt": "Tabby jumping in a night forest as a bug flies past a black cat in a tree hollow"},
+ {"stem": "clappy-cat-04-garden", "world": "Garden", "cat": "Tabby",
+  "alt": "Tabby standing in the sunny garden as a fly comes in"},
+ {"stem": "clappy-cat-05-night-forest-owl", "world": "Night Forest", "cat": "Tabby",
+  "alt": "Tabby sitting in a night forest, with an owl watching from a tree hollow"},
+ {"stem": "clappy-cat-06-duel", "world": "The Duel", "cat": "Samurai Cat",
+  "alt": "Samurai Cat standing on a moonlit deck as a bat flies in"},
+ {"stem": "clappy-cat-07-disco", "world": "Disco Night", "cat": "Tabby",
+  "alt": "Tabby jumping on the disco dance floor as a bee comes in"},
+ {"stem": "clappy-cat-08-ship-deck", "world": "Pirate Ship", "cat": "Captain Cat",
   "alt": "Captain Cat jumping on the pirate ship deck as a bug comes in"},
- {"stem": "clappy-cat-03-reef", "world": "Coral Reef", "cat": "Deep Diver",
-  "alt": "Deep Diver floating above the coral reef"},
- {"stem": "clappy-cat-04-glowcap-grove", "world": "Glowcap Grove", "cat": "Tabby",
-  "alt": "Tabby popping a coin in Glowcap Grove at night"},
- {"stem": "clappy-cat-05-moon", "world": "The Moon", "cat": "Astro Cat",
-  "alt": "Astro Cat in low gravity on the Moon, with Earth overhead"},
- {"stem": "clappy-cat-06-disco", "world": "Disco Night", "cat": "Tabby",
-  "alt": "Tabby jumping on the disco dance floor as a bug comes in"},
- {"stem": "clappy-cat-07-christmas-market", "world": "Christmas Market", "cat": "Santa Claws",
-  "alt": "Santa Claws at the Christmas Market at night, with a gift bag floating by"},
- {"stem": "clappy-cat-08-duel", "world": "The Duel", "cat": "Samurai Cat",
-  "alt": "Samurai Cat jumping in The Duel by moonlight"},
+ {"stem": "clappy-cat-09-reef", "world": "Coral Reef", "cat": "Deep Diver",
+  "alt": "Deep Diver floating above the coral reef as a clownfish swims by"},
 ]
 GAMEPLAY_BY = {g["stem"]: g for g in GAMEPLAY}
 # Cat profile pages that have a matching gameplay shot. Deep Diver is the brass-helmet cat.
 CAT_SHOT = {
- "Tabby": "clappy-cat-01-garden",
- "Captain Cat": "clappy-cat-02-ship-deck",
- "Deep Diver": "clappy-cat-03-reef",
- "Astro Cat": "clappy-cat-05-moon",
- "Santa Claws": "clappy-cat-07-christmas-market",
+ "Tabby": "clappy-cat-04-garden",
+ "Captain Cat": "clappy-cat-08-ship-deck",
+ "Deep Diver": "clappy-cat-09-reef",
+ "Santa Claws": "clappy-cat-01-winter-santa",
 }
 # Optional media slots: they appear automatically once the file is in assets/.
 HERO_VIDEO = "hero.mp4"          # 10-20 s portrait gameplay loop, muted, under 3 MB
 GAMEPLAY_VIDEO = "gameplay.mp4"  # short clip for the How it works section
-HERO_REEL = ["clappy-cat-01-garden", "clappy-cat-02-ship-deck", "clappy-cat-03-reef", "clappy-cat-06-disco"]
-SKILL_SHOT = "clappy-cat-05-moon"
-HOLIDAY_SHOT = "clappy-cat-07-christmas-market"
-OG_ALT = "Clappy Cat: No nap. No mercy. Tabby in the garden, Captain Cat on the pirate ship, and Astro Cat on the Moon."
+HERO_REEL = ["clappy-cat-04-garden", "clappy-cat-08-ship-deck", "clappy-cat-09-reef", "clappy-cat-07-disco"]
+SKILL_SHOT = "clappy-cat-03-night-forest-jump"
+HOLIDAY_SHOT = "clappy-cat-01-winter-santa"
+OG_ALT = "Clappy Cat: No nap. No mercy. Tabby in the garden, Captain Cat on the pirate ship, and Santa Claws in the snow."
 HIGHLIGHT_CATS = ["Tabby","Tuxedo","Calico","Persian","Dog Cat","Astro Cat","Lucky Cat","Santa Claws"]  # shown on the home page; powers come from CATS
 # Cats that used to be linked only from /cats/. The homepage now gives each one a card.
 SPECIALIST_CATS = ["Bengal","Manx","Sphynx","Ragdoll","Russian Blue","Scottish Fold","Deep Diver","Scuba Cat","Captain Cat","Rocket Cat"]
@@ -306,7 +315,7 @@ def size(path):
         from PIL import Image
         with Image.open(path) as im: return im.size
     except Exception:
-        return (1320, 2868)
+        return (1290, 2796)
 
 def stem_of(f):
     for ext in (".webp", ".png", ".jpg"):
@@ -396,7 +405,7 @@ def cat_unlock_copy(name, season):
             % (name, N_CATS_STD))
 
 TITLE = "Clappy Cat: the one-tap bug-clapping game for iPhone"
-DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap iPhone game with %d levels, %d cats, Classic mode, and %s bonus coins for every new player." % (N_LEVELS, N_CATS, STARTING_COINS)
+DESC = "Tap to jump. Clap the bug. Clappy Cat is a free one-tap iPhone game with %d levels, %d cats, Classic mode, and %s bonus coins for every new player." % (LISTING_LEVELS, N_CATS, STARTING_COINS)
 
 def head(title, desc, path, extra="", og_type="website", image=None, image_alt=None, robots=None, canonical=True):
     url = SITE + path
@@ -450,8 +459,32 @@ def head(title, desc, path, extra="", og_type="website", image=None, image_alt=N
 %(x)s</head>
 ''' % dict(t=E(title), d=E(desc), u=url, og=og, b=banner, v=CSS_VERSION, x=extra, ogt=E(og_type), canon=canon, robots=robots_tag)
 
-def game_schema_node():
+def publisher_node(logo=False):
+    """Minimal Style Publishing, the studio that publishes Clappy Cat."""
+    node = {
+        "@type": "Organization",
+        "@id": STUDIO_URL + "/#organization",
+        "name": STUDIO,
+        "url": STUDIO_URL,
+    }
+    if logo:
+        node["logo"] = {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"}
+    return node
+
+
+def website_node():
     return {
+        "@type": "WebSite",
+        "@id": SITE + "/#website",
+        "name": "Clappy Cat",
+        "url": SITE + "/",
+        "publisher": {"@id": STUDIO_URL + "/#organization"},
+        "relatedLink": [STUDIO_URL, WEB_ARCADE_URL, TALLY_URL],
+    }
+
+
+def game_schema_node():
+    node = {
         "@type": ["VideoGame", "MobileApplication"],
         "@id": SITE + "/#game",
         "name": "Clappy Cat",
@@ -464,12 +497,17 @@ def game_schema_node():
         "genre": ["Casual", "Arcade"],
         "playMode": "SinglePlayer",
         "applicationSuite": "Clappy Cat",
+        "softwareVersion": APP_VERSION,
         "downloadUrl": APP_STORE_URL,
         "installUrl": APP_STORE_URL,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
-        "publisher": {"@type": "Organization", "name": STUDIO, "url": "https://minimalstylepublishing.com"},
-        "author": {"@type": "Organization", "name": STUDIO},
+        "publisher": publisher_node(),
+        "author": {"@id": STUDIO_URL + "/#organization"},
+        "relatedLink": [STUDIO_URL, WEB_ARCADE_URL, TALLY_URL],
     }
+    if APP_STORE_URL:
+        node["sameAs"] = [APP_STORE_URL]
+    return node
 
 
 def add_same_as(obj, url):
@@ -498,10 +536,14 @@ def hub_schema(path, page_type="WebPage", name=None, desc=None):
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Clappy Cat", "item": SITE + "/"}]
     if path != "/":
         crumbs.append({"@type": "ListItem", "position": 2, "name": name or path.strip("/").title(), "item": SITE + path})
+    page = {"@type": page_type, "name": name or TITLE, "url": SITE + path, "description": desc or DESC, "isPartOf": {"@id": SITE + "/#website"}}
+    if path == "/":
+        page["relatedLink"] = [STUDIO_URL, WEB_ARCADE_URL, TALLY_URL]
     graph = [
+        publisher_node(),
         game_schema_node(),
-        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
-        {"@type": page_type, "name": name or TITLE, "url": SITE + path, "description": desc or DESC, "isPartOf": {"@id": SITE + "/#website"}},
+        website_node(),
+        page,
         {"@type": "BreadcrumbList", "itemListElement": crumbs},
     ]
     data = {"@context": "https://schema.org", "@graph": graph}
@@ -521,16 +563,34 @@ def header():
   </div></header>
 ''' % (logo, links, btn(NAV_LABEL, CTA_HREF, "btn btn-sm"), links)
 
+def studio_links_html():
+    """Quiet outbound links to the rest of the Minimal Style Publishing sites."""
+    items = (
+        (STUDIO, STUDIO_URL),
+        (WEB_ARCADE_NAME, WEB_ARCADE_URL),
+        (TALLY_NAME, TALLY_URL),
+    )
+    return "".join(
+        '<a href="%s" target="_blank" rel="noopener noreferrer">%s<span class="sr"> (opens in a new tab)</span></a>'
+        % (E(href), E(label))
+        for label, href in items
+    )
+
+
 def footer():
     badge = (ADSLY_BADGE_HTML or "").strip()
     # Trusted config snippet (the Adsly embed). Empty stays out of the page.
     badge_html = ('    <div class="adsly-badge">%s</div>\n' % badge) if badge else ""
     return promo_slot() + '''<footer class="foot"><div class="wrap">
     <p class="foot-links"><a href="/cats/">Cats</a><a href="/worlds/">Worlds</a><a href="/blog/">Blog</a><a href="%s" target="_blank" rel="noopener noreferrer">YouTube</a><a href="/cozy-cat-picks/">Cozy cat picks</a><a href="/press/">Press kit</a><a href="/advertise/">Advertise</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></p>
-    <p>Clappy Cat for iPhone. &copy; %d %s</p>
+    <nav class="foot-studio" aria-label="More from Minimal Style Publishing">
+      <p class="foot-studio-label">More from the studio</p>
+      <p class="foot-links">%s</p>
+    </nav>
+    <p>Clappy Cat for iPhone. &copy; %d <a href="%s">%s</a></p>
 %s  </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
-''' % (E(YOUTUBE_URL), YEAR, E(STUDIO), badge_html, CSS_VERSION)
+''' % (E(YOUTUBE_URL), studio_links_html(), YEAR, E(STUDIO_URL), E(STUDIO), badge_html, CSS_VERSION)
 
 def hero_media():
     frames = [f for f in HERO_REEL if display_file(f)]
@@ -582,7 +642,7 @@ def home():
   <div class="hero-copy">
     <p class="kicker">Clappy Cat for iPhone</p>
     <h1>No nap.<br>No mercy.</h1>
-    <p class="hero-lead">Tap to jump. Clap the bug. A one-tap timing game with {N_LEVELS} levels, {N_CATS} cats and one cat who just wants two hours of sleep.</p>
+    <p class="hero-lead">Tap to jump. Clap the bug. A one-tap timing game with {LISTING_LEVELS} levels, {N_CATS} cats and one cat who just wants two hours of sleep.</p>
     <aside class="bonus-callout" aria-label="Starting bonus coins">
       <p class="bonus-pill">Every new player starts with {STARTING_COINS} bonus coins</p>
       <p class="bonus-copy">Download Clappy Cat free on the App Store and jump in with {STARTING_COINS} coins already waiting—no code needed.</p>
@@ -622,14 +682,14 @@ def home():
     # 4 WORLDS
     cards = gameplay_cards()
     out.append(f'''<section class="sec night" id="worlds"><div class="wrap">
-  <h2>{N_LEVELS} levels. {N_AREAS} areas. One very tired cat.</h2>
+  <h2>{LISTING_LEVELS} levels. {LISTING_AREAS} areas. One very tired cat.</h2>
   <div class="lede">
     <p class="big">Start in the garden. End up in space.</p>
-    <p>A garden, a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Each area has its own look, creatures and music. <a href="/cats/captain-cat/">Captain Cat</a> belongs on the pirate ship. <a href="/cats/scuba-cat/">Scuba Cat</a> belongs on the reef. <a href="/cats/astro-cat/">Astro Cat</a> belongs on the Moon. More worlds are on the way.</p>
+    <p>A garden, a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth. Version {APP_VERSION} adds a planet run by dogs, a sea of stars, a black hole, the centre of the Earth, a far future run by animals, a time machine and the last of the dinosaurs. Each area has its own look, creatures and music. <a href="/cats/captain-cat/">Captain Cat</a> belongs on the pirate ship. <a href="/cats/scuba-cat/">Scuba Cat</a> belongs on the reef. <a href="/cats/astro-cat/">Astro Cat</a> belongs on the Moon.</p>
   </div>
 </div>
 <ul class="gallery" aria-label="Gameplay screenshots. Swipe sideways for more.">{cards}</ul>
-<div class="wrap center"><a class="btn btn-ghost" href="/worlds/">Explore all {N_AREAS} areas</a></div>
+<div class="wrap center"><a class="btn btn-ghost" href="/worlds/">Explore the worlds</a></div>
 </section>
 ''')
     # 5 BUGS
@@ -638,7 +698,7 @@ def home():
     out.append(f'''<section class="sec dark" id="bugs"><div class="wrap split">
   <div>
     <h2>Every level, a new troublemaker.</h2>
-    <p class="big">{N_BUGS} kinds of bug, and the new one on each level has a habit to learn.</p>
+    <p class="big">{N_BUGS} kinds of bug, and almost every level brings a new one with a habit to learn.</p>
     <p>Bees hover. Fireflies go dark between blinks. The grasshopper waits, then leaps. Learn the habit and the clap gets easier.</p>
   </div>
   <div class="bug-side">{shot("clappy-cat-11-bug-card.jpg", "phone")}</div>
@@ -694,7 +754,7 @@ def home():
     out.append(f'''<section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Here for the holidays. Gone after.</h2>
   <p class="big">Holiday levels and cats turn up in season and leave when it ends.</p>
-  <p>{N_HOLIDAY} holiday levels and {N_CATS_HOL} holiday cats arrive across {N_HOLIDAYS} holidays, from Valentine's Day to Christmas. Christmas alone has eight levels. Holiday cats are free to play during their holiday. The <a href="/blog/clappy-cat-christmas-levels-santa-claws/">Christmas spotlight</a> covers Santa Claws and the eight in-season runs.</p>
+  <p>{N_HOLIDAY} holiday levels and {N_CATS_HOL} holiday cats arrive across {N_HOLIDAYS} holidays, from Valentine's Day to Christmas. Christmas and New Year's add ten in-season levels, open until January 1. Holiday cats are free to play during their holiday. The <a href="/blog/clappy-cat-christmas-levels-santa-claws/">Christmas spotlight</a> covers Santa Claws and the in-season runs.</p>
   {'<div class="holshots">%s</div>' % hol_shots if hol_shots else ""}
   <ul class="holstrip" aria-label="Holiday cats">{hol_cats}</ul>
   <p><a class="textlink" href="/worlds/#holidays">See every holiday level</a></p>
@@ -769,11 +829,12 @@ def worlds():
     hol_cats = "".join('<li><a href="%s">%s<b>%s</b><span>%s · %s</span></a></li>' % (cat_path(n), cat_img(n, "mini"), E(n), E(s), E(p)) for n, p, s in CATS if s)
     bugs = "".join('<li class="bug" id="%s">%s<h3>%s</h3><p>%s</p></li>' % (slug(n), img("bugs/%s.webp" % slug(n), n, "bug-art"), E(n), E(d)) for n, d in BUGS)
     trail = [("Clappy Cat", "/"), ("Worlds", "/worlds/")]
-    title = "%d areas, %d levels and %d bugs: Clappy Cat" % (N_AREAS, N_LEVELS, N_BUGS)
-    desc = "Guide to all %d areas and %d levels of Clappy Cat, %d holiday levels, and %d kinds of bug, with the habits shown in the bug files." % (N_AREAS, N_LEVELS, N_HOLIDAY, N_BUGS)
+    title = "%d areas, %d levels and %d bugs: Clappy Cat" % (LISTING_AREAS, LISTING_LEVELS, N_BUGS)
+    desc = "Guide to Clappy Cat's %d areas and %d levels, %d holiday levels, and %d kinds of bug, with the habits shown in the bug files." % (LISTING_AREAS, LISTING_LEVELS, N_HOLIDAY, N_BUGS)
     graph = {"@context": "https://schema.org", "@graph": [
+        publisher_node(),
         game_schema_node(),
-        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
+        website_node(),
         crumbs_ld(trail),
         {"@type": "CollectionPage", "name": "Clappy Cat worlds, levels and bugs", "url": SITE + "/worlds/",
          "description": desc, "isPartOf": {"@id": SITE + "/#website"}},
@@ -789,7 +850,7 @@ def worlds():
   %(crumbs)s
   <h1>%(lv)d levels. %(ar)d areas.</h1>
   <p class="big">It starts in the garden. Then things get a little out of hand.</p>
-  <p>%(lv)d Story levels sit across %(ar)d areas. %(hol)d holiday levels turn up in season. There are %(bugs)d kinds of bug, and every level brings a new one with a habit to learn.</p>
+  <p>Version %(ver)s lists %(lv)d Story levels across %(ar)d areas. %(hol)d holiday levels turn up in season. There are %(bugs)d kinds of bug, and almost every level brings a new one with a habit to learn. This page names the %(named)d areas documented here, from Home Turf to Off World.</p>
   <div class="ctas">%(cta)s<a class="btn btn-ghost" href="/cats/">Meet the %(cats)d cats</a></div>
   <dl class="facts">
     <div><dt>Areas</dt><dd>%(ar)d</dd></div>
@@ -801,8 +862,8 @@ def worlds():
 <ul class="gallery" aria-label="Screenshots. Swipe sideways for more.">%(gal)s</ul>
 </section>
 <section class="sec dark" id="areas"><div class="wrap">
-  <h2>All %(ar)d areas</h2>
-    <p>Each area has its own look, creatures and music. Storybook, Tall Tales, Grim Tales and Wonderland draw on classic books and folklore. More areas and more holiday levels are planned.</p>
+  <h2>The %(named)d areas named on this site</h2>
+    <p>Each area has its own look, creatures and music. Storybook, Tall Tales, Grim Tales and Wonderland draw on classic books and folklore. Version %(ver)s adds 13 more areas and 108 more levels. The listing names a planet run by dogs, a sea of stars, a black hole, a crater down to the centre of the Earth, a far future run by animals, a time machine, and the last of the dinosaurs.</p>
   <p>Some cats are built for a stretch of the trail. <a href="/cats/captain-cat/">Captain Cat</a> shrugs off propellers and axes on High Seas. <a href="/cats/deep-diver/">Deep Diver</a> swims up or down on Deep Water, and <a href="/cats/scuba-cat/">Scuba Cat</a> never sinks and takes no jellyfish stings. <a href="/cats/astro-cat/">Astro Cat</a> keeps quick jumps in space, and <a href="/cats/rocket-cat/">Rocket Cat</a> has one mid-air boost anywhere.</p>
   <p>Clap 50 bugs in one run to earn a star and open the next level. An Area pass opens the first level of one area straight away.</p>
   <ol class="areas">%(areas)s</ol>
@@ -810,7 +871,7 @@ def worlds():
 <section class="sec holiday" id="holidays"><div class="wrap">
   <h2>Holiday levels</h2>
   <p class="big">%(hol)d holiday levels across %(hn)d holidays turn up in season and leave when it ends.</p>
-    <p>Haunted runs all October, and Christmas runs from December 1 to January 1. Inside a holiday, a star on one level opens the next. Read the <a href="/blog/clappy-cat-christmas-levels-santa-claws/">Christmas levels and Santa Claws spotlight</a> while that trail is open.</p>
+    <p>Haunted runs all October, and Christmas runs from December 1 to January 1. Version %(ver)s adds ten Christmas and New Year's levels, open until January 1: the Christmas Express, the giant Yule Cat, the countdown to midnight, and the first sunrise of the year. Inside a holiday, a star on one level opens the next. Read the <a href="/blog/clappy-cat-christmas-levels-santa-claws/">Christmas levels and Santa Claws spotlight</a> while that trail is open.</p>
   <ul class="chips">%(hchips)s</ul>
   <h3 class="mini">Holiday cats: free to play during their holiday</h3>
   <ul class="holstrip">%(hcats)s</ul>
@@ -818,7 +879,7 @@ def worlds():
 </div></section>
 <section class="sec dark" id="bugs"><div class="wrap">
   <h2>The bug files</h2>
-  <p class="big">%(bugs)d kinds of bug, and every level brings a new one with a habit to learn.</p>
+  <p class="big">%(bugs)d kinds of bug, and almost every level brings a new one with a habit to learn.</p>
   <p>These are the bugs whose habits are written on the site. Jellyfish are the one creature you must never clap.</p>
   <ul class="bugs all">%(bugcards)s</ul>
 </div></section>
@@ -831,7 +892,7 @@ def worlds():
     <li><a href="/support/">Support</a></li>
   </ul>
 </div></section>
-''' % dict(crumbs=crumbs_html(trail), lv=N_LEVELS, ar=N_AREAS, hol=N_HOLIDAY, bugs=N_BUGS, cats=N_CATS,
+''' % dict(crumbs=crumbs_html(trail), lv=LISTING_LEVELS, ar=LISTING_AREAS, named=N_AREAS, ver=APP_VERSION, hol=N_HOLIDAY, bugs=N_BUGS, cats=N_CATS,
            cta=btn(), gal=gal, areas=areas, hn=N_HOLIDAYS, hchips=hol, hcats=hol_cats, bugcards=bugs) + cta_band() + '</main>\n' + sticky() + footer() + '</body>\n</html>\n'
 
 def cat_card(n, p, s):
@@ -849,8 +910,9 @@ def cats():
     title = "Cat-Dex: all %d cats in Clappy Cat" % N_CATS
     desc = "Meet all %d collectible cats in Clappy Cat, each with its own power: %d standard cats and %d holiday cats." % (N_CATS, N_CATS_STD, N_CATS_HOL)
     graph = {"@context": "https://schema.org", "@graph": [
+        publisher_node(),
         game_schema_node(),
-        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Clappy Cat", "url": SITE + "/", "publisher": {"@type": "Organization", "name": STUDIO}},
+        website_node(),
         crumbs_ld(trail),
         {"@type": "CollectionPage", "name": "Clappy Cat Cat-Dex", "url": SITE + "/cats/",
          "description": desc, "isPartOf": {"@id": SITE + "/#website"}},
@@ -878,7 +940,7 @@ def cats():
     <li>A video ad can loan a mystery cat for three runs.</li>
     <li>Progress and unlocks are saved on your device.</li>
   </ul>
-  <p class="more"><a class="textlink" href="/worlds/">See the %(ar)d areas and bug guide</a></p>
+  <p class="more"><a class="textlink" href="/worlds/">See the worlds and bug guide</a></p>
 </div></section>''' % dict(n=N_CATS, std=N_CATS_STD, hol=N_CATS_HOL, ar=N_AREAS)
     return head(title, desc, "/cats/", ld_script(graph)) + '<body class="showcase">\n' + header() + '''<main>
 <section class="sec light page-hero"><div class="wrap">
@@ -886,7 +948,7 @@ def cats():
   <h1>%(n)d cats. One nap.</h1>
   <p class="big">Each one bends the rules a little. Some clap wider. Some jump faster. Some have extra lives. And one is apparently a dog.</p>
   <p>This Cat-Dex lists every collectible cat in Clappy Cat, with the power shown in the game. Open a cat for its page.</p>
-  <div class="ctas">%(cta)s<a class="btn btn-ghost" href="/worlds/">Explore the %(ar)d areas</a></div>
+    <div class="ctas">%(cta)s<a class="btn btn-ghost" href="/worlds/">Explore the worlds</a></div>
   %(filters)s
   <h2 class="mini" data-cat-group="standard">The regulars</h2>
   <ul class="catgrid" data-cat-group="standard">%(std)s</ul>
@@ -925,10 +987,13 @@ def cat_page(name, power, season):
         cap = shot_alt(stem)
         extra = '<figure class="cat-shot">%s<figcaption>%s.</figcaption></figure>' % (shot(stem, "phone", sizes="(min-width: 900px) 280px, 72vw"), E(cap))
     graph = {"@context": "https://schema.org", "@graph": [
+        publisher_node(),
+        website_node(),
         crumbs_ld(trail),
         {"@type": "WebPage", "name": title, "url": SITE + path, "description": desc,
          "isPartOf": {"@type": "CollectionPage", "name": "Clappy Cat Cat-Dex", "url": SITE + "/cats/"},
-         "about": {"@type": "Thing", "name": name, "description": power}},
+         "about": {"@type": "Thing", "name": name, "description": power},
+         "publisher": {"@id": STUDIO_URL + "/#organization"}},
     ]}
     facts = [("Name", name), ("Power", power), ("Group", kind)]
     if season: facts.append(("Holiday", season))
@@ -984,7 +1049,7 @@ def press():
     for g in GAMEPLAY:
         png = g["stem"] + ".png"
         if has(png):
-            play.append('<li><a href="/assets/%s">%s</a>: %s. 1320 × 2868 PNG.</li>' % (png, os.path.basename(png), E(g["alt"])))
+            play.append('<li><a href="/assets/%s">%s</a>: %s. 1290 × 2796 PNG.</li>' % (png, os.path.basename(png), E(g["alt"])))
     ui = []
     for f in SHOTS:
         if has(f):
@@ -995,21 +1060,27 @@ def press():
     ui_list = "".join(ui)
     pal = [("Night","#101220"),("Gold","#ffd84a"),("Orange","#ff9f1c"),("Cream","#fff3b0"),("Heart pink","#ff5a79"),("Garden sky","#6fc3f4"),("Tabby orange","#e59a4b")]
     sw = "".join('<li><span class="sw" style="background-color:%s"></span>%s <code>%s</code></li>' % (c,n,c) for n,c in pal)
-    facts = [("Name","Clappy Cat"),("Genre","Casual arcade, one-tap timing"),("Platform","iPhone"),
+    facts = [("Name","Clappy Cat"),("Version", APP_VERSION),("Genre","Casual arcade, one-tap timing"),("Platform","iPhone"),
       ("Price","Free to play, with optional one-time purchases"),
-      ("Modes","Story: %d levels on a scrolling map. Classic: one endless run." % N_LEVELS),
-      ("World","%d areas, plus %d holiday levels that appear in season" % (N_AREAS, N_HOLIDAY)),
+      ("Modes","Story: %d levels on a scrolling map. Classic: one endless run." % LISTING_LEVELS),
+      ("World","%d areas, plus %d holiday levels that appear in season" % (LISTING_AREAS, N_HOLIDAY)),
       ("Cats","%d, each with its own power: %d standard and %d holiday" % (N_CATS, N_CATS_STD, N_CATS_HOL)),
-      ("Creatures","%d kinds of bug, with a new one on every level" % N_BUGS),
+      ("Creatures","%d kinds of bug, and almost every level brings a new one" % N_BUGS),
       ("Music","More than %s original tunes, with a jukebox" % N_TUNES),
       ("Difficulty","Five settings, from Easy to IMPOSSIBLE"),
       ("Publisher",STUDIO),("Status","Available now on the App Store" if LIVE else "In development. Coming soon to the App Store"),("Contact",SIGNUP_EMAIL)]
-    ft = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, E(v)) for k,v in facts)
+    ft = "".join(
+        '<tr><th scope="row">%s</th><td>%s</td></tr>' % (
+            E(k),
+            ('<a href="%s">%s</a>' % (E(STUDIO_URL), E(v))) if k == "Publisher" else E(v),
+        )
+        for k, v in facts
+    )
     pdesc = "Facts, descriptions and screenshots for writers and creators covering Clappy Cat, a free one-tap cat arcade game for iPhone."
     return head("Press and creator kit: Clappy Cat", pdesc, "/press/", '  <script type="application/ld+json">%s</script>\n' % hub_schema("/press/", "WebPage", "Press and creator kit: Clappy Cat", pdesc)) + '<body>\n' + header() + '''<main class="doc"><div class="wrap narrow">
   <article class="content">
     <h1>Press and creator kit</h1>
-    <p>Everything here is from the game build of %(bd)s. Counts will grow. For anything else, <a href="mailto:%(e)s?subject=Clappy%%20Cat%%20press">email the developer</a>.</p>
+    <p>Everything here is from Clappy Cat %(ver)s on the App Store, released %(bd)s. Counts will grow. For anything else, <a href="mailto:%(e)s?subject=Clappy%%20Cat%%20press">email the developer</a>.</p>
     <h2>Fact sheet</h2>
     <div class="tablewrap"><table><tbody>%(ft)s</tbody></table></div>
     <h2>Tagline</h2>
@@ -1022,7 +1093,7 @@ def press():
     <h2>Highlights</h2>
     <ul>
       <li>%(l)d levels across %(a)d areas, plus %(h)d holiday levels in season.</li>
-      <li>%(c)d cats with powers, and a new creature on every level (%(b)d kinds of bug).</li>
+      <li>%(c)d cats with powers, and almost every level brings a new creature (%(b)d kinds of bug).</li>
       <li>Story mode on a scrolling map, and Classic, one endless run for your best score.</li>
       <li>More than %(t)s original tunes, with a jukebox.</li>
       <li>Five difficulties, up to IMPOSSIBLE: the fastest bugs, a tiny clap and one life.</li>
@@ -1033,7 +1104,7 @@ def press():
     <h2>Colors</h2>
     <ul class="swatches">%(sw)s</ul>
     <h2>Screenshots</h2>
-    <p>Eight gameplay screenshots from the current build. Each picture links to the full-size 1320 × 2868 PNG. The pages use a WebP of the same frame.</p>
+    <p>Nine screenshots from the current App Store build. Each picture links to the full-size 1290 × 2796 PNG. The pages use a WebP of the same frame.</p>
     %(sl)s
     <h2>Menus, comics and the bug card</h2>
     <p>JPG downloads. The site shows the WebP copy.</p>
@@ -1041,7 +1112,7 @@ def press():
     <p class="meta">App icon, logo and gameplay video will be added here when ready.</p>
   </article>
 </div></main>
-''' % dict(ct="".join('<tr><th scope="row"><a href="%s">%s</a></th><td>%s</td><td>%s</td></tr>' % (cat_path(n), E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, e=E(SIGNUP_EMAIL), ft=ft, l=N_LEVELS, c=N_CATS, a=N_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list, ui=ui_list) + footer() + '</body>\n</html>\n'
+''' % dict(ct="".join('<tr><th scope="row"><a href="%s">%s</a></th><td>%s</td><td>%s</td></tr>' % (cat_path(n), E(n), E(p), E(se) if se else "Always") for n, p, se in CATS), bd=BRIEF_DATE, ver=APP_VERSION, e=E(SIGNUP_EMAIL), ft=ft, l=LISTING_LEVELS, c=N_CATS, a=LISTING_AREAS, h=N_HOLIDAY, b=N_BUGS, t=N_TUNES, sw=sw, sl=shots_list, ui=ui_list) + footer() + '</body>\n</html>\n'
 
 def cozy_picks():
     """Shop list. The App Store button stays in the hero, above every affiliate card."""

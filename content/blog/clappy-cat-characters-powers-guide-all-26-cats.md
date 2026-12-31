@@ -42,7 +42,7 @@ Powers sit on top of that loop. Some stretch the clap. Some change the hop. Some
 
 That is why collecting cats stays fun after the garden. The tap is still one tap. The window, the recovery, and the world's hazards can all feel different.
 
-The full roster, with a page for every cat, is on [Cats](/cats/). Story mode's 17 areas are on [Worlds](/worlds/).
+The full roster, with a page for every cat, is on [Cats](/cats/). Story mode's worlds are on [Worlds](/worlds/).
 
 ## Start with 5,000 bonus coins, then pick a first power
 
@@ -147,12 +147,12 @@ For the jump itself, read [One-Tap Arcade Timing Tips for iPhone](/blog/one-tap-
 4. Play the free holiday cat while the season is open. Right now, that is Santa Claws.
 5. Take one favourite power into Classic, one endless run, and see how long the new rhythm lasts.
 
-Story mode is 154 levels across 17 areas. Each level brings a new bug. Classic is the score chase after Story has taught the habits. Progress and unlocks are saved on your device. You can play anywhere without a connection.
+Story mode is 262 levels across 30 areas. Each level brings a new bug. Classic is the score chase after Story has taught the habits. Progress and unlocks are saved on your device. You can play anywhere without a connection.
 
 ## Where to meet all 26 cats
 
 Play [Clappy Cat on the App Store](https://apps.apple.com/us/app/clappy-cat/id6788900569). The game is free to play, with optional one-time purchases. It is designed for iPhone and needs iOS 16.4 or later.
 
-Every cat and power is on [Cats](/cats/). The 17 areas, holiday levels and bug files are on [Worlds](/worlds/). Facts, screenshots and colours are in the [press kit](/press/).
+Every cat and power is on [Cats](/cats/). The worlds, holiday levels and bug files are on [Worlds](/worlds/). Facts, screenshots and colours are in the [press kit](/press/).
 
 Open the cat screen. Pick a power for the problem in front of you. Tap to jump. Clap the bug. Then try the same level again and feel how the run changed.

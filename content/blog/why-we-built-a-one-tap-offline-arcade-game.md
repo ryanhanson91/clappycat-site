@@ -37,7 +37,7 @@ The support page says it plainly: you can play anywhere without a connection. Pr
 
 A one-tap arcade game is often played in scraps of time. A waiting room. A flight. A sofa with the router sulking. If the first screen is a network error, the nap joke is already over.
 
-Story mode is 154 levels across 17 areas. Classic is one endless run for a best score. Both need to start when you tap the icon, not when a server answers.
+Story mode is 262 levels across 30 areas. Classic is one endless run for a best score. Both need to start when you tap the icon, not when a server answers.
 
 ## Ads that do not grab the run
 
@@ -51,7 +51,7 @@ That is the fair-play line we wanted. The game can earn its keep. It should not 
 
 ## A world that grows without changing the tap
 
-The trail leaves the garden and goes through storybooks, tall tales, the deep sea and outer space. There are 17 areas, 177 kinds of bug, and 26 cats with powers. [Deep Diver](/cats/deep-diver/) and [Scuba Cat](/cats/scuba-cat/) belong on the reef. [Captain Cat](/cats/captain-cat/) belongs on the pirate ship. [Astro Cat](/cats/astro-cat/) and [Rocket Cat](/cats/rocket-cat/) belong in space. Holiday levels and cats turn up in season: 25 holiday levels across 9 holidays, and 7 holiday cats. The [Christmas spotlight](/blog/clappy-cat-christmas-levels-santa-claws/) covers Santa Claws and the eight December levels.
+The trail leaves the garden and goes through storybooks, tall tales, the deep sea and outer space. There are 30 areas, 177 kinds of bug, and 26 cats with powers. [Deep Diver](/cats/deep-diver/) and [Scuba Cat](/cats/scuba-cat/) belong on the reef. [Captain Cat](/cats/captain-cat/) belongs on the pirate ship. [Astro Cat](/cats/astro-cat/) and [Rocket Cat](/cats/rocket-cat/) belong in space. Holiday levels and cats turn up in season: 25 holiday levels across 9 holidays, and 7 holiday cats. The [Christmas spotlight](/blog/clappy-cat-christmas-levels-santa-claws/) covers Santa Claws and the in-season Christmas runs.
 
 The story is told in short animated comics with no narrator. Something bigger is behind the bugs. The play stays one tap the whole way.
 

@@ -5,8 +5,8 @@ slug: best-offline-iphone-games-flights-travel-cat-arcade
 date: 2026-12-26
 description: Offline iPhone games for flights, layovers and road trips: one-handed one-tap arcade play that still works in Airplane Mode. Why Clappy Cat fits the tray table.
 author: Minimal Style Publishing
-image: clappy-cat-05-moon.webp
-image_alt: Astro Cat in low gravity on the Moon, with Earth overhead
+image: clappy-cat-03-night-forest-jump.webp
+image_alt: Tabby jumping in a night forest as a bug flies past a black cat in a tree hollow
 image_focus: 42% 48%
 tags: flights, travel, offline, iPhone, arcade, one-tap, cat games
 faq:
@@ -19,7 +19,7 @@ faq:
   - q: How do you play Clappy Cat?
     a: The cat walks by himself. A tap makes him jump. He claps any bug that meets his paws. Miss on the way up and a second tap on the way down claps at once.
   - q: Is Clappy Cat only for short flights?
-    a: A run can end in a few seconds if a bug gets past, which suits a short hop. Story mode has 154 levels across 17 areas, and Classic is one endless run for a best score, so a long-haul flight still has somewhere to go.
+    a: A run can end in a few seconds if a bug gets past, which suits a short hop. Story mode has 262 levels across 30 areas, and Classic is one endless run for a best score, so a long-haul flight still has somewhere to go.
   - q: Is Clappy Cat free, and what phone does it need?
     a: Yes. It is free to play, with optional one-time purchases and no subscriptions. Every new player starts with 5,000 bonus coins automatically on install. It is designed for iPhone and needs iOS 16.4 or later.
   - q: What happens to progress if I close the game when the plane lands?
@@ -80,7 +80,7 @@ The story is told in short comics. The play itself stays one tap. That is a good
 
 The current build gives a trip more than a single endless hop:
 
-- **154 Story levels** across **17 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
+- **262 Story levels** across **30 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
 - **26 cats**, 19 standard and 7 holiday, each with a power that changes the run
 - **177 kinds of bug**, with a new one on every level and a habit to learn
 - **Classic**, one endless run with no stars, only your best score

@@ -5,8 +5,8 @@ slug: clappy-cat-coins-guide-earn-coins-unlock-cats
 date: 2026-12-30
 description: Clappy Cat coins guide for iPhone: start with 5,000 bonus coins, collect coins during a run, and unlock the next level, cat, or holiday trail in a useful order.
 author: Minimal Style Publishing
-image: clappy-cat-04-glowcap-grove.webp
-image_alt: Tabby popping a coin in Glowcap Grove at night
+image: clappy-cat-04-garden.webp
+image_alt: Tabby standing in the sunny garden as a fly comes in
 image_focus: 34% 52%
 tags: coins, unlocks, cats, guide, iPhone
 faq:
@@ -78,7 +78,7 @@ For the jump itself, read [One-Tap Arcade Timing Tips for iPhone](/blog/one-tap-
 
 Players searching for what to unlock first usually want two things: more trail, and a cat that makes the next run kinder. Those are different unlocks. Treat them that way.
 
-**Unlock the next level with a star.** Story mode is 154 levels across 17 areas, on a scrolling map. Clap 50 bugs in one run to earn a star, and the next level opens. 100 earns two stars. 150 earns three. That is the normal path. An Area pass opens the first level of one area straight away. You do not need a pass to keep walking the trail.
+**Unlock the next level with a star.** Story mode is 262 levels across 30 areas, on a scrolling map. Clap 50 bugs in one run to earn a star, and the next level opens. 100 earns two stars. 150 earns three. That is the normal path. An Area pass opens the first level of one area straight away. You do not need a pass to keep walking the trail.
 
 The Home Turf map screenshot on the site shows that star rule in the game itself: 50 in one run earns a star and opens the next level. 100 earns two. 150 earns three. The map also notes that 22 stars in Home Turf, with one on every level, open Great Outdoors. Stars are progress you can see.
 
@@ -129,7 +129,7 @@ Use this on the first few evenings:
 6. Take one favourite power into Classic, one endless run, and see how long the new rhythm lasts.
 7. Spend only after you have read the price in the game. Nothing random is sold.
 
-Story is the trail: 154 levels, 17 areas, 177 kinds of bug, a new one on every level. Classic is the score chase after Story has taught the habits. The full area list is on [Worlds](/worlds/). Holiday dates sit on [Worlds](/worlds/#holidays). The Christmas trail is covered in [Clappy Cat Christmas Levels: Santa Claws, Gift Bags, and Eight In-Season Runs](/blog/clappy-cat-christmas-levels-santa-claws/).
+Story is the trail: 262 levels, 30 areas, 177 kinds of bug, a new one on every level. Classic is the score chase after Story has taught the habits. The full area list is on [Worlds](/worlds/). Holiday dates sit on [Worlds](/worlds/#holidays). The Christmas trail is covered in [Clappy Cat Christmas Levels: Santa Claws, Gift Bags, and Eight In-Season Runs](/blog/clappy-cat-christmas-levels-santa-claws/).
 
 ## Why the coin chase still feels like Clappy Cat
 
