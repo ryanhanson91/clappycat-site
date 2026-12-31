@@ -89,7 +89,7 @@ The hero is a tabby who wanted two hours of sleep. The flies said no. He stands 
 
 Clappy Cat is a free one-tap timing game for iPhone, published by Minimal Style Publishing. The current build gives a short night session more than a single endless hop:
 
-- **154 Story levels** across **17 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
+- **262 Story levels** across **30 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
 - **26 cats**, 19 standard and 7 holiday, each with a power that changes the run
 - **177 kinds of bug**, with a new one on every level and a habit to learn
 - **Classic**, one endless run with no stars, only your best score

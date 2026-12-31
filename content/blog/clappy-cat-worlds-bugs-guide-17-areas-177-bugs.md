@@ -3,7 +3,7 @@ title: "Clappy Cat Worlds & Bugs Guide: All 17 Areas and How to Clap Each Bug"
 seo_title: "Clappy Cat Worlds & Bugs Guide: Every Area and Bug Habit"
 slug: clappy-cat-worlds-bugs-guide-17-areas-177-bugs
 date: 2026-12-27
-description: A spotlight on Clappy Cat's 17 areas, 154 Story levels and 177 bugs: named stops, bug-file habits, specialist cats, and how stars open the trail.
+description: A spotlight on Clappy Cat's named areas, 177 bugs, and the 1.3.0 listing of 262 Story levels across 30 areas: bug-file habits, specialist cats, and how stars open the trail.
 author: Minimal Style Publishing
 image: clappy-cat-09-level-map.webp
 image_alt: The trail map of Home Turf, with stars earned
@@ -11,7 +11,7 @@ image_focus: 50% 42%
 tags: worlds, bugs, guide, spotlight
 faq:
   - q: How many worlds and levels are in Clappy Cat?
-    a: Story mode has 154 levels across 17 areas. 25 holiday levels across 9 holidays turn up in season. Each area has its own look, creatures and music.
+    a: The App Store listing for 1.3.0 has 262 levels across 30 areas. This guide walks the 17 areas named on the site. 25 holiday levels across 9 holidays turn up in season. Each area has its own look, creatures and music.
   - q: How many bugs are in Clappy Cat?
     a: There are 177 kinds of bug, and every level brings a new one with a habit to learn. The bug files on the site spell out eight of those habits.
   - q: Which Clappy Cat bug should you never clap?
@@ -21,14 +21,14 @@ faq:
   - q: Which cats help on specific Clappy Cat worlds?
     a: Captain Cat shrugs off propellers and axes on High Seas. Deep Diver swims up or down on Deep Water, and Scuba Cat never sinks and takes no jellyfish stings. Astro Cat keeps quick jumps in space, and Rocket Cat has one mid-air boost anywhere.
   - q: Does the Clappy Cat worlds trail work offline?
-    a: Yes. You can play anywhere without a connection. Story mode is 154 levels on a scrolling map, and Classic is one endless run for a best score.
+    a: Yes. You can play anywhere without a connection. Story mode is 262 levels on a scrolling map, and Classic is one endless run for a best score.
 ---
 
-**Direct answer:** Clappy Cat's Story trail is 154 levels across 17 areas, from Home Turf's garden to Off World's ice. There are 177 kinds of bug, and every level brings a new one with a habit to learn. The cat walks by himself. A tap makes him jump. He claps any bug that meets his paws. Jellyfish are the one creature you must never clap. Clap 50 bugs in one run to earn a star and open the next level.
+**Direct answer:** Clappy Cat 1.3.0 lists 262 Story levels across 30 areas. This guide walks the 17 named areas from Home Turf's garden to Off World's ice. There are 177 kinds of bug, and every level brings a new one with a habit to learn. The cat walks by himself. A tap makes him jump. He claps any bug that meets his paws. Jellyfish are the one creature you must never clap. Clap 50 bugs in one run to earn a star and open the next level.
 
 The first minute looks like a garden and a fly. Then the map keeps walking: meadows, storybooks, a pirate deck, the ocean floor, Wonderland, the Moon, an alien invasion of Earth. Easy to learn. Rude to master. That is the fun of the trail. One tap is the whole control, and every new stop still asks you to read a new sky.
 
-This spotlight walks the 17 areas, the holiday trails that turn up in season, the eight bug files whose habits the site writes down, and the cats built for a stretch of the map.
+This spotlight walks the 17 areas named on the site, the holiday trails that turn up in season, the eight bug files whose habits the site writes down, and the cats built for a stretch of the map.
 
 ## How the 17-area trail works
 

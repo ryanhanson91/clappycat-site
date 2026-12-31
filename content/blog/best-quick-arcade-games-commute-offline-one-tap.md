@@ -5,8 +5,8 @@ slug: best-quick-arcade-games-commute-offline-one-tap
 date: 2026-12-22
 description: Commute arcade games that start fast, play offline, and still ask for real timing. Why Clappy Cat fits a short train or bus ride.
 author: Minimal Style Publishing
-image: clappy-cat-06-disco.webp
-image_alt: Tabby jumping on the disco dance floor as a bug comes in
+image: clappy-cat-07-disco.webp
+image_alt: Tabby jumping on the disco dance floor as a bee comes in
 image_focus: 32% 48%
 tags: commute, offline, arcade, one-tap
 faq:
@@ -17,7 +17,7 @@ faq:
   - q: How do you play Clappy Cat?
     a: The cat walks by himself. A tap makes him jump. He claps any bug that meets his paws. Miss on the way up and a second tap on the way down claps at once.
   - q: Is Clappy Cat only for short sessions?
-    a: A run can end in a few seconds if a bug gets past. Story mode has 154 levels across 17 areas, and Classic is one endless run for a best score, so a longer ride still has somewhere to go.
+    a: A run can end in a few seconds if a bug gets past. Story mode has 262 levels across 30 areas, and Classic is one endless run for a best score, so a longer ride still has somewhere to go.
   - q: Is Clappy Cat free, and what phone does it need?
     a: Yes. It is free to play, with optional one-time purchases and no subscriptions. It is designed for iPhone and needs iOS 16.4 or later.
   - q: What happens to progress if I close the game at my stop?
@@ -67,7 +67,7 @@ Clappy Cat is a free one-tap timing game for iPhone, published by Minimal Style 
 
 The current build gives a commute more than a single endless hop:
 
-- **154 Story levels** across **17 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
+- **262 Story levels** across **30 areas**, from a garden to a pirate ship, the ocean floor, Wonderland, the Moon and an alien invasion of Earth
 - **26 cats**, 19 standard and 7 holiday, each with a power that changes the run
 - **177 kinds of bug**, with a new one on every level and a habit to learn
 - **Classic**, one endless run with no stars, only your best score

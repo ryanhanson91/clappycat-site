@@ -5,8 +5,8 @@ slug: clappy-cat-christmas-levels-santa-claws
 date: 2026-12-21
 description: Clappy Cat Christmas has eight holiday levels from December 1 to January 1. Santa Claws brings gift bags, and holiday cats are free in season.
 author: Minimal Style Publishing
-image: clappy-cat-07-christmas-market.webp
-image_alt: Santa Claws at the Christmas Market at night, with a gift bag floating by
+image: clappy-cat-01-winter-santa.webp
+image_alt: Santa Claws jumping in a snowy Christmas night, with a gift bag floating by on a red balloon
 image_focus: 30% 62%
 tags: christmas, santa claws, holiday, spotlight
 faq:
@@ -82,7 +82,7 @@ Christmas does not change the control. It changes the season, the cat, and the t
 2. Tap as a low bug arrives. Tap earlier for a high one.
 3. Every bug that gets past costs one of three lives, unless a cat power changes that. The run ends when the lives are gone.
 
-From level 4, hop over rakes, logs and curbs. The Christmas Market screenshot shows snow, stalls, a tree and a carousel. Whatever sits on the path still needs a hop.
+From level 4, hop over rakes, logs and curbs. The winter screenshot shows Santa Claws in the snow, with a gift bag on a red balloon. Whatever sits on the path still needs a hop.
 
 Jellyfish are the one creature you must never clap. They sting and cost a life. That rule does not take a holiday off.
 
@@ -94,10 +94,10 @@ When Christmas ends, the holiday levels and Santa Claws leave. That is the holid
 
 A Holiday pass, sold only during that holiday, keeps its levels and cat all year. There are no subscriptions, and nothing random is sold. Prices are in the game and on the App Store.
 
-If you miss the window and do not have a pass, the Christmas trail is gone until the next December 1. Story mode is still there: 154 levels across 17 areas, plus Classic, one endless run for a best score.
+If you miss the window and do not have a pass, the Christmas trail is gone until the next December 1. Story mode is still there: 262 levels across 30 areas, plus Classic, one endless run for a best score.
 
 ## Where to play the Christmas trail
 
 Play [Clappy Cat on the App Store](https://apps.apple.com/us/app/clappy-cat/id6788900569). The game is free to play, with optional one-time purchases.
 
-Holiday dates, the eight Christmas levels, and Santa Claws are on [Worlds](/worlds/#holidays) and [Cats](/cats/). Facts, screenshots and colours are in the [press kit](/press/). No nap. No mercy. And, until January 1, gift bags in the snow.
+Holiday dates, the Christmas trail, and Santa Claws are on [Worlds](/worlds/#holidays) and [Cats](/cats/). Version 1.3.0 adds ten Christmas and New Year's levels, open until January 1. Facts, screenshots and colours are in the [press kit](/press/). No nap. No mercy. And, until January 1, gift bags in the snow.

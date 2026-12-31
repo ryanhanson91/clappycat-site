@@ -5,8 +5,8 @@ slug: how-to-master-clappy-cat
 date: 2026-12-19
 description: Timing tips, bug habits, stars, difficulties and how the 26 cats work in Clappy Cat, the one-tap iPhone arcade game.
 author: Minimal Style Publishing
-image: clappy-cat-01-garden.webp
-image_alt: Tabby mid-jump in the garden as a fly comes in
+image: clappy-cat-04-garden.webp
+image_alt: Tabby standing in the sunny garden as a fly comes in
 image_focus: 24% 40%
 tags: guide, tips, cats, bugs
 faq:
@@ -67,7 +67,7 @@ If a life vanished and you are sure you clapped, check for a jellyfish. That is 
 
 ## Stars, maps and difficulty
 
-Story mode is 154 levels across 17 areas, on a scrolling map. Clap 50 bugs in one run to earn a star, and the next level opens. 100 earns two stars. 150 earns three.
+Story mode is 262 levels across 30 areas, on a scrolling map. Clap 50 bugs in one run to earn a star, and the next level opens. 100 earns two stars. 150 earns three.
 
 An Area pass opens the first level of one area straight away. You do not need a pass to keep walking the trail. Stars are the normal path.
 

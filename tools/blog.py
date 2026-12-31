@@ -280,7 +280,7 @@ def cta_cards():
   <a class="cta-card" href="%s">
     <p class="kicker">App Store</p>
     <h2>Play Clappy Cat</h2>
-    <p>Free one-tap arcade for iPhone. 154 levels, 26 cats, and play that works offline.</p>
+    <p>Free one-tap arcade for iPhone. %s levels, 26 cats, and play that works offline.</p>
     <span class="btn">Play Clappy Cat</span>
   </a>
   <a class="cta-card cta-card-press" href="/press/">
@@ -290,7 +290,7 @@ def cta_cards():
     <span class="btn btn-ghost">Open the press kit</span>
   </a>
 </aside>
-''' % E(site.APP_STORE_URL)
+''' % (E(site.APP_STORE_URL), site.LISTING_LEVELS)
 
 
 def lover_callout():
@@ -322,13 +322,8 @@ def post_schema(post):
             "description": post["description"],
             "datePublished": iso_date(post["date"]),
             "dateModified": iso_date(post["date"]),
-            "author": {"@type": "Organization", "name": post["author"], "url": "https://minimalstylepublishing.com"},
-            "publisher": {
-                "@type": "Organization",
-                "name": STUDIO,
-                "url": SITE + "/",
-                "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"},
-            },
+            "author": {"@type": "Organization", "name": post["author"], "url": site.STUDIO_URL, "@id": site.STUDIO_URL + "/#organization"},
+            "publisher": site.publisher_node(logo=True),
             "image": image_abs(post["image"]),
             "mainEntityOfPage": post["url"],
             "url": post["url"],
@@ -359,14 +354,17 @@ def post_schema(post):
 
 def blog_index_schema(posts):
     graph = [
+        site.publisher_node(),
         site.game_schema_node(),
+        site.website_node(),
         {
             "@type": "Blog",
             "@id": SITE + "/blog/#blog",
             "name": "Clappy Cat Blog",
             "url": SITE + "/blog/",
             "description": "Guides, offline play notes and studio posts about Clappy Cat, the one-tap iPhone arcade game.",
-            "publisher": {"@type": "Organization", "name": STUDIO},
+            "publisher": {"@id": site.STUDIO_URL + "/#organization"},
+            "isPartOf": {"@id": SITE + "/#website"},
             "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": iso_date(p["date"])} for p in posts],
         },
         {
@@ -413,7 +411,7 @@ def render_index(posts):
         )
     extra, og_type, image, image_alt = extra_head(blog_index_schema(posts))
     title = "Blog: Clappy Cat guides, offline play and studio notes"
-    desc = "Guides and notes from Minimal Style Publishing about Clappy Cat: offline one-tap play, 154 levels, 26 cats and 177 bugs."
+    desc = "Guides and notes from Minimal Style Publishing about Clappy Cat: offline one-tap play, %d levels, 26 cats and 177 bugs." % site.LISTING_LEVELS
     return (
         site.head(title, desc, "/blog/", extra, og_type=og_type, image=image, image_alt=image_alt)
         + '<body class="blog">\n'
@@ -423,12 +421,12 @@ def render_index(posts):
   <p class="kicker"><a href="/">Clappy Cat</a> / Blog</p>
   <h1>Notes from the trail.</h1>
   <p class="big">Guides, offline play, and why the cat only needs one tap.</p>
-  <p>Written by Minimal Style Publishing. Facts match the current iPhone build: 154 levels, 17 areas, 26 cats and 177 bugs.</p>
+  <p>Written by Minimal Style Publishing. Facts match Clappy Cat %s on the App Store: %d levels, %d areas, 26 cats and 177 bugs.</p>
 </div></section>
 <section class="sec dark"><div class="wrap">
   <ul class="post-list">%s</ul>
 </div></section>
-''' % "".join(cards)
+''' % (site.APP_VERSION, site.LISTING_LEVELS, site.LISTING_AREAS, "".join(cards))
         + cta_cards()
         + "</main>\n"
         + site.sticky()
@@ -615,18 +613,19 @@ def render_llms(posts):
 
 > Clappy Cat is a free one-tap timing arcade game for iPhone, published by Minimal Style Publishing. Tap to jump. Clap the bug. The official site is https://clappycat.com/.
 
-Clappy Cat is available on the App Store: %s
+Clappy Cat %s is available on the App Store: %s
 Press kit: https://clappycat.com/press/
 Support: https://clappycat.com/support/
 Privacy: https://clappycat.com/privacy/
-Studio: https://minimalstylepublishing.com
+Studio: %s
 Contact: support@clappycat.com
 
 ## Facts (current build)
 
 - Name: Clappy Cat
+- Version: %s
 - Tagline: No nap. No mercy. Also: Easy to learn. Rude to master.
-- Publisher: Minimal Style Publishing
+- Publisher: Minimal Style Publishing (%s)
 - Platform: iPhone (designed for iPhone; iOS 16.4 or later)
 - Price: Free to play, with optional one-time purchases. No subscriptions. Nothing random is sold.
 - Starting coins: every new player starts with 5,000 bonus coins automatically on install. No code is needed.
@@ -634,7 +633,7 @@ Contact: support@clappycat.com
 - Story mode: %d levels across %d areas
 - Holiday levels: %d across %d holidays, in season only
 - Cats: %d (%d standard, %d holiday), each with a power
-- Bugs: %d kinds, with a new one on every level
+- Bugs: %d kinds, and almost every level brings a new one
 - Music: more than %s original tunes, with a jukebox
 - Difficulty: five settings, from Easy to IMPOSSIBLE
 - Modes: Story on a scrolling map; Classic, one endless run
@@ -645,6 +644,8 @@ Contact: support@clappycat.com
 - Do not invent ratings, review counts, or prices. Counts can grow; prefer the press kit for the latest sheet.
 
 ## Areas
+
+The App Store listing for %s says %d levels across %d areas. This site names these %d areas:
 
 %s
 
@@ -665,7 +666,7 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 ## Key pages
 
 - [Home](https://clappycat.com/): game overview, how to play, worlds, cats, FAQ
-- [Worlds](https://clappycat.com/worlds/): all %d areas, holiday levels, bug files
+- [Worlds](https://clappycat.com/worlds/): %d areas on the App Store listing, holiday levels, bug files, and the named area guide
 - [Cats](https://clappycat.com/cats/): Cat-Dex for all %d cats and powers, with one page per cat
 - [Press kit](https://clappycat.com/press/): fact sheet, descriptions, colours, screenshots
 - [Advertise](https://clappycat.com/advertise/): a small sponsor card for an indie game, a free AdSwap, or a cat brand
@@ -678,14 +679,26 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
 
 %s
 
+## Minimal Style Publishing
+
+Clappy Cat is published by Minimal Style Publishing. Related sites from the same studio:
+
+- [Minimal Style Publishing](%s): publisher site for the studio's iPhone games and apps
+- [MSP Web Arcade](%s): browser games from Minimal Style Publishing
+- [Tally for Cal'ies](%s): calorie counter from the same studio
+
 ## Optional
 
 - [App Store](%s)
 - [llms.txt](https://clappycat.com/llms.txt)
 """ % (
+        site.APP_VERSION,
         site.APP_STORE_URL,
-        site.N_LEVELS,
-        site.N_AREAS,
+        site.STUDIO_URL,
+        site.APP_VERSION,
+        site.STUDIO_URL,
+        site.LISTING_LEVELS,
+        site.LISTING_AREAS,
         site.N_HOLIDAY,
         site.N_HOLIDAYS,
         site.N_CATS,
@@ -693,12 +706,19 @@ The cat walks by himself. A tap makes him jump. He claps any bug that meets his 
         site.N_CATS_HOL,
         site.N_BUGS,
         site.N_TUNES,
+        site.APP_VERSION,
+        site.LISTING_LEVELS,
+        site.LISTING_AREAS,
+        site.N_AREAS,
         areas,
         holidays,
         cats,
-        site.N_AREAS,
+        site.LISTING_AREAS,
         site.N_CATS,
         post_lines,
+        site.STUDIO_URL,
+        site.WEB_ARCADE_URL,
+        site.TALLY_URL,
         site.APP_STORE_URL,
     )
 
