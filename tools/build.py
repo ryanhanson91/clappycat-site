@@ -648,7 +648,7 @@ def home():
       <p class="bonus-copy">Download Clappy Cat free on the App Store and jump in with {STARTING_COINS} coins already waiting—no code needed.</p>
     </aside>
     <div class="ctas">{btn()}{btn("See how it plays", "#game", "btn btn-ghost")}</div>
-    <div class="peerpush-badge" style="margin-top:14px"><a href="https://peerpush.com/p/clappy-cat"
+    <div class="peerpush-badge" style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px"><a href="https://peerpush.com/p/clappy-cat"
   target="_blank"
   rel="noopener"
 >
@@ -660,6 +660,8 @@ def home():
     loading="lazy"
     style="width: 230px; height: auto;"
   />
+</a><a href="https://launchesyou.com/tool/clappy-cat" target="_blank" rel="noopener" title="Featured on LaunchesYou">
+  <img src="https://launchesyou.com/badge/featured-dark.svg" alt="Featured on LaunchesYou" width="224" height="56" loading="lazy" />
 </a></div>
 {"" if LIVE else '    <p class="avail">Free to play. Coming soon to the App Store.</p>\n'}  </div>
   {hero_media()}
