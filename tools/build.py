@@ -587,6 +587,7 @@ def footer():
       <p class="foot-studio-label">More from the studio</p>
       <p class="foot-links">%s</p>
     </nav>
+    <p class="foot-badges" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:18px 0 8px"><a href="https://peerpush.com/p/clappy-cat" target="_blank" rel="noopener"><img src="https://peerpush.com/p/clappy-cat/badge.png" alt="Clappy Cat on PeerPush" width="230" height="65" loading="lazy" style="width:180px;height:auto"></a><a href="https://launchesyou.com/tool/clappy-cat" target="_blank" rel="noopener" title="Featured on LaunchesYou"><img src="https://launchesyou.com/badge/featured-dark.svg" alt="Featured on LaunchesYou" width="224" height="56" loading="lazy" style="width:176px;height:auto"></a></p>
     <p>Clappy Cat for iPhone. &copy; %d <a href="%s">%s</a></p>
 %s  </div></footer>
   <script src="/assets/site.js?v=%s" defer></script>
@@ -648,21 +649,6 @@ def home():
       <p class="bonus-copy">Download Clappy Cat free on the App Store and jump in with {STARTING_COINS} coins already waiting—no code needed.</p>
     </aside>
     <div class="ctas">{btn()}{btn("See how it plays", "#game", "btn btn-ghost")}</div>
-    <div class="peerpush-badge" style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px"><a href="https://peerpush.com/p/clappy-cat"
-  target="_blank"
-  rel="noopener"
->
-  <img
-    src="https://peerpush.com/p/clappy-cat/badge.png"
-    alt="Clappy Cat on PeerPush"
-    width="230"
-    height="65"
-    loading="lazy"
-    style="width: 230px; height: auto;"
-  />
-</a><a href="https://launchesyou.com/tool/clappy-cat" target="_blank" rel="noopener" title="Featured on LaunchesYou">
-  <img src="https://launchesyou.com/badge/featured-dark.svg" alt="Featured on LaunchesYou" width="224" height="56" loading="lazy" />
-</a></div>
 {"" if LIVE else '    <p class="avail">Free to play. Coming soon to the App Store.</p>\n'}  </div>
   {hero_media()}
 </div></section>
